@@ -1,0 +1,419 @@
+%=====================================================================
+%  TheoremsInventory.tex
+%
+%  Companion to UnifiedDivisorRules.tex: the theorem -> module -> audit
+%  correspondence, as a standalone document.
+%
+%  Compile:  pdflatex TheoremsInventory.tex
+%  (It may also be \input into the main file, but its own preamble is
+%   provided so that it builds on its own.)
+%
+%  Columns:
+%    L      : layer of the Height-Multiplicity-Threshold Correspondence
+%    Kind   : Thm / Prop / Lemma / Cor / Def / Conj / Iface
+%    Statement  : short description, cross-referencing the main paper
+%    Lean   : declaration name(s)  (exact identifiers)
+%    Module : source file in BirkarProblem6/
+%    Status : P = proved in Lean; C = conditional (named hypotheses);
+%             I = interface / definition (no proof obligation);
+%             O = open (conjecture or problem)
+%
+%  HONESTY NOTE.  Status P means: the declaration exists, has no `sorry`,
+%  has no `admit`, and its #print axioms output is a subset of
+%  {propext, Classical.choice, Quot.sound} as checked by gate.sh.
+%  It does NOT mean that the Lean statement reproduces the paper prose
+%  verbatim; several statements are *abstractions* of the geometric claim
+%  (see the paper's Section 7, items (L1)-(L4)).
+%=====================================================================
+\documentclass[10pt]{article}
+
+\usepackage[margin=1.9cm,landscape]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\todo}[1]{\textbf{[TODO:}~#1\textbf{]}}
+\newcommand{\snapshot}[1]{\textit{[snapshot:}~#1\textit{]}}
+% Macros shared with UnifiedDivisorRules.tex (needed for standalone compilation:
+% previously \Cl, \Fitt, \lct, \ord, \Pic, \PP, \sO, \ZZ, \coker, \Var were used
+% below without being defined in this standalone file).
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\sO}{\mathcal{O}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\Fitt}{\operatorname{Fitt}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lct}{\operatorname{lct}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Var}{Var}
+
+\title{\bfseries Theorem--Module--Audit Inventory\\
+\large Companion to \emph{Height--Multiplicity Thresholds for Canonical
+Divisor Rules}}
+
+\date{Working draft}
+
+\begin{document}
+\maketitle
+
+\section*{How to read this inventory}
+
+This document lists every numbered statement of
+\texttt{UnifiedDivisorRules.tex} together with the Lean~4 declaration(s)
+that formalise it, the module they live in, and a status marker.
+
+\begin{description}
+\item[P] proved in Lean: no \code{sorry}, no \code{admit}, no custom
+  \code{axiom}; \texttt{\#print axioms} returns a subset of
+  $\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$.
+\item[C] conditional: the Lean declaration exists and is proved, but it
+  \emph{takes as a hypothesis} something that is not proved in the
+  development (typically an arithmetic premise of Layer~C, or a
+  presentation/genericity hypothesis of Layer~A).
+\item[I] interface / definition: a \code{structure}, \code{def} or predicate,
+  with no proof obligation.  These are \emph{never} claimed as theorems.
+\item[O] open: a conjecture or problem in the paper with no Lean counterpart.
+\item[T] theorem/proposition/lemma stated and proved \emph{in the paper's prose
+  only}, with no Lean counterpart (e.g.\ the elliptic-curve freeness lemma of
+  Section 6.9).  These are elementary and are not claimed as formalised.
+\end{description}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{@{}p{0.035\textwidth}p{0.055\textwidth}p{0.235\textwidth}p{0.30\textwidth}p{0.185\textwidth}p{0.045\textwidth}@{}}
+\toprule
+L & Kind & Statement & Lean declaration(s) & Module & Status\\
+\midrule
+\endfirsthead
+\toprule
+L & Kind & Statement & Lean declaration(s) & Module & Status\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+%---------------------------------------------------------------------
+\multicolumn{6}{@{}l}{\textbf{Section 1. Introduction, related work, novelty boundary}}\\
+\midrule
+-- & Rem & what \cite{Birkar2026} already contains: \S4 cokernel mechanism (\texttt{prop-determinantal-divisor}, \texttt{prop-determinantal-divisors-families}, \texttt{thm-relative-cokernel-div-with-boundary}, \texttt{thm-cokernel-functorial-div-rules}); \S5 jet rule (\texttt{prop-relative-jet-divisors}, \S5.2); \texttt{lem-wronskian} (6725--6753); \texttt{cor-relative-wronskians} (6858--6897, genus one $\Rightarrow$ $m=\ell-1$, $\deg R_m=\ell^2$); Gaussian map; Hessian example (6567--6581) & --- (citation audit against the local Birkar source) & --- & ---\\
+-- & Rem & consequence: $R_2(L)$ is the $\ell=3$, $m=2$, degree-9 case of the paper's own relative Wronskian; the Sylvester Fitting rule is \S4's mechanism on a Weierstrass presentation & --- & --- & ---\\
+-- & Rem & none of (N1)--(N6) is a new divisor rule & --- & --- & ---\\
+A/D & Lemma & on a smooth elliptic curve $\Omega^1_E\simeq\Theta_E\simeq\sO_E$, so every sheaf built from $(A,\Omega^1,\Theta)$ by $\otimes,\oplus,\bigwedge$, duals is a sum of powers of $A$ (scope restricted by \texttt{rem:elliptic-trivial-scope}: kernels/cokernels of evaluation maps are excluded) & --- (prose proof only) & --- & T\\
+-- & Rem & obstruction list for $d=1$: $H^0(M_A)=0$ frequently, $\det M_A=\sO(-A)$, $\Pic^0(E)$ has $r$-torsion & --- & --- & ---\\
+-- & Tab & candidate sources for a strictly new Problem (6) construction (Table 6.1) & --- & --- & O\\
+\midrule
+%---------------------------------------------------------------------
+\multicolumn{6}{@{}l}{\textbf{Section 2. Polarised varieties, functorial divisor rules, numerical data}}\\
+\midrule
+-- & Def & functorial divisor rule (\code{FunctorialDivisorRule}) & \code{FunctorialDivisorRule} & \code{Core/DivisorRule} & I\\
+-- & Prop & rule $\Rightarrow$ natural transformation $F\longrightarrow\mathfrak{S}_{\Xi'}$ & \code{FunctorialDivisorRule.toNatTrans} & \code{Core/DivisorRule} & P\\
+-- & Prop & induced coarse-moduli morphism $\rho_R$ & \code{moduli_morphism_exists_unique} & \code{Core/DivisorRule} & C\\
+-- & Def & numerical data $(d,\Phi_c,\Gamma,\sigma)$ & \code{NumericalData}, \code{PhiSet} & \code{Core/NumericalData} & I\\
+-- & Lemma & coefficient arithmetic ($c/c'\in\ZZ$, $\lcm$) & \code{phiSet_subset_inv_denom}, \code{phiSet_subset_inv_lcm_left}, \code{phiSet_subset_inv_lcm_right}, \code{cokernel_boundary_coeff_mem_phiSet} & \code{Core/NumericalData} & P\\
+-- & Def & transformed volume polynomial & \code{targetVolumePoly} & \code{Core/NumericalData} & I\\
+-- & Lemma & evaluation identity $\sigma'(t)=(1+bt)^d\sigma(at/(1+bt))$ & \code{eval_targetVolumePoly}, \code{natDegree_targetVolumePoly_le} & \code{Core/NumericalData} & P\\
+-- & Cor & composition law $(a_1a_2,\,b_1a_2+b_2)$ & \code{targetVolumePoly_comp} & \code{Core/NumericalData} & P\\
+-- & Def & target data $\Xi'$ & \code{NumericalData.transform}, \code{NumericalData.cokernelTarget}, \code{targetGamma} & \code{Core/NumericalData} & I\\
+-- & Thm & cokernel target: $c'=1/v_0$, $\Phi_c\subseteq\Phi_{c'}$ & (Lemma 2.2(a)) & \code{Core/NumericalData} & P\\
+-- & Def & reconstructibility & \code{PolarisedObj}, \code{SMMObj} & \code{Core/DivisorRule} & I\\
+-- & Prop & reconstruction criterion & \code{reconstruction_criterion} & \code{Core/DivisorRule} & P\\
+-- & Lemma & fibrewise equality principle & \code{sections_eq_of_eq_on_dense}, \code{baseChange_of_fibrewise} & \code{Core/DivisorRule} & P\\
+-- & Lemma & $\mathrm{slc}$ threshold scaling & \code{slc_threshold_scale_equiv} & \code{Core/DivisorRule} & P\\
+-- & Thm & harmonic threshold $t\le t_1t_2/(t_1+t_2)$ & \code{lc_sum_rule_threshold}, \code{lc_sum_rule_interval} & \code{Core/DivisorRule} & P\\
+\midrule
+%---------------------------------------------------------------------
+\multicolumn{6}{@{}l}{\textbf{Section 3. From presentations to canonical divisors (Layer A)}}\\
+\midrule
+A & Def & $\Fitt_0(\coker\Phi)=\code{maxMinorIdeal}$ & \code{maxMinorIdeal} & \code{Rules/CokernelAndMinors} & I\\
+A & Lemma & square presentations: $\langle\det\Phi\rangle$ & \code{maxMinorIdeal_square} & \code{Rules/CokernelAndMinors} & P\\
+A & Lemma & strict base change of the ideal & \code{maxMinorIdeal_map} & \code{Rules/CokernelAndMinors} & P\\
+A & Lemma & one-sided multiplication & \code{maxMinorIdeal_mul_left_le}, \code{maxMinorIdeal_mul_right_le}, \code{det_mul_mem_maxMinorIdeal_right} & \code{Rules/CokernelAndMinors} & P\\
+A & Lemma & unit scaling & \code{maxMinorIdeal_unit_smul} & \code{Rules/CokernelAndMinors} & P\\
+A & Thm & $\mathrm{GL}_m\times\mathrm{GL}_n$ + twist invariance & \code{maxMinorIdeal_eq_of_compat} & \code{Rules/CokernelAndMinors} & P\\
+A & Con & counterexample $\Phi_0=[X_0,X_1]$ & \code{exampleNonSquare} & \code{Rules/CokernelAndMinors} & I\\
+A & Prop & no proper principal ideal upstairs & \code{exampleNonSquare_no_proper_principal_divisor} & \code{Rules/CokernelAndMinors} & P\\
+A & Prop & proper principal ideal downstairs & \code{exampleNonSquare_baseChange_has_divisor} & \code{Rules/CokernelAndMinors} & P\\
+A & Thm & intrinsic Smith factors over a PID & \code{exists_snf_factors_of_nonzero_minor} & \code{Rules/SmithNormalForm} & P\\
+A & Cor & $\ZZ$: invariant factors & (Theorem 3.10 over $\ZZ$) & \code{Rules/SmithNormalForm} & P\\
+A & Cor & $\ord_E(\Fitt_0)=\sum_j a_{E,j}$ at a DVR & (Theorem 3.10 + length) & \code{Rules/SmithNormalForm} & P\\
+A & Def & jet ranks $r_{d,m},c_{d,m}$ & \code{r}, \code{c} & \code{Rules/PrincipalPartsAndForms} & I\\
+A & Lemma & $r_{d,m}>0$, $r_{d,0}=1$, $c_{d,0}=0$, $c_{d,1}=1$, $r_{d,1}=d+1$ & \code{r_pos}, \code{r_zero}, \code{c_zero}, \code{c_one}, \code{r_one} & \code{Rules/PrincipalPartsAndForms} & P\\
+A & Lemma & Pascal recurrence $r+c=r_{d+1,m}$ & \code{jet_r_add_c_eq_r_succ} & \code{UsageB/BirkarProblem6Synthesis} & P (axiom-free)\\
+A & Lemma & additivity recursions & \code{r_succ}, \code{c_succ} & \code{Rules/PrincipalPartsAndForms} & P\\
+A & Lemma & symmetric-power sums ($d\ge1$): $d\binom{d-1+l}{d}=l\binom{d-1+l}{l}$; $\sum_{l=0}^{m}\binom{d-1+l}{d-1}=r_{d,m}$; $\sum_{l=0}^{m}\binom{d-1+l}{d}=c_{d,m}$ & \code{sym_det_exp_identity}, \code{sum_sym_rank}, \code{sum_sym_det_exp} & \code{Rules/PrincipalPartsAndForms} & P\\
+A & Lemma & jet determinant, rank $1$ and rank $s$ & \code{det_principalParts_rank1}, \code{det_principalParts_rank_s} & \code{Rules/PrincipalPartsAndForms} & C (rank-$s$ step assumed)\\
+A & Def & jet target data & \code{jetTargetData} & \code{Rules/PrincipalPartsAndForms} & I\\
+A & Thm & jet volume polynomial evaluation & \code{eval_jetTargetData_sigma} & \code{Rules/PrincipalPartsAndForms} & P\\
+A & Thm & jet reconstructibility & \code{jet_reconstruct_polarisation} & \code{Rules/PrincipalPartsAndForms} & C (torsion-freeness)\\
+A & Cor & $\Cl(X)[r_{d,m}]=0$ suffices & \code{eq_of_nsmul_eq_of_torsion_free} & \code{Core/NumericalData} & P\\
+A & Lemma & exterior-power exponents & \code{omegaFormDetExp}, \code{twistFormDetExp}, \code{exterior_power_det_identity}, \code{twisted_form_a_pos} & \code{Rules/PrincipalPartsAndForms} & P\\
+A & Thm & twisted-form jet determinant & \code{twisted_form_jet_det} & \code{Rules/PrincipalPartsAndForms} & C (step hypothesis)\\
+A & Def & evaluation-bundle diagram & \code{EvalBundleDiagram} & \code{Rules/PrincipalPartsAndForms} & I\\
+A & Thm & $\ker\gamma\simeq\ker j$, $\coker\gamma\simeq\coker j$ & \code{evalBundle_ker_equiv}, \code{evalBundle_coker_equiv} & \code{Rules/PrincipalPartsAndForms} & P\\
+A & Thm & cokernel lengths agree & \code{evalBundle_coker_length_eq} & \code{Rules/PrincipalPartsAndForms} & P\\
+\midrule
+%---------------------------------------------------------------------
+\multicolumn{6}{@{}l}{\textbf{Section 4. Arithmetic tensor-geometry loss and comparison (Layer B)}}\\
+\midrule
+B & Def & log-sum-exp at width $w$ & \code{softR}, \code{softBot} & \code{TensorGeometry/PlacedTensorPrice} & I\\
+B & Lemma & placement axioms & \code{softR_const}, \code{softR_add_const}, \code{softR_mono}, \code{softR_le_of_width_le}, \code{softR_width_le_add_log}, \code{softBot_coe_pos} & \code{TensorGeometry/PlacedTensorPrice} & P\\
+B & Def & local loss $\Delta_{E,\lambda}$ & \code{diagLoss} & \code{TensorGeometry/PlacedTensorPrice} & I\\
+B & Lemma & $\Delta_0=0$; nonnegativity; Jensen; minimum bound; rank-drop bound & \code{diagLoss_zero}, \code{diagLoss_nonneg}, \code{diagLoss_le_mean_mul_lam}, \code{lam_mul_min_le_diagLoss}, \code{diagLoss_le_rank_drop} & \code{TensorGeometry/PlacedTensorPrice} & P\\
+B & Thm & $\Delta'_{0^+}=\frac1q\sum_j a_j$ (width cancels) & \code{diagLoss_hasDerivAt_zero} & \code{TensorGeometry/PlacedTensorPrice} & P\\
+B & Cor & $\Delta'_{E,0^+}=\frac1q\ord_E(\Fitt_0)$ & (Theorem 4.6 + Corollary 3.12) & --- & P\\
+B & Thm & $\Delta''_{0}=-\Var(a)/w$ & \code{diagLoss_second_deriv_zero} & \code{TensorGeometry/PlacedTensorPrice} & P\\
+B & Thm & rank-drop limit $\log(q/k)$ & \code{diagLoss_tendsto_rank_drop} & \code{TensorGeometry/PlacedTensorPrice} & P\\
+B & Thm & tensor additivity & \code{diagLoss_tensor_add} & \code{TensorGeometry/PlacedTensorPrice} & P\\
+B & Thm & Hadamard & \code{matrix_abs_det_le_prod_row_norm} & \code{TensorGeometry/MatrixAndHeightProof} & P\\
+B & Thm & Frobenius sharpening $-\frac12\log q$ & \code{submatrix_det_sq_le_frobenius}, \code{log_submatrix_det_div_le} & \code{TensorGeometry/MatrixAndHeightProof} & P\\
+B & Thm & $\log N=\sum_p\nu_p(N)\log p$ & \code{sum_factorization_mul_log_eq_log} & \code{TensorGeometry/MatrixAndHeightProof} & P\\
+B & Thm & $\ZZ$ simultaneous comparison (archimedean height $h=\log\|T\|_F-\tfrac12\log q$ with log-weighted exponents $\nu_p(d_j)\log p$) & \code{int_matrix_simultaneous_comparison} & \code{TensorGeometry/MatrixAndHeightProof} & P\\
+B & Thm & intrinsic $\ZZ$ SNF comparison & \code{int_matrix_snf_simultaneous_comparison} & \code{TensorGeometry/MatrixAndHeightProof} & P\\
+B & Cor & $\ZZ$ codimension-$1$ klt threshold at one prime $p$ (integer exponents $\nu_p(d_j)$; unsharpened effective height $\log\|T\|_F/\log p$, cf.\ $h/\log p$) & \code{int_matrix_birkar_klt_threshold} & \code{TensorGeometry/MatrixAndHeightProof} & P\\
+B & Thm & ultrametric degree bound $\deg\det\le qH$ & \code{det_natDegree_le_mul_height}, \code{submatrix_det_natDegree_le} & \code{Rules/FunctionFieldHeight} & P\\
+B & Thm & all closed points: $\sum\ord_f(P)\deg f\le\deg P$ & \code{sum_irreducible_ord_deg_le} & \code{Rules/FunctionFieldHeight} & P\\
+B & Thm & order multiplicativity & \code{emultiplicity_prod_toNat_eq_sum} & \code{Rules/FunctionFieldHeight} & P\\
+B & Thm & $k[t]$ closed-point comparison & \code{functionField_closed_point_comparison} & \code{Rules/FunctionFieldHeight} & P\\
+B & Thm & intrinsic $k[t]$ SNF comparison & \code{functionField_snf_closed_point_comparison} & \code{Rules/FunctionFieldHeight} & P\\
+B & Thm & rational-point comparison & \code{sum_rootMultiplicity_le_natDegree}, \code{rootMultiplicity_prod}, \code{functionField_simultaneous_comparison}, \code{birkar_curve_family_degen_and_klt} & \code{Rules/FunctionFieldHeight} & P\\
+B & Ex & $2\times3$ curve family & \code{birkarCurveMatrix}, \code{birkarCurveMatrix_natDegree_le}, \code{functionField_baseChange_comparison} & \code{UsageB/CurveFamilyAndTensorExamples} & P\\
+B & Ex & concrete $\ZZ$ matrix & \code{example_int_matrix_dec14_bound}, \code{example_int_matrix_klt_at_2} & \code{UsageB/CurveFamilyAndTensorExamples} & P\\
+B & Thm & global multiplicity $\sum\le qh$ & \code{total_mult_le_of_simultaneous_comparison}, \code{total_mult_le_of_width_comparison} & \code{UsageB/AdelicBoundsAndThresholds} & P\\
+B & Cor & single place bound & \code{single_place_mult_le} & \code{UsageB/AdelicBoundsAndThresholds} & P\\
+B & Cor & finitely many degenerate places & \code{degen_place_count_le} & \code{UsageB/AdelicBoundsAndThresholds} & P\\
+B & Thm & Markov bad-place bound & \code{bad_place_count_bound} & \code{UsageB/AdelicBoundsAndThresholds} & P\\
+B & Thm & codimension-$1$ lc/klt thresholds & \code{birkar_lc_threshold_bound}, \code{birkar_klt_threshold_bound} & \code{UsageB/AdelicBoundsAndThresholds} & P\\
+B & Thm & jet threshold $t<1/(r_{d,m}h)$ & \code{jet_rule_uniform_klt_threshold} & \code{UsageB/AdelicBoundsAndThresholds} & P\\
+\midrule
+%---------------------------------------------------------------------
+\multicolumn{6}{@{}l}{\textbf{Section 5. The HMTC theorem and the arithmetic premise layer (Layer C)}}\\
+\midrule
+B & Def & simultaneous comparison bound & \code{SimultaneousComparisonBound} & \code{UsageB/AdelicBoundsAndThresholds} & I\\
+B & Thm & HMTC, proved form & (assembled from \S 3--\S 4) & --- & P\\
+A & Conj & HMTC, geometric form & --- & --- & O\\
+-- & Rem & compatibility checklist (C1)--(C7) & (various) & --- & P / C\\
+C & Def & tensor restriction & \code{TensorRestriction}, \code{IntegralTensorRestriction} & \code{UsageB/AlpogeVerifiedBridges} & I\\
+C & Lemma & restriction reflexive/transitive & \code{tensorRestriction_refl}, \code{tensorRestriction_trans} & \code{UsageB/AlpogeVerifiedBridges} & P\\
+C & Thm & derived monotonicity & \code{flexPrice_tensorRestriction_mono} & \code{UsageB/AlpogeVerifiedBridges} & P\\
+C & Thm & comparison transfers along restriction & \code{comparison_of_tensorRestriction} & \code{UsageB/AlpogeVerifiedBridges} & C\\
+C & Def & Vojta inequality sample & \code{VojtaInequalitySample} & \code{UsageB/AlpogeVerifiedBridges} & I\\
+C & Lemma & excess height bound & \code{vojta_controls_nonreduced_mult} & \code{UsageB/AlpogeVerifiedBridges} & C\\
+C & Thm & single-component multiplicity bound & \code{vojta_single_component_mult_bound} & \code{UsageB/AlpogeVerifiedBridges} & C\\
+C & Thm & threshold from Vojta excess & \code{vojta_birkar_klt_threshold_of_excess} & \code{UsageB/AlpogeVerifiedBridges} & C\\
+C & Def & piecewise $\rho$ & \code{bmyRho} & \code{UsageB/AlpogeVerifiedBridges} & I\\
+C & Lemma & $\rho\ge0$, $\rho\le\min(2g-2,3s)$, large-$s$ sandwich & \code{bmyRho_nonneg}, \code{bmyRho_le_min}, \code{bmyRho_large_sandwich} & \code{UsageB/AlpogeVerifiedBridges} & P\\
+C & Def & BMY curve sample & \code{BMYCurveSample} & \code{UsageB/AlpogeVerifiedBridges} & I\\
+C & Thm & $\mathrm{detDeg}_2$ bounds & \code{bmy_detDeg2_bounds} & \code{UsageB/AlpogeVerifiedBridges} & C\\
+C & Def & many-term $\mathrm{abc}$ sample & \code{ManyTermAbcSample} & \code{UsageB/AlpogeVerifiedBridges} & I\\
+C & Thm & $\mathrm{abc}\to$ threshold & \code{manyTermAbc_to_birkar_klt_threshold} & \code{UsageB/AlpogeVerifiedBridges} & C\\
+\midrule
+%---------------------------------------------------------------------
+\multicolumn{6}{@{}l}{\textbf{Section 6. Geometric models and sharpness (Layer D)}}\\
+\midrule
+D & Con & $5\times5$ Sylvester matrix & \code{sylvesterCubic} & \code{StringTheory/Weierstrass7Brane} & I\\
+D & Thm & $\det(\text{Syl})=\Delta$ (principal convention $\Delta=4f^3+27g^2$, $\Delta(0,5)=675$; cf.\ three-sign footnote in \S 6.1 of main paper) & \code{det_sylvesterCubic} & \code{StringTheory/Weierstrass7Brane} & P\\
+D & Cor & $\Fitt_0(\coker\text{Syl})=\langle\Delta\rangle$ & \code{maxMinorIdeal_sylvesterCubic} & \code{StringTheory/Weierstrass7Brane} & P\\
+D & Cor & base change and gauge invariance & \code{maxMinorIdeal_sylvesterCubic_map}, \code{map_weierstrassDiscriminant}, \code{span_weierstrassDiscriminant_rescale}, \code{weierstrassDiscriminant_rescale} & \code{StringTheory/Weierstrass7Brane} & P\\
+D & Thm & $\deg\Delta\le12H$ & \code{weierstrassDiscriminant_natDegree_le} & \code{UsageB/BirkarProblem6Synthesis} & P\\
+D & Thm & Sylvester entry degree $\le6H$; SNF bound $30H$ & \code{sylvesterCubic_entry_natDegree_le}, \code{weierstrass_sylvester_snf_comparison} & \code{UsageB/BirkarProblem6Synthesis} & P\\
+D & Cor & gap $12H<30H$ & (Corollary 6.8) & --- & P\\
+D & Thm & sharp closed-point comparison & \code{weierstrass_sharp_closed_point_comparison} & \code{UsageB/BirkarProblem6Synthesis} & P\\
+D & Thm & $\PP^1$ Euler balance & \code{weierstrass_P1_euler_balance} & \code{UsageB/BirkarProblem6Synthesis} & P\\
+D & Ex & K3 witness $2II^*+4I_1$ & \code{explicit_k3_2IIstar_4I1_euler_exact} & \code{UsageB/BirkarProblem6Synthesis} & P\\
+D & Def & $7$-brane rule $D_c=\sigma+c\pi^*\Delta$ & \code{weierstrass7Brane} & \code{StringTheory/Weierstrass7Brane} & I\\
+D & Thm & volume polynomial $(12c)^d-(12c-1)^d$ & \code{weierstrassVolCoeff}, \code{weierstrass_self_intersection_formula}, \code{weierstrass_cy_volumes} & \code{StringTheory/Weierstrass7Brane} & P\\
+D & Cor & ampleness threshold $c>1/12$ (volume coefficient positivity in Lean; pushforward $\pi_*\sO_{\PP}(1)=\sO_B\oplus L^{-2}\oplus L^{-3}$ giving $36c-3>0\iff c>1/12$ is prose; \code{sectionRule_ample_iff} proves $1/12<p/k\iff k<12p$) & \code{weierstrassVolCoeff_pos}, \code{sectionRule_ample_iff} & \code{StringTheory/Weierstrass7Brane}, \code{Core/WeierstrassSectionDiscriminantRule} & P\\
+D & Rem & 7-brane prose structure and numerical data: $3\sigma\sim\OO_{\PP}(1)|_X$ because $z=0$ in $y^2z=x^3+fxz^2+gz^3$ gives $x^3=0$, so $\operatorname{div}(z)=3\sigma$ (not ``because $z^3$ appears''); $\pi_*(\sO_{\PP}(1)\otimes\pi^*L^{36c})=L^{36c}\oplus L^{36c-2}\oplus L^{36c-3}$ ($L=-K_B=\omega_B^{-1}$); $\Gamma'=\{(12c)^d-(12c-1)^d\}\,K_B^{\,d-1}$ (not $\{1\}$: $D_c\cdot F_{\mathrm{ell}}=1$ is an elliptic-fibre intersection) and $\sigma'(t)=t^dD_c^d$ & --- (prose in Section 6.2 of main paper) & --- & T\\
+D & Rem & relative base in Birkar \S 3.1 is parameter/moduli base $S$, not Fano base $B$; Kodaira classifies elliptic fibres of $X\to B$, not family fibres $X_s$; small-$t$ condition $t<\min(1,\delta_3/c)$ ($\sigma$-coefficient is $1$), not $t<\delta_3/c$ alone; (A3) stated for $T\to S$ with $X_T$ still in the Weierstrass subfunctor (klt not stable under specialisation), weaker than Birkar's literal ``(3) for every $T\to S$'' & --- (prose in Sections 2.1, 6.2, 6.3 of main paper) & --- & T\\
+D & Thm & K3 reconstructibility of $\sigma$ & \code{weierstrass_k3_reconstruct_sigma} & \code{StringTheory/Weierstrass7Brane} & P\\
+D & Def & Kodaira classification and lcts & \code{KodairaFiber}, \code{KodairaFiber.ordDelta}, \code{KodairaFiber.fiberLct}, \code{KodairaFiber.deltaLct}, \code{KodairaFiber.isSingular} & \code{StringTheory/BlowupLogDiscrepancy} & I\\
+D & Thm & blow-up log discrepancies for $II,III,IV,I_1,I_n^*,IV^*,III^*,II^*$ & \code{cusp_three_blowup_pullbacks}, \code{cusp_log_discrepancies_and_klt_iff}, \code{tacnode_two_blowup_pullbacks}, \code{tacnode_log_discrepancies_and_klt_iff}, \code{triple_point_blowup_pullback}, \code{triple_point_log_discrepancy_and_klt_iff}, \code{node_blowup_pullback}, \code{node_log_discrepancy_and_klt_iff}, \code{weightedBlowupLogDisc}, \code{du_val_star_weighted_discrepancies} & \code{StringTheory/BlowupLogDiscrepancy} & P\\
+D & Thm & $\lct(X,\pi^*\Delta)\ge1/60$; attained by $II^*$ & \code{kodaira_delta_lct_ge_one_sixtieth}, \code{kodaira_delta_lct_eq_one_sixtieth_II_star} & \code{StringTheory/BlowupLogDiscrepancy} & P\\
+D & Thm & K3 uniform klt $t<\min(1,1/(60c))$ (the $t<\min(1,\delta_3/c)$ form with $\delta_3=1/60$) & \code{ftheory_k3_uniform_klt_bound} & \code{StringTheory/BlowupLogDiscrepancy} & P\\
+D & Thm & sharpness at $c=1/6$, $t=1/10$ & \code{ftheory_k3_c16_sharp_lc_at_one_tenth} & \code{StringTheory/BlowupLogDiscrepancy} & P\\
+D & Thm & explicit K3 $2II^*+4I_1$ & \code{explicit_k3_2IIstar_4I1} & \code{StringTheory/BlowupLogDiscrepancy} & P\\
+D & Thm & CY3 collision: $\lct\le1/132<1/60$ & \code{cy3_IIstar_IIstar_I2_beats_K3_bound} & \code{StringTheory/WeierstrassHigherDim} & P\\
+D & Thm & $1/132$ attained; $s^{13}+t^{11}$ & \code{cy3_IIstar_IIstar_I2_weightedOrd_sharp}, \code{cy3_IIstar_IIstar_I2_ratio_ge}, \code{cy3_s13_t11_weightedOrd_sharp}, \code{cy3_s13_t11_beats_132} & \code{StringTheory/Cy3LctSharp}, \code{Cy3WeightedBlowupLct} & P\\
+D & Thm & explicit smooth-additive CY3 over $\mathbb{P}^2$ & \code{explicit_cy3_over_P2} & \code{StringTheory/WeierstrassHigherDim} & P\\
+D & Thm & CY3 $\lct\le1/564$ & \code{explicit_cy3_P2_tangent_m7} & \code{StringTheory/WeierstrassFermatAllDim} & P\\
+D & Thm & $r$-fold $II^*$ family: geometric $\lct\le1/(72m+60)\to0$ at higher-codimension centres (distinct from codimension-$1$ HMTC bounds) & \code{rFoldIIstarG}, \code{rFoldIIstar_weighted_and_discrepancy}, \code{rFoldIIstar_no_uniform_lct_bound} & \code{StringTheory/WeierstrassHigherDimTangent} & P\\
+D & Cor & necessity of a geometric constraint (two parts stated separately: codimension-$1$ HMTC bounds vs higher-codimension geometric $\lct$ obstruction) & (Corollary 6.16) & --- & \todo{link to a presentation}\\
+D & Thm & CY4 $\lct\le1/708<1/564$ & \code{cy4P3TangentG}, \code{explicit_cy4_P3_tangent_708} & \code{StringTheory/WeierstrassHigherDimTangent} & P\\
+D & Thm & elliptic-$\mathbb{P}^n$ jet $\sigma$ & \code{ellipticPn_jetTargetData_sigma_eval}, \code{cy_jetTargetData_table} & \code{UsageB/BirkarProblem6Synthesis} & P\\
+D & Thm & CY jet reconstruction & \code{cy_jet_reconstruct_Dc} & \code{UsageB/BirkarProblem6Synthesis} & P\\
+D & Thm & Weierstrass + jet harmonic threshold & \code{weierstrass_plus_jet_harmonic_threshold}, \code{harmonic_lc_sum_rule_inv} & \code{UsageB/BirkarProblem6Synthesis} & C (comparison assumed)\\
+D & Con & scaled $2$-jet matrix & \code{scaledSecondJetMatrix} & \code{StringTheory/WeierstrassJetWronskian} & I\\
+D & Thm & $2$-jet Wronskian identity & \code{det_scaledSecondJetMatrix}, \code{span_det_scaledSecondJet_eq_span_psi_on_curve}, \code{map_scaledSecondJetMatrix} & \code{StringTheory/WeierstrassJetWronskian} & P\\
+D & Ex & concrete flex/non-flex pair & (specialisation of Theorem 6.33) & \code{StringTheory/WeierstrassJetWronskian} & P\\
+D & Thm & Bézout and derivative identities & \code{bezout_cubic_psiThree}, \code{derivative_short_psiThree} & \code{StringTheory/WeierstrassPsiSeparable} & P\\
+D & Cor & no common root; $y\ne0$; separability; squarefreeness & \code{no_common_root_cubic_psiThree}, \code{y_ne_zero_of_flex_on_smooth_curve}, \code{isCoprime_psiThree_cubicRight_of_disc_ne_zero}, \code{isCoprime_psiThree_derivative}, \code{separable_short_psiThree}, \code{squarefree_short_psiThree} & \code{StringTheory/WeierstrassPsiSeparable} & P\\
+D & Thm & $8$ distinct affine flex points & \code{affineFlexPoints}, \code{ncard_affineFlexPoints}, \code{y_ne_zero_mem_affineFlexPoints}, \code{negY_mem_affineFlexPoints}, \code{negY_fixed_point_free}, \code{affineFlex_algebraicClosure_example} & \code{StringTheory/WeierstrassFlexPointSet} & P\\
+D & Thm & $8$ distinct maximal ideals in the support & \code{pointIdeal}, \code{evalAtPoint}, \code{pointIdeal_eq_ker_evalAtPoint}, \code{pointIdeal_injOn_affineFlexPoints}, \code{ncard_maximal_ideals_support_eq_eight}, \code{support_maximal_ideals_algebraicClosure_example} & \code{StringTheory/WeierstrassFlexSupportPoints} & P\\
+D & Thm & affine flex quotient reduced & \code{isReduced_of_distinct_maximal_finrank}, \code{isReduced_affineFlexQuotient_smooth}, \code{isReduced_affineFlexQuotient_algebraicClosure_example} & \code{StringTheory/WeierstrassFlexReducedQuotient} & P\\
+D & Thm & projective rank $9$; $Q_Z\times k$; reduced & \code{affineFlexQuotient_finrank_eq_eight}, \code{infinityFlexLocal_finrank_eq_one}, \code{projectiveFlex_globalSections_algEquiv}, \code{projectiveFlex_globalSections_finrank_eq_nine}, \code{affineFlexQZ_prod_k_isReduced}, \code{projectiveFlex_globalSections_isReduced}, \code{projectiveFlex_smooth_reduced_rank_nine_and_support}, \code{projectiveFlex_reduced_algebraicClosure_example} & \code{StringTheory/WeierstrassFlexProjective}, \code{WeierstrassFlexProjectiveReduced} & P (algebraic form)\\
+D & Thm & tangent contact $3$ vs $2$ & \code{tangent_line_sq_sub_cubic_decomp}, \code{tangent_line_sq_sub_cubic_factor}, \code{four_y_sq_tangentThirdX_sub_x_add_psi}, \code{tangentThirdX_eq_x_iff_psi}, \code{flex_tangent_residual_eq_cube}, \code{nonflex_tangent_contact_order_two}, \code{tangent_contact_concrete_flex_and_nonflex} & \code{StringTheory/WeierstrassTangentContact} & P\\
+D & Ex & $(0,1)$ flex vs $(2,3)$ non-flex on $y^2=x^3+1$ & & \code{StringTheory/WeierstrassTangentContact} & P\\
+D & Thm & line orders $\{0,1,3\}$ and $\{0,1,2\}$ & \code{line_horner_factor}, \code{hornerQuadPoly_eval_x_through}, \code{line_section_sq_dvd_iff_slope}, \code{flex_line_orders_zero_one_three}, \code{nonflex_line_orders_zero_one_two} & \code{StringTheory/WeierstrassLineContact} & P\\
+D & Lemma & smooth-curve klt interval $[0,1)$ & \code{levelFlex_smooth_klt_coeff_interval}, \code{levelFlex_t_one_coeff_eq_one} & \code{StringTheory/PolarizedFlexLevel} & P\\
+D & Thm & $9$-point coset injectivity & \code{levelFlex_parameter_injective}, \code{levelFlex_set_eq_iff} & \code{StringTheory/PolarizedFlexLevel} & P\\
+D & Cor & disjointness, torsor cardinality, cardinality $9$ & \code{levelFlex_disjoint_of_ne}, \code{levelFlex_natCard_eq_torsion}, \code{levelFlex_concrete_card_nine} & \code{StringTheory/PolarizedFlexLevel} & P\\
+D & Thm & seesaw-to-relative-class bridge & \code{levelFlex_mulSurj_of_surjective_hom}, \code{levelFlex_relative_parameter_injective}, \code{levelFlex_seesaw_kernel_difference}, \code{levelFlex_seesaw_concrete_rationals} & \code{StringTheory/RelativePicLevelBridge} & P (group-level) / C (geometric binding)\\
+D & Thm & affine Hessian equals flex form & \code{weierstrassFlexDivisorObj} and the identities $\det H=H$, $zH=8\cdot\text{flexForm}+24xF$ & \code{StringTheory/WeierstrassFlex} & P\\
+D & Thm & jet determinant $=$ Cartier flex section & \code{span_det_scaledSecondJet_eq_span_psi_on_curve}, \code{weierstrassFlex_isRelativeEffectiveCartier} & \code{StringTheory/WeierstrassJetCartierBridge} & P\\
+D & Thm & flex height $8H<12H$ & (flex degree bound, closed-point multiplicity, degree-$8$ witness) & \code{UsageB/WeierstrassFlexUsageB} & P\\
+D & Def & coefficient divisor $D_{\alpha,\beta}$ & \code{maxMinorIdeal_coefficientCokernelMatrix}, \code{coefficient_k3_candidate_table} & \code{StringTheory/WeierstrassCoefficientDivisor} & I\\
+D & Thm & coefficient divisor properties & \code{maxMinorIdeal_coefficientCokernelMatrix_map}, \code{coefficientTarget_k3_polynom}, \code{coefficient_k3_small_t_witness} & \code{StringTheory/WeierstrassCoefficientDivisor} & P (partial: parked)\\
+D & Con & concrete Problem (6) instances & \code{weierstrassDataFunctor}, \code{discriminantTarget}, \code{weierstrassDiscriminantRule}, \code{weierstrassFittRule}, \code{weierstrassDiscriminantNatTrans} & \code{Problem6Instance} & P (affine)\\
+D & Rem & identity of Sylvester $\Fitt_0$ is \S4's mechanism on a Weierstrass presentation, not a new mechanism & --- & --- & ---\\
+D & Rem & the paper's own Hessian example (cubic threefold, $D_{\mathrm{Hess}}\in|5H|$) and our $d=1$ Hessian--Wronskian computation are the same family of ideas & --- & --- & ---\\
+D & Rem & novelty boundary: strict Problem (6) reading is open; $d=1$ obstruction; candidate table & --- & --- & O\\
+\midrule
+%---------------------------------------------------------------------
+\multicolumn{6}{@{}l}{\textbf{Newer Weierstrass rule modules merged after the first draft (PRs \#27--\#49; snapshot as of commit \code{c61f6f38}, PR \#48)}}\\
+\midrule
+D & Def/Thm & affine formal-class $k\sigma+p\pi^*\Delta$ rule (divisor object $(n,d)$ in \code{SecDiv}, $\sigma$ a formal label) and rational threshold arithmetic $1/12<p/k\iff k<12p$ & \code{weierstrassSectionDiscriminantRule}, \code{sectionRule_ample_iff} & \code{Core/WeierstrassSectionDiscriminantRule} & P (rule fields and iff proved)\\
+D & Def & scheme discriminant rule with $F=S'$ both equal to \code{yoneda.obj} of $\Spec\,\ZZ$ (via \code{cartierZeroRuleOfUniversal}), \textbf{not} $F$ over \code{weierstrassParamScheme}; over $\Spec\,\ZZ$; parameter-space variant is \code{weierstrassSectionDiscriminantRuleFull} & \code{weierstrassDiscriminantRuleScheme} & \code{Rules/WeierstrassDiscriminantRuleScheme} & P (base change / pullback proved)\\
+D & Thm/Def & $\sigma$ closed immersion (proved); $\sigma$ relative effective Cartier and divisor object (stated with \code{InfinitySectionCartierInput}, which is \textbf{discharged/proved}, not an assumption) & \code{weierstrassInfinitySection_isClosedImmersion}, \code{InfinitySectionCartierInput}, \code{weierstrassInfinitySection_isRelativeEffectiveCartier}, \code{weierstrassInfinitySectionDivisorObj} & \code{Rules/WeierstrassInfinitySectionDivisor} & P (input discharged in \code{WeierstrassUnconditional})\\
+D & Def & scheme-level $\sigma$-rule taking \code{InfinitySectionCartierInput} (discharged); unconditional form is \code{weierstrassInfinitySectionRuleNoInput} in \code{Rules/WeierstrassUnconditional} & \code{weierstrassInfinitySectionRule} & \code{Rules/WeierstrassInfinitySectionRule} & P (uncond.\ form below)\\
+D & Def & weighted $k\sigma$ rule carrier \code{SecDiscDiv} and rule; \emph{NoInput} version in \code{Rules/WeierstrassUnconditional} & \code{SecDiscDiv}, \code{weierstrassWeightedSectionRule} & \code{Rules/WeierstrassSectionDiscriminantRuleScheme} & P (uncond.\ form below)\\
+D & Def & chart-level rank-one input and construction from \code{SmoothRelativeDivisorIdeal} (itself discharged/proved in \code{WeierstrassUnconditional}) & \code{ChartSectionInput}, \code{chartSectionInput_of_std} & \code{Rules/WeierstrassInfinitySectionChartInput} & P (input discharged)\\
+D & Lemma/Def & ideal-module pullback isomorphism from $\sigma$ to chart section and local rank one on chart range & \code{infinitySection_chart_pullback_idealModule_iso}, \code{infinitySection_isLocallyRankOneAt_of_mem_chartRange} & \code{Rules/WeierstrassInfinitySectionPullback} & P\\
+D & Thm & global rank one of $\sigma$ ideal module on full scheme and \code{InfinitySectionCartierInput} proved from \code{SmoothRelativeDivisorIdeal} (itself proved unconditionally below) & \code{infinitySection_idealModule_isLocallyRankOne}, \code{infinitySectionCartierInput_of_std} & \code{Rules/WeierstrassInfinitySectionRankOne} & P (all inputs proved)\\
+A/D & Lemma/Def & sum of two monic principal Cartier zero divisors via product of equations (unconditional) & \code{isSMulRegular_mul}, \code{monicPolyCartierDivisorObj_mul} & \code{Rules/CartierDivisorSum} & P\\
+D & Def & $\sigma$-rule and weighted $k\sigma$-rule with input reduced to \code{SmoothRelativeDivisorIdeal} (now discharged/proved) & \code{weierstrassInfinitySectionRuleOfStd}, \code{weierstrassWeightedSectionRuleOfStd} & \code{Rules/WeierstrassSectionRuleOfStd} & P (input discharged)\\
+A/D & Thm & original product-ideal sum (PR \#41): local rank one of product ideal (Greek $\iota$ in name) and relative effective Cartier with explicit \code{hflat} parameter, \textbf{retained for compatibility}; \code{hflat} is now derivable via PR \#48 below, not an external assumption & \code{idealModule_ker_mul_subscheme}$\iota$\code{_isLocallyRankOne}, \code{isRelativeEffectiveCartier_ker_mul} & \code{Rules/CartierZeroDivisorSum} & P (\code{hflat} derivable, PR \#48)\\
+D & Def & parameter-space scheme rule over \code{weierstrassParamScheme} carrying $(k,p,\sigma_S,\Delta_S)$ in \code{SecDiscPair}; originally with \code{hstd} (\code{SmoothRelativeDivisorIdeal}, now discharged); $\sigma$ and $\Delta$ objects stay on separate ambients (chart and $\Spec\,\ZZ[f,g]$) & \code{SecDiscPair}, \code{SecDiscPairIso}, \code{weierstrassSectionDiscriminantRuleFull} & \code{Rules/WeierstrassSectionDiscriminantRuleFull} & P (hstd discharged; NoInput form below)\\
+D & Thm & concrete point $f=0,g=5$: $\Delta=+675=3^3\cdot5^2$, explicit SNF $\mathrm{diag}(1,1,3,15,15)$; $d=3$ volume coefficient $432c^2-36c+1$ & \code{sylvesterCubic_zero_five_snF}, \code{weierstrassVolCoeff3} & \code{Core/WeierstrassPriceExample} & P\\
+D & Thm & unmarked-polarisation marking recovery $(\pi,\sigma)$ for $A\sim\sigma+b\pi^*(-K_B)$ ($b\ge2$) from packaged \code{Prop} hypotheses \code{DemarkingInput} (geometric hypotheses not discharged here), and combinatorial self-intersection analogue of $\sigma$ reconstruction & \code{weierstrass_cy3_demarking}, \code{weierstrass_cy3_reconstruct_sigma} & \code{StringTheory/WeierstrassDemarking} & C (\code{DemarkingInput} hypotheses for first)\\
+B & Thm & unconditional $\ZZ$-presentation bridge for $5\times5$ Sylvester matrix: Smith factors, \code{maxMinorIdeal}, comparison at height $\log\|\Phi\|_F-\tfrac12\log5$, single-place codimension-$1$ klt threshold & \code{weierstrass_snf_simultaneous_comparison} & \code{StringTheory/WeierstrassBridge} & P\\
+A/D & Thm & \textbf{discharged / proved (not assumptions)}: \code{SmoothRelativeDivisorIdeal} and \code{InfinitySectionCartierInput} proved unconditionally (via Aglib \code{idealModule_isLocallyRankOne_of_smooth_of_finite_flat}); unconditional \emph{NoInput} rules (only \code{IsQuasicoherent} typeclass instances remain) (PR \#44; snapshot refreshed to \code{c61f6f38}) & \code{smoothRelativeDivisorIdeal}, \code{infinitySectionCartierInput}, \code{weierstrassInfinitySectionRuleNoInput}, \code{weierstrassWeightedSectionRuleNoInput}, \code{weierstrassChartSectionRuleNoInput}, \code{weierstrassSectionDiscriminantRuleFullNoInput} & \code{Rules/WeierstrassUnconditional} & P (inputs discharged)\\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{PRs \#45--\#49 additions (snapshot as of commit \code{c61f6f38}, PR \#48 HEAD; PR \#49 merged immediately before)}}\\
+\midrule
+D & Thm & sum of Cartier divisors: \textbf{absolute} effective Cartier property of product ideal sum, \textbf{no flatness needed} (PR \#45) & \code{isEffectiveCartier_ker_mul} & \code{Rules/CartierZeroDivisorSum} & P\\
+B/D & Thm & HMTC total-multiplicity corollary from the same Smith data via \code{total_mult_le_of_simultaneous_comparison} ($\ZZ$-model instance: $\sum_{p\in S}\sum_j\nu_p(d_j)\log p\le5(\log\|\Phi\|_F-\tfrac12\log5)$; PR \#46) & \code{weierstrass_total_mult_le} & \code{StringTheory/WeierstrassBridge} & P\\
+A/D & Thm & powers of regular elements and $k$-fold powers of monic principal Cartier zero divisors $Z(f^k)$ (PR \#47) & \code{isSMulRegular_pow}, \code{monicPolyCartierDivisorObj_pow} & \code{Rules/CartierDivisorSum} & P\\
+A/D & Thm & flatness of product subscheme composition \textbf{derivable} from summand flatness $h_1,h_2$ and local rank one $k_1$ (second rank-one parameter position kept); and \code{isRelativeEffectiveCartier_ker_mul'} --- \textbf{unconditional sum theorem} for two relative effective Cartier divisors, \textbf{no \code{flat} parameter}.  Old theorem (with \code{hflat}) and \code{isEffectiveCartier_ker_mul} kept for compatibility; \code{BirkarProblem6.lean} untouched (PR \#48) & \code{flat_ker_mul_subscheme}$\iota$\code{_comp}, \code{isRelativeEffectiveCartier_ker_mul'} & \code{Rules/CartierZeroDivisorSum} & P (unconditional sum; \code{hflat} derivable)\\
+A/D & Lemma & support lemmas in \code{CartierSumFlat} (namespace \code{BirkarProblem6.Rules.CartierSumFlat} in the same file \texttt{CartierZeroDivisorSum.lean}), part 1 --- \textbf{TauCeti (Apache-2.0) ports}, attributed per file in \texttt{flat-notes.md} (PR \#48) & \code{flat_of_injective_of_surjective}, \code{flat_quotient_smul}, \code{flat_appLE_comp_ofHom_quotient_mk_iff}, \code{flat_appLE_comp_ofHom_quotient_mk}, \code{flat_resLE_subscheme}$\iota$\code{_iff} & \code{Rules/CartierZeroDivisorSum} & P\\
+A/D & Lemma & \code{CartierSumFlat} support lemmas, part 2 --- ports from TauCeti (Apache-2.0), local generators via Aglib \code{exists_affine_regular_idealGenerator_of_isLocallyRankOne} (PR \#48) & \code{flat_subscheme}$\iota$\code{_comp_of_forall_exists}, \code{flat_ker_subscheme}$\iota$\code{_comp_iff}, \code{isSMulRegular_res_of_isAffineOpen}, \code{ideal_eq_span_singleton_of_le}, \code{ker_ideal_exists_span_singleton_le} & \code{Rules/CartierZeroDivisorSum} & P\\
+D & Def/Thm & structure \code{DemarkingCore} (21 data fields, 22 of the 25 \code{Prop} fields of \code{DemarkingInput}); three dropped fields \code{h}$\pi$\code{_surj}, \code{hrigid} (Fano rigidity) and \code{hF'_curve} are \textbf{derived, not assumptions}; conversion \code{DemarkingCore.toDemarkingInput} and \code{weierstrass_cy3_demarking_core} (module \texttt{StringTheory/WeierstrassDemarkingCore.lean}, PR \#49) & \code{DemarkingCore}, \code{DemarkingCore.toDemarkingInput}, \code{DemarkingCore.ofDemarkingInput}, \code{weierstrass_cy3_demarking_core} & \code{StringTheory/WeierstrassDemarkingCore} & C (takes \code{DemarkingCore} input; 3 dropped fields derived)\\
+D & Lemma & \code{DemarkingCore} derivation lemmas, part 1 --- derive point-surjectivity / point-image / factorisation properties from retained fields, not from extra assumptions (PR \#49) & \code{demarkingCore_surj}, \code{demarkingCore_surj_second}, \code{demarkingCore_not_isCurveB_image}, \code{demarkingCore_image_eq_singleton}, \code{demarkingCore_pi_eq_of_pi'_eq} & \code{StringTheory/WeierstrassDemarkingCore} & C (from retained \code{DemarkingCore} fields)\\
+D & Lemma & \code{DemarkingCore} derivation lemmas, part 2 --- derive \code{hrigid} (Fano rigidity) and \code{hF'_curve} via bijectivity and subset argument from retained fields (PR \#49) & \code{demarkingCore_exists_beta}, \code{demarkingCore_bijective_of_comp}, \code{demarkingCore_h0_smul_eq_one}, \code{demarkingCore_sigma_prime_subset}, \code{demarkingCore_isCurveX_preimage} & \code{StringTheory/WeierstrassDemarkingCore} & C (from retained \code{DemarkingCore} fields)\\
+D & Thm & 22 minimality certificates (wildcard pattern for the 22 per-field certificates): each exhibits data where the other 21 fields hold and the named field fails, so the 22 remaining \code{Prop} fields are \textbf{minimal}; they remain \textbf{not discharged geometrically} (nor is \code{DemarkingInput} itself; PR \#49) & 22 certificates of pattern \code{demarkingCore_minimal_*} & \code{StringTheory/WeierstrassDemarkingCore} & P\\
+D & Def & satisfiability model \code{demarkingInputModel} of type \code{DemarkingInput} at parameters $(\ZZ\times\ZZ)$, $\ZZ$, $\ZZ$, $\ZZ$, $\NN$ (PR \#49) & \code{demarkingInputModel} & \code{StringTheory/WeierstrassDemarkingCore} & I\\
+D & Thm & satisfiability lemmas for the model --- \textbf{honest caveat: satisfiability only, not geometric content}; in this model $\sigma'=\sigma$ and $\sigma'\neq\sigma$ is impossible (PR \#49; survey in \texttt{demark-core-notes.md}) & \code{demarkingInputModel_nonempty}, \code{demarkingCoreModel_nonempty}, \code{demarkingInputModel_demarking}, \code{demarkingInput_sigma_eq}, \code{demarkingInput_sigma_ne_impossible} & \code{StringTheory/WeierstrassDemarkingCore} & P\\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Section 7. Formalisation and Section 8. Conclusion}}\\
+\midrule
+-- & Fact & audit: zero \code{sorry}/\code{admit}/custom \code{axiom}; \code{gate.sh}; \snapshot{as of commit c61f6f38 (PR \#51): 104 Lean files scanned, 799 audited declarations, 18 axiom-free and 781 using only subsets of propext, Classical.choice, Quot.sound; gate run 51731661038} & \code{Audit.lean}, \code{gate.sh} & repository root & \snapshot{commit \code{c61f6f38}}\\
+-- & Fact & vendored scheme-level log pairs & \code{NormalVariety}, \code{CanonicalData}, \code{LogPair}, \code{logDiscrepancy}, \code{IsKlt}, \code{IsLogCanonical}, \code{IsQFactorial}, \code{trivialLogPairC} & \code{Vendor/LogPairs}, \code{Vendor/LogPairsWitness} & P (port)\\
+-- & Fact & affine log threshold by integrability & \code{localThreshold}, \code{IntegrableNear}, \code{orderAt} & \code{Vendor/AffineLogThresholds} & P (port)\\
+-- & Fact & provenance registry, no axioms & \code{ExternalCitations} & \code{ExternalCitations} & P\\
+-- & Fact & full-text ledger & \snapshot{schema v2, 1307 units, \code{theorems_proved} 0/61} & external ledger repository & \todo{verify}\\
+-- & Discl & $R_2(L)$ is a specialisation of Birkar's $R_m$, not a new rule & --- & --- & ---\\
+-- & Prob & new Problem (6) construction in $d\ge2$ & --- & --- & O\\
+-- & Prob & removing presentation-dependence of $h$ & --- & --- & O\\
+-- & Prob & codimension $\ge2$ log discrepancies & --- & --- & O\\
+-- & Prob & a presentation matching $72m+60$ & --- & --- & O\\
+-- & Prob & an unconditional arithmetic premise & --- & --- & O\\
+\end{longtable}
+\end{center}
+
+\medskip
+\noindent\textbf{Notes on PRs \#45--\#49 (status corrections).}  The external
+flatness assumption on relative sums of relative effective Cartier divisors is
+discharged as of PR \#48: \code{flat_ker_mul_subscheme}$\iota$\code{_comp} proves
+the required flatness from flatness of the two summands and local rank one, and
+\code{isRelativeEffectiveCartier_ker_mul'} is the unconditional sum theorem
+(without \code{flat}); the earlier \code{isRelativeEffectiveCartier_ker_mul}
+(with \code{hflat}) is retained for compatibility, and
+\code{isEffectiveCartier_ker_mul} (PR \#45) is the absolute form.  All three
+live in \code{Rules/CartierZeroDivisorSum}; supporting lemmas sit in namespace
+\code{CartierSumFlat} in that same file (ports from TauCeti, Apache-2.0,
+attributed in \texttt{flat-notes.md}).  For PR \#49
+(\code{StringTheory/WeierstrassDemarkingCore}), the three dropped
+\code{Prop} fields \code{h}$\pi$\code{_surj}, \code{hrigid} (Fano rigidity) and
+\code{hF'_curve} are derived, not assumptions; the 22 remaining fields are
+minimal (22 certificates) but still not discharged geometrically, and
+\code{demarkingInputModel} is a satisfiability model only, not geometric
+content (see \texttt{demark-core-notes.md}).  Audit snapshot throughout: as of
+commit \code{c61f6f38} (merge commit
+\texttt{c61f6f380d9a16a402ee04d496b3eb8c6cac9454}, PR \#48, current \texttt{main}
+HEAD; PR \#49 merged immediately before, then PRs \#45--\#47), gate run
+\texttt{51731661038}: 104 files scanned, 799 audited declarations
+(18 axiom-free, 781 standard-subset), covering PRs \#27--\#49.
+
+\section*{Residual \texttt{\textbackslash todo} list}
+
+After the documentation clean-up, \texttt{UnifiedDivisorRules.tex} has
+\textbf{16 remaining \texttt{\textbackslash todo} markers: 11 in the body and 5
+in the bibliography} (grep for \code{\textbackslash todo\{} finds 18 lines:
+these 16 plus the \texttt{\textbackslash TODO} macro definition and the preamble
+comment).  The 11 body markers are exactly the following.
+
+\begin{enumerate}
+\item Toolchain pin and Mathlib commit hash confirmation (Section 1.6, closing
+      subsection of Section 1).
+\item Whether the identification ``cokernel of the jet evaluation $=$ jet
+      bundle'' has a named module in the repository (Section 3.7 of this
+      draft, the evaluation-bundle diagram subsection).
+\item The link from the $1/(72m+60)$ family to a presentation of that height
+      (Corollary 6.16) and hence to
+      \code{jet_rule_uniform_klt_threshold}.  The two parts (codimension-$1$
+      HMTC bounds vs higher-codimension geometric $\lct$ obstruction) are now
+      stated separately around this open link.
+\item The scheme-level reducedness of the flex zero scheme (open-cover
+      assembly, Section 6.6).
+\item The status of the coefficient divisor $D_{\alpha,\beta}$: resolve the
+      unmarked-fibration recovery or drop (Section 6.7).
+\item Do not claim \code{IsKlt}-membership for \code{smmObj} until steps
+      (i)--(iii) are formalised (Section 6.8).
+\item The honesty note of the formalisation repository README, quoted
+      verbatim with its commit hash (Section 7.3).
+\item Verification of the full-text ledger numbers (schema v2, 1307 units,
+      \code{theorems_proved} 0/61) and ledger identifier (Section 7.4).
+\item Do not advertise the listed $d\ge2$ routes as results (Section 8.3).
+\item The hand-expansion in Appendix B, Subsection ``The B\'ezout identity
+      by expansion'' (unchecked intermediate lines).
+\item The per-declaration axiom column of the audit table (to be generated
+      mechanically from \code{Audit.lean}).
+\end{enumerate}
+
+\noindent The \textbf{5 remaining bibliography \texttt{\textbackslash todo}
+markers} are those of \texttt{Mathlib} (commit hash / citation form),
+\texttt{Vojta} (exact theorem number), \texttt{BMY} (single-purpose forms),
+\texttt{EGA} (Stacks tags for cohomology base change and projection formula)
+and \texttt{Seesaw} (exact statement number).  Separately, bibliographic open
+points converted to plain \texttt{\% TODO:} comments (so they no longer render
+in red) concern the arXiv version/page numbering of \texttt{Birkar2026} at
+submission and the licence/author-list confirmations for \texttt{Aglib},
+\texttt{AlpogeAnon} and \texttt{AtlasLean} (\code{[authors to be confirmed]}
+appears in \texttt{\%} comments only).  This standalone inventory itself keeps
+two \texttt{\textbackslash todo} markers in its table (row ``link to a
+presentation'' and the ledger row ``verify''), matching items 3 and 8 above.
+
+\medskip
+\noindent\emph{Resolved and removed from the residual lists in this pass:}
+merging \texttt{BirkarSecond} into \texttt{Birkar2026} (title verified at
+line 100 of Birkar's source); replacing the CT~200 \texttt{Kollar} entry by
+\texttt{Kollar-Moduli} (CT~231, 2023, Definition--Theorem~4.7 at Birkar line
+800); deleting unused \texttt{Magma}; verifying \texttt{BridgelandFM} from the
+module header (\texttt{arXiv:2608.26080v1}, Anthony M\"akel\"a, exact title and
+date); removing the misattributed \texttt{Mumford} entry (Birkar's
+\texttt{lem-mumford-divisors-fibrewise} proof uses \texttt{Kollar-Moduli});
+resolving the \texttt{OpenAIMath} commit pin (\texttt{25d68c07...}) and Lean
+status in prose; updating the audit snapshot to 104 files / 799 declarations
+as of commit \code{c61f6f38} (PR \#48; PRs \#27--\#49; gate run \code{51731661038}); verifying Birkar's
+\S 6.10 (line 6653, snake lemma line 6707) and \S 4.4 (line 2447) section
+pointers and the \S 3.3 (lines 1350--1356) quasi-finiteness pointer; and
+inserting the exact statements of \code{sum_sym_rank} and
+\code{sum_sym_det_exp}.
+
+\end{document}
