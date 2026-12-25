@@ -1,0 +1,209 @@
+% =====================================================================
+%  Inline, self-contained bibliography for main.tex.
+%  No .bib database and no BibTeX/Biber run are needed:
+%  compiling `xelatex main.tex` twice resolves all \cite and \ref keys.
+%  Included from main.tex via \input{refs}.
+% =====================================================================
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{参考文献}
+\begin{thebibliography}{99}
+
+% ---------------- A. Birkar 与 MMP / 相交论基础文献 ----------------
+\bibitem{Birkar2026}
+C.~Birkar,
+\emph{Functorial divisor rules and moduli of polarised varieties},
+preprint, \texttt{arXiv:2612.\allowbreak{}25799}, December 2026（本文按项目核对的 \texttt{arXiv:2612.\allowbreak{}25799v1} 源文件引用；正式投稿前按 arXiv 最终版本号核对页码）。
+本文核对的本地 LaTeX 源为 \texttt{canonical-\allowbreak{}marking-\allowbreak{}modular-\allowbreak{}compactifica\allowbreak{}tion-\allowbreak{}12.\allowbreak{}tex}（7429 行，第 100 行 \texttt{\textbackslash title} 为该标题）。
+旧稿中重复的 \texttt{Birkar2026} 与 \texttt{BirkarSecond} 两个 \texttt{\textbackslash bibitem} 经核对指向同一源文件，本文合并为这一条。
+本文使用的真实分节与关键位置：Problem (6) 行 514--542（“extending well beyond” 句行 545--547）；\S 2 中极化极小模型行 731、族与模函子行 782（子函子行 818--824）、\S 2.4 稳定极小模型行 934--958（族局部稳定行 960--980）；\S 3.1 函数除子规则行 997 起（\texttt{S} 与目标数据行 1012--1031，定义与 A1--A3 行 1033--1058，\texttt{prop-\allowbreak{}rule-\allowbreak{}natural-\allowbreak{}transformati\allowbreak{}on} 行 1070）；\texttt{lem-\allowbreak{}mumford-\allowbreak{}divisors-\allowbreak{}fibrewise} 行 1184；\S 3.2 数值数据行 1219 起（\texttt{prop-\allowbreak{}rule-\allowbreak{}numerical-\allowbreak{}data} 行 1231）；\S 3.3 模态射、Torelli 与可重建性行 1287 起（\texttt{prop-\allowbreak{}rule-\allowbreak{}moduli-\allowbreak{}morphism} 行 1298，Torelli 层级行 1342--1385，准有限性行 1350--1356，可重建性行 1389--1399，\texttt{prop-\allowbreak{}reconstructi\allowbreak{}on-\allowbreak{}criterion} 行 1401）；\S 4 余核规则（\texttt{prop-\allowbreak{}determinanta\allowbreak{}l-\allowbreak{}divisor} 行 1845，\texttt{constr-\allowbreak{}canonically-\allowbreak{}determined-\allowbreak{}divisors} 行 1986，\texttt{prop-\allowbreak{}determinanta\allowbreak{}l-\allowbreak{}divisors-\allowbreak{}families} 行 2070，\texttt{thm-\allowbreak{}relative-\allowbreak{}cokernel-\allowbreak{}div-\allowbreak{}with-\allowbreak{}boundary} 行 2166，\S 4.4 行 2447 起、\texttt{thm-\allowbreak{}cokernel-\allowbreak{}functorial-\allowbreak{}div-\allowbreak{}rules} 行 2451）；\S 5 射流评估（\texttt{eq-\allowbreak{}relative-\allowbreak{}jet-\allowbreak{}evaluation} 行 2818，\S 5.2 行 2964 起、\texttt{prop-\allowbreak{}relative-\allowbreak{}jet-\allowbreak{}divisors} 行 2968）；\S 6 例子（Hessian 行 6567--6581，\S 6.10 评估丛/Gaussian 映射行 6653--6717，\S 6.11 Wronskians 行 6720 起、\texttt{lem-\allowbreak{}wronskian} 行 6725--6753、\texttt{cor-\allowbreak{}relative-\allowbreak{}wronskians} 行 6858--6897）。
+
+\bibitem{BirkarModuli}
+C.~Birkar,
+\emph{Moduli of algebraic varieties},
+preprint, 2022, \texttt{arXiv:2211.\allowbreak{}11237}.
+即 \cite{Birkar2026} 本地源的 \texttt{\textbackslash bibitem\{Birk\allowbreak{}ar-\allowbreak{}Moduli\}}（源文件行 7227--7230）。\cite{Birkar2026} 在行 980 引用其 Theorem~1.14（稳定极小模型函子的射影粗模空间），在行 1131 引用其 Lemma~10.2（局部稳定/Cartier 性质的有理常数与整数参数）。本文仅按其被引用位置转述，未把定理假设在本仓库重新形式化。
+
+\bibitem{BirkarPolarised}
+C.~Birkar,
+\emph{Geometry of polarised varieties},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{137} (2023), 47--105
+（\cite{Birkar2026} 源文件 \texttt{\textbackslash bibitem\{Birk\allowbreak{}ar-\allowbreak{}polarised-\allowbreak{}varieties\allowbreak{}\}}，行 7232--7235；极化簇背景文献）。
+
+\bibitem{KollarModuli}
+J.~Koll\'ar,
+\emph{Families of Varieties of General Type},
+Cambridge Tracts in Mathematics \textbf{231}, Cambridge University Press, Cambridge, 2023.
+即 \cite{Birkar2026} 的 \texttt{\textbackslash bibitem\{Koll\allowbreak{}ar-\allowbreak{}Moduli\}}（源文件行 7357--7361）。\cite{Birkar2026} 在行 800、802 引用其 Definition~4.68（相对 Mumford 除子与 divisorial pullback），在项目与 \cite{Birkar2026} 行 800 附近的局部稳定性引用中使用 Definition--Theorem~4.7（slc 局部稳定性判据）；源文件行 1146 另引 \texttt{[4.\allowbreak{}34 and 5.\allowbreak{}29]}。请注意旧稿曾把局部稳定性 Def--Thm~4.7 的书目错配到 CT~200，本文以本条（CT~231）与下面 \cite{KollarMMP} 严格区分。
+
+\bibitem{KollarMMP}
+J.~Koll\'ar,
+\emph{Singularities of the Minimal Model Program},
+Cambridge Tracts in Mathematics \textbf{200}, Cambridge University Press, Cambridge, 2013.
+（旧稿 \texttt{\textbackslash bibitem\{Koll\allowbreak{}ar\}} 曾把局部稳定性 Def--Thm~4.7 配在此书上；本文保留此条仅为区分书目来源，局部稳定性引用使用 \cite{KollarModuli}。）
+
+\bibitem{KatzMazur}
+N.~M. Katz and B.~Mazur,
+\emph{Arithmetic Moduli of Elliptic Curves},
+Annals of Mathematics Studies \textbf{108}, Princeton University Press, Princeton, NJ, 1985，
+特别是 \S 1.1 关于有效 Cartier 除子（局部主理想且商局部自由的除子，以及除子相加与乘积局部方程）的标准处理。本文按任务核定的参考位置引用 \S 1.1；该库对应定理（TauCeti 的 \texttt{isRelative\allowbreak{}Effective\allowbreak{}Cartier\_\allowbreak{}mul}）不在本仓库 Lake 依赖中。
+
+\bibitem{Stacks}
+The Stacks Project Authors,
+\emph{Stacks Project},
+\url{https://stacks.math.columbia.edu}.
+本文涉及标签 \texttt{0B9D}（Aglib 注释引用的光滑相对除子理想性质标签）、\texttt{023T}（平坦满射/fpqc 下降，Birkar 行 1145 引用）、\texttt{02ZO} 与 \texttt{00W1}（Birkar 行 897、905 引用的除子/平坦商背景标签）；具体局部命题以正文引用的 Aglib 定理签名与本仓库已证引理为准。
+
+\bibitem{VojtaBook}
+P.~Vojta,
+\emph{Diophantine Approximations and Value Distribution Theory},
+Lecture Notes in Mathematics \textbf{1239}, Springer-Verlag, Berlin, 1987.
+（仅作 Vojta 不等式背景文献引用；旧稿对具体定理号的 \texttt{todo} 核对项未在本文中伪称已核。）
+
+\bibitem{BMYRefs}
+F.~A. Bogomolov, \emph{Families of curves on a surface of general type}, Soviet Math. Dokl. \textbf{18} (1977)；
+Yu.~Miyaoka, \emph{On the Chern numbers of surfaces of general type}, Invent. Math. \textbf{42} (1977), 225--237；
+S.-T. Yau, \emph{Calabi's conjecture and some new results in algebraic geometry}, Proc. Natl. Acad. Sci. U.S.A. \textbf{74} (1977), 1798--1799.
+（BMY 背景文献，仅用于说明 Layer C 接口名称的来源，不声称本仓库证明了这些不等式。）
+
+\bibitem{LocalSingularityRefs}
+本项目 \path{docs/FTheoryEllipticRuleAndLctAudit.md} \S 11--\S 12 转引的局部奇异性外部结果：
+Paemurru, \texttt{arXiv:2404.\allowbreak{}18238v1}（笔记所引定理 3.10、命题 3.2，弱正则化与 Newton 非退化曲线 lct 判定）；
+以及 Kawakita/Koll\'ar 方向 \texttt{arXiv:2105.\allowbreak{}11945}（笔记所引定理 1.1，光滑曲面 lct 的加权吹胀计算；作者全名与正式标题以 arXiv 原文为准，旧稿标有文献核对说明）。
+本文仅在说明 $10^{-1347.24}$ 与 $1/3444$ 等 \path{docs/} prose/脚本估计的外部出处时转录这些编号，不把上述外部结果当作本仓库已形式化定理。
+
+% ---------------- B. OpenAI 预印本（ATG、abc/Vojta、比较与 BSD） ----------------
+\bibitem{ATG}
+OpenAI,
+\emph{Arithmetic tensor geometry},
+OpenAI Math Release preprint, December 11, 2026.
+PDF 路径（\texttt{github.\allowbreak{}com/\allowbreak{}openai/\allowbreak{}math}）：
+\href{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{[PDF 链接]}
+（目录 \texttt{preprints/\allowbreak{}Arithmetic-\allowbreak{}tensor-\allowbreak{}geometry-\allowbreak{}December-\allowbreak{}11-\allowbreak{}2026}）。
+本文固定引用 \textbf{Corollary 5.8}（标签 \texttt{modular:cor:h\allowbreak{}ilbert}，\emph{Invariant Hilbert-space functionals}），及其支撑 Proposition 5.6（CAT(0) 保值嵌入）与 Theorem 5.7（模谱 $d$-flat）。
+
+\bibitem{SimAdelic}
+OpenAI,
+\emph{Simultaneous adelic comparison and arithmetic tensor geometry},
+OpenAI Math Release preprint, December 14, 2026.
+PDF 路径：
+\href{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}{[PDF 链接]}
+（目录 \texttt{preprints/\allowbreak{}Simultaneous-\allowbreak{}adelic-\allowbreak{}comparison-\allowbreak{}and-\allowbreak{}arithmetic-\allowbreak{}tensor-\allowbreak{}geometry-\allowbreak{}December-\allowbreak{}14-\allowbreak{}2026}）。
+本文固定引用 \textbf{Theorem 1.3}（标签 \texttt{thm:A3}）：同一几何泛函 $H$ 与每位概率律对一切非零整数 placed tensor 与 $\lambda>0$ 同时满足全支撑 $P_\lambda(T)\le H(T)$ 及 $\sum_p\mathbb E_{\lambda,p}[H(T)-P_\lambda(T)]\le\lambda h_\infty(T)$，$h_\infty(T)=\frac1{[K:\mathbb Q]}\sum_\sigma\log\|\sigma T\|_{\mathrm F}$。
+
+\bibitem{Abc}
+OpenAI,
+\emph{The abc conjecture},
+OpenAI Math Release preprint, December 11, 2026.
+预印本目录：\texttt{preprints/\allowbreak{}The-\allowbreak{}abc-\allowbreak{}conjecture-\allowbreak{}December-\allowbreak{}11-\allowbreak{}2026}（PDF 为其中 \path{paper.pdf}：
+\href{https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf}{[PDF 链接]}）。
+本文核对的本地 LaTeX 源为项目目录中的 \path{_abc_main.tex}（7129 行，第 49--51 行给出 OpenAI 与 December 11, 2026）。其中第 3412 行为 \texttt{\textbackslash section\{Arit\allowbreak{}hmetic tensor geometry\allowbreak{}\}\textbackslash label\{sec:pr\allowbreak{}ices\}}：placed tensors 与比较定理小节起于行 3430，softmax 定义行 3481--3483，定理 \texttt{prices:input} 行 3505 起（式 \texttt{prices:produ\allowbreak{}ct} 行 3518--3521），wire 与 \texttt{prices:wire}（$\mathcal P(I_q)=|ab|\log q$）行 3574--3577，引理 \texttt{prices:heigh\allowbreak{}t} 行 3605 起，命题 \texttt{prices:menu} 行 3661 起（式 \texttt{prices:loss} 行 3673）。
+
+\bibitem{AdelicEstimates}
+OpenAI,
+\emph{Adelic comparison for tensors and Hodge filtrations},
+OpenAI Math Release preprint, December 11, 2026.
+目录 \texttt{preprints/\allowbreak{}Adelic-\allowbreak{}comparison-\allowbreak{}for-\allowbreak{}tensors-\allowbreak{}and-\allowbreak{}Hodge-\allowbreak{}filtrations-\allowbreak{}December-\allowbreak{}11-\allowbreak{}2026}，
+\href{https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{[PDF 链接]}.
+即 \cite{Abc} 源文件中的 \texttt{\textbackslash bibitem\{Arit\allowbreak{}hmeticEstima\allowbreak{}tes\}}（行 7001--7005），被其 \texttt{prices:input} 作为 \texttt{Theorem A.\allowbreak{}1} 引用；本仓库源码 docstring 亦以内部标签 \texttt{thm:Aprices} 与 \texttt{sec:H1} 记录相关定理/小节位置。
+
+\bibitem{EuclideanTensor}
+OpenAI,
+\emph{Euclidean geometry in the asymptotic spectrum of tensors},
+OpenAI Math Release preprint, November 24, 2026.
+目录 \texttt{preprints/\allowbreak{}Euclidean-\allowbreak{}geometry-\allowbreak{}in-\allowbreak{}the-\allowbreak{}asymptotic-\allowbreak{}spectrum-\allowbreak{}of-\allowbreak{}tensors-\allowbreak{}November-\allowbreak{}24-\allowbreak{}2026}，
+\href{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}{[PDF 链接]}.
+据 \path{HANDOFF.md} \S 4，\cite{ATG} 的 Corollary 5.8 证明调用其 Theorem 6.1（\cite{Abc} 源文件第 7013--7017 行的 \texttt{Euclidean\allowbreak{}Geometry} 条目亦列此文）。
+
+\bibitem{VojtaOpenAI}
+OpenAI,
+\emph{Vojta's conjecture and strong Bombieri--Lang},
+OpenAI Math Release preprint, December 11, 2026.
+目录 \texttt{preprints/\allowbreak{}Vojtas-\allowbreak{}conjecture-\allowbreak{}and-\allowbreak{}strong-\allowbreak{}Bombieri-\allowbreak{}Lang-\allowbreak{}December-\allowbreak{}11-\allowbreak{}2026}，
+\href{https://github.com/openai/math/blob/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{[PDF 链接]}
+（亦见 \path{_abc_main.tex} 第 7007--7011 行 \texttt{\textbackslash bibitem\{Effe\allowbreak{}ctiveVojta\allowbreak{}\}}）。
+
+\bibitem{BSD}
+OpenAI,
+\emph{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\mathbb Q$},
+OpenAI Math Release preprint, December 19, 2026.
+目录 \texttt{preprints/\allowbreak{}On-\allowbreak{}the-\allowbreak{}Birch-\allowbreak{}and-\allowbreak{}Swinnerton-\allowbreak{}Dyer-\allowbreak{}Conjecture-\allowbreak{}for-\allowbreak{}elliptic-\allowbreak{}curves-\allowbreak{}over-\allowbreak{}Q-\allowbreak{}December-\allowbreak{}19-\allowbreak{}2026}（PDF 为其中 \path{paper.pdf}：
+\href{https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf}{[PDF 链接]}）。
+\path{HANDOFF.md} \S 4 中简写的目录名 \texttt{On-\allowbreak{}the-\allowbreak{}BSD-\allowbreak{}Conjecture-\allowbreak{}for-\allowbreak{}elliptic-\allowbreak{}curves-\allowbreak{}over-\allowbreak{}Q} 是缩略写法，正式 slug 以本条全名为准。据该目录摘要与 \path{HANDOFF.md} \S 4 核查：该文证明每个 $E/\mathbb Q$ 的\textbf{秩相等} $\operatorname{rank}E(\mathbb Q)=\operatorname{ord}_{s=1}L(E,s)$，\textbf{一般领头系数公式未在该篇确立}；其原文声明 restriction families 使用 \texttt{[ATG Theorem 5.\allowbreak{}8]}（即 \cite{ATG} 中标签为 \texttt{modular:cor:h\allowbreak{}ilbert} 的结果）与 \texttt{[SimAdelic Theorem 1.\allowbreak{}3]}（\cite{SimAdelic}），证明纲要含“canonical height makes the group of rational points modulo torsion a Euclidean lattice”及上下界 $2m\le m+\mathcal Q$。
+同一 Dec 19 批次（family 386）的其它预印本（仅作背景列出，本文未把它们用作证明工具）包括：\emph{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields}（\texttt{preprints/\allowbreak{}Finiteness-\allowbreak{}of-\allowbreak{}Tate-\allowbreak{}Shafarevich-\allowbreak{}groups-\allowbreak{}of-\allowbreak{}abelian-\allowbreak{}varieties-\allowbreak{}over-\allowbreak{}number-\allowbreak{}fields-\allowbreak{}December-\allowbreak{}19-\allowbreak{}2026}）；\emph{The Riemann hypothesis for elliptic curves over $\mathbb Q$ and their symmetric powers}（\texttt{preprints/\allowbreak{}The-\allowbreak{}Riemann-\allowbreak{}hypothesis-\allowbreak{}for-\allowbreak{}elliptic-\allowbreak{}curves-\allowbreak{}over-\allowbreak{}Q-\allowbreak{}and-\allowbreak{}their-\allowbreak{}symmetric-\allowbreak{}powers-\allowbreak{}December-\allowbreak{}19-\allowbreak{}2026}）；\emph{The Tate conjecture for divisors in positive characteristic}（\texttt{preprints/\allowbreak{}The-\allowbreak{}Tate-\allowbreak{}conjecture-\allowbreak{}for-\allowbreak{}divisors-\allowbreak{}in-\allowbreak{}positive-\allowbreak{}characterist\allowbreak{}ic-\allowbreak{}December-\allowbreak{}19-\allowbreak{}2026}），PDF 路径均在各自目录下的 \path{paper.pdf}。
+
+% ---------------- C. 外部 Lean 仓库与数学库 ----------------
+\bibitem{OpenAIMath}
+OpenAI, \textbf{openai/math} Lean 4 形式化仓库，\url{https://github.com/openai/math}.
+本文直接核实的本地 pin（\texttt{HEAD}）为
+\texttt{25d68c071b48\allowbreak{}59f800ddbe07\allowbreak{}a3d51f378301\allowbreak{}04d2}
+（工具链 \texttt{leanprover/\allowbreak{}lean4:v4.\allowbreak{}34.\allowbreak{}1}）：
+\begin{itemize}
+  \item \texttt{lean/\allowbreak{}OAI/\allowbreak{}NumberTheory/\allowbreak{}Extended\allowbreak{}RiemannHypot\allowbreak{}hesis/\allowbreak{}Price/}（实测 60 个 \texttt{.\allowbreak{}lean} 文件）：含 \texttt{FlexPrice}、\texttt{Price}、\texttt{ColdPrice}；\path{Price/Global.lean} 中的 \texttt{Price.\allowbreak{}localProduct\allowbreak{}Formula} 与 \texttt{ColdPrice.\allowbreak{}exists\_\allowbreak{}pf} 已证。证明链（据 \path{HANDOFF.md} \S 4）为 \texttt{Height/\allowbreak{}Obstruction.\allowbreak{}archOnly\_\allowbreak{}height} $\to$ \texttt{Height.\allowbreak{}exists\_\allowbreak{}price} $\to$ \texttt{Envelope.\allowbreak{}thermalize} $\to$ \texttt{localProduct\allowbreak{}Formula} $\to$ \texttt{exists\_\allowbreak{}pf}，核查无 \texttt{sorry}/\texttt{axiom}。
+  \item \texttt{lean/\allowbreak{}OAI/\allowbreak{}Algebraic\allowbreak{}Geometry/\allowbreak{}Function\allowbreak{}FieldBSD/\allowbreak{}Heights/}（实测 33 个 \texttt{.\allowbreak{}lean} 文件）：\path{NeronTateHeight.lean} 的 \texttt{Base.\allowbreak{}absDeg} 与 \texttt{IsHeight}（值域含 $\mathbb Q$ 的绝对次数高度），\path{Pairing.lean} 的 \texttt{extend\_\allowbreak{}pairing\_\allowbreak{}rat}，\path{Reg.lean} 的 \texttt{IsRegulator}、\texttt{BasisMod}、\texttt{ModTor}（及 \texttt{RegAPI}），以及 \texttt{Northcott}、\texttt{ProperModel}、\texttt{Vertical}/\texttt{Vertical\allowbreak{}Bound}、\texttt{Section}/\texttt{SecEval}、\texttt{MWSpec} 等。
+\end{itemize}
+旧稿与部分源码 docstring 另引用 \texttt{openai/\allowbreak{}math} commit \texttt{d8a83e95f278\allowbreak{}4780115951f4\allowbreak{}e26343f0de30\allowbreak{}5676}；在该记录中 \texttt{thm:A3} 的概率陈述本身没有单独的同名 Lean 定理文件。本仓库不把 \texttt{openai/\allowbreak{}math} 作为 Lake 依赖导入。
+
+\bibitem{Mathlib}
+The mathlib Community,
+\emph{Mathlib4}, Lean 4 formalisation of mathematics,
+\url{https://github.com/leanprover-community/mathlib4}.
+版本 \texttt{v4.\allowbreak{}34.\allowbreak{}1}；旧稿 \texttt{\textbackslash bibitem\{Math\allowbreak{}lib\}} 记录的 commit 为 \texttt{d13f23b723b8\allowbreak{}a846827a245b\allowbreak{}89c10fc7d3f1\allowbreak{}1612}（旧稿标有提交前按 \texttt{lake-\allowbreak{}manifest} 复核的提示，本文照实保留该说明）。
+本文用到的 Mathlib 对象包括 \texttt{Weierstrass\allowbreak{}Curve.\allowbreak{}\ensuremath{\Delta}}（本仓库 \texttt{Weierstrass\allowbreak{}Curve.\allowbreak{}\ensuremath{\Delta}\_\allowbreak{}short} 证明其与 $4f^3+27g^2$ 差 $-16$ 倍）、PID 上的 \texttt{Submodule.\allowbreak{}exists\_\allowbreak{}smith\_\allowbreak{}normal\_\allowbreak{}form\_\allowbreak{}of\_\allowbreak{}rank\_\allowbreak{}eq}、\texttt{Matrix.\allowbreak{}submatrix\_\allowbreak{}id\_\allowbreak{}id}、\texttt{Equiv.\allowbreak{}ofBijective} 与微积分斜率极限引理等。
+
+\bibitem{Lean4}
+L.~de Moura, S.~Ullrich et al.,
+\emph{The Lean 4 theorem prover and programming language},
+\url{https://leanprover.github.io/}；本仓库工具链为 \texttt{leanprover/\allowbreak{}lean4:v4.\allowbreak{}34.\allowbreak{}1}。
+
+\bibitem{Aglib}
+\texttt{kangxyz}（仓库属主标识）, \textbf{Aglib}：Lean 4 algebraic geometry library，
+\url{https://github.com/kangxyz/aglib}（旧稿记录 commit \texttt{4f65be4eafa8\allowbreak{}964bd1f7a836\allowbreak{}82e99aa8165b\allowbreak{}d418}；作者正式署名与许可证核对在旧稿中标 \texttt{todo}，本文按仓库属主名引用）。
+本文与 PR \#27--\#44 用到的 Aglib 接口包括：\path{Weierstrass/Projective.lean} 的 \texttt{scheme}、\texttt{structure\allowbreak{}Map}、\texttt{infinity\allowbreak{}Section}、\texttt{infinity\allowbreak{}Section\_\allowbreak{}structure}；\path{SmoothLoci.lean} 的 \texttt{infinity\allowbreak{}SmoothChart}、\texttt{infinity\allowbreak{}SmoothSectio\allowbreak{}n}、\texttt{infinity\allowbreak{}SmoothOpen}；\texttt{IsRelative\allowbreak{}Effective\allowbreak{}Cartier}；\path{GraphIdeal.lean} 的 \texttt{SmoothRelati\allowbreak{}veDivisor\allowbreak{}Ideal} 与 \texttt{sectionIdeal\_\allowbreak{}isLocally\allowbreak{}RankOne}；\texttt{Effective\allowbreak{}CartierDivis\allowbreak{}or/\allowbreak{}Smooth/\allowbreak{}Ideal.\allowbreak{}lean} 的 \texttt{Scheme.\allowbreak{}Hom.\allowbreak{}idealModule\_\allowbreak{}isLocally\allowbreak{}RankOne\_\allowbreak{}of\_\allowbreak{}smooth\_\allowbreak{}of\_\allowbreak{}finite\_\allowbreak{}flat}（其陈述与 \texttt{SmoothRelati\allowbreak{}veDivisor\allowbreak{}Ideal} 逐字相同，是 PR \#44 消去 \texttt{hstd} 的关键）；\texttt{isLocally\allowbreak{}RankOne\_\allowbreak{}of\_\allowbreak{}cover\_\allowbreak{}restrict}、\texttt{isLocally\allowbreak{}RankOne\_\allowbreak{}of\_\allowbreak{}iso}、\texttt{pullback\_\allowbreak{}locallyRank\allowbreak{}One}；\texttt{idealPullbac\allowbreak{}kMap\_\allowbreak{}isIso\_\allowbreak{}of\_\allowbreak{}flat}；以及 \path{IdealSheaf/Cartier/Product.lean} 的 \texttt{Cartier.\allowbreak{}cartierIdeal\allowbreak{}TensorProduc\allowbreak{}t}（打开相应命名空间后写作 \texttt{cartierIdeal\allowbreak{}TensorProduc\allowbreak{}t}，PR \#40/\#41 用于除子乘积/加法）。
+
+\bibitem{PaperLib}
+Google DeepMind, \textbf{PaperLib}（\texttt{google-\allowbreak{}deepmind/\allowbreak{}formal-\allowbreak{}papers}），\url{https://github.com/google-deepmind/formal-papers}。
+核查记录见 \path{HANDOFF.md} \S 4（本地 sparse 检出 HEAD \texttt{147a587fa610\allowbreak{}7c25dde3dc9e\allowbreak{}c88d9af98725\allowbreak{}30c8}）：\path{PaperLib/Meta/Megatheorem.lean} 的 \texttt{megatheorem} 宏展开为私有公理 \texttt{foo.\allowbreak{}megatheorem\allowbreak{}Ax} 与对应定理（本仓库禁用此类机制）；所关心的 12 个代数几何模块不接触 \texttt{AbelianVarie\allowbreak{}ty}/\texttt{megatheorem}，其中 \texttt{LogDiscrepan\allowbreak{}cy.\allowbreak{}IsKltOn}、\texttt{Divisor/\allowbreak{}Pullback}、\texttt{Weierstrass\allowbreak{}Pencil}、\texttt{Negativity\allowbreak{}Lemma} 被项目列为未来候选参考组件（尚未接入本仓库）。
+
+\bibitem{AtlasLean}
+\texttt{atlas-\allowbreak{}lean}（Lean 4 algebraic geometry / log pairs 项目；旧稿 \texttt{\textbackslash bibitem\{Atla\allowbreak{}sLean\}} 记为 Meta AI，仓库路径记为 \path{facebookresearch/atlas-lean}，维护者与许可证在旧稿标 \texttt{todo} 待确认）。
+本仓库 \path{BirkarProblem6/Vendor/LogPairs.lean} 与 \path{Vendor/LogPairsWitness.lean} 为其移植（旧稿注从 \texttt{v4.\allowbreak{}36.\allowbreak{}0} 相关版本移植，含 \texttt{NormalVariet\allowbreak{}y}、\texttt{Canonical\allowbreak{}Data}、\texttt{LogPair}、\texttt{logDiscrepan\allowbreak{}cy}、\texttt{IsKlt}、\texttt{IsLogCanonic\allowbreak{}al}、\texttt{IsQFactorial}）；该移植尚未与本文数值阈值连接。
+
+\bibitem{AlpogeMirror}
+外部仓库 \texttt{alpoge-\allowbreak{}anon-\allowbreak{}claude}，commit \texttt{91ea0fd9}，Lean 工具链 \texttt{v4.\allowbreak{}34.\allowbreak{}1}。
+旧稿 \texttt{\textbackslash bibitem\{Alpo\allowbreak{}geAnon\}} 曾记作者为 “A.~V.~Sutherland et al.” 并标 \texttt{todo} 待核作者归属，故本文不以未经核实的作者姓名署名。本仓库 \path{UsageB/AlpogeVerifiedBridges.lean} 镜像其接口形状的源文件为：\texttt{Q/\allowbreak{}WittVectors\allowbreak{}AndTensors/\allowbreak{}TensorValuat\allowbreak{}ionMetrics/\allowbreak{}Matrix.\allowbreak{}lean}、\texttt{projects/\allowbreak{}06-\allowbreak{}vojta/\allowbreak{}VojtaConject\allowbreak{}ureProved.\allowbreak{}lean}、\texttt{projects/\allowbreak{}02-\allowbreak{}sharp-\allowbreak{}mordell-\allowbreak{}faltings-\allowbreak{}bmy/\allowbreak{}Statements/\allowbreak{}Bogomolov\allowbreak{}MiyaokaYau.\allowbreak{}lean}、\path{further/statements/ManyTermAbc.lean}。这些外部仓库均不作为 Lake 依赖导入。
+
+% ---------------- D. 本项目仓库、PR、合并提交与内部资料 ----------------
+\bibitem{BirkarRepo}
+本项目 Lean 仓库 \texttt{id5463/\allowbreak{}birkar-\allowbreak{}2612-\allowbreak{}25799-\allowbreak{}problem6}，\url{https://github.com/id5463/birkar-2612-25799-problem6}。
+门禁与审计文件：根目录 \path{gate.sh}、\path{Audit.lean}、\path{BirkarProblem6.lean} 与 CI 配置 \path{lean\_action\_ci.yml}。
+本文引用的 PR \#27--\#47 \textbf{均已合入} \texttt{main}（其中 PR \#45、\#46、\#47 在 PR \#44 之后相继合入，当前 \texttt{main} 位于 PR \#47）。当前 \texttt{main} 合并提交（HEAD）为 \texttt{12d976e4ac5e\allowbreak{}441127851b77\allowbreak{}d533c5355549\allowbreak{}3fb5}，门禁运行号 \texttt{51653710545}，当前审计快照为 \textbf{103} 个扫描文件、\textbf{739} 条审计声明（\textbf{13} 条无公理、\textbf{726} 条仅使用标准公理子集）。下列给出已核定的各 PR 合并提交与 CI run；对本次快照更新未提供单独哈希/运行号的条目如实注明，不代拟：
+
+\medskip
+\noindent PR \#27（仿射形式类截面--判别式规则）：merge \texttt{0f8ce0d766f4\allowbreak{}2f6a6d2f3d90\allowbreak{}f3a9d293bdad\allowbreak{}caa2}；PR run \texttt{51506070889}，main run \texttt{51506571069}。\par
+\noindent PR \#28（\texttt{sectionRule\_\allowbreak{}ample\_\allowbreak{}iff}）：merge \texttt{3faa0f37eb8f\allowbreak{}3e235357f5c6\allowbreak{}01027d1c8080\allowbreak{}f3a4}；main run \texttt{51514265924}。\par
+\noindent PR \#29（\texttt{Weierstrass\allowbreak{}Discriminant\allowbreak{}RuleScheme.\allowbreak{}lean}）：merge \texttt{bcb83d8d7352\allowbreak{}7d9786350536\allowbreak{}6e787ed368b2\allowbreak{}397f}；PR run \texttt{51518000663}，main run \texttt{51518373409}。\par
+\noindent PR \#30（$\sigma$ 闭浸入与条件 Cartier 接口）：merge \texttt{8010677904ba\allowbreak{}70f7072f8340\allowbreak{}eb3749bb0960\allowbreak{}347c}；PR run \texttt{51532702642}。\par
+\noindent PR \#31（\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}SectionRule.\allowbreak{}lean}）：merge \texttt{55332c635452\allowbreak{}24e8b858f922\allowbreak{}36204e4cfd52\allowbreak{}d142}；main CI 绿（90 文件 / 630 条历史快照）。\par
+\noindent PR \#32（\texttt{Weierstrass\allowbreak{}SectionDiscr\allowbreak{}iminantRule\allowbreak{}Scheme.\allowbreak{}lean}，加权 $k\sigma$ 打包）：merge \texttt{2dc356435c5d\allowbreak{}aefab423b02b\allowbreak{}34e501d6d33f\allowbreak{}3b40}；PR run \texttt{51620130757}（main 91 文件 / 632 条历史快照）。\par
+\noindent PR \#33（\texttt{Weierstrass\allowbreak{}Demarking.\allowbreak{}lean}）：merge \texttt{caae9273da7f\allowbreak{}c9a51c74afde\allowbreak{}1b998a0f6dff\allowbreak{}d22e}；PR run \texttt{51621405779}，main run \texttt{51621880865}（92 文件 / 650 条历史快照）。\par
+\noindent PR \#34（\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}SectionChart\allowbreak{}Input.\allowbreak{}lean}）：merge \texttt{8cefcc06a8e4\allowbreak{}b6ca18c8308d\allowbreak{}4725f6890f8a\allowbreak{}7dd9}；PR 修复后 run \texttt{51625915536}，main run \texttt{51626417328}（93 文件 / 652 条历史快照）。\par
+\noindent PR \#35（\texttt{Weierstrass\allowbreak{}PriceExample.\allowbreak{}lean}，已合并）：merge \texttt{f6f65e0d8430\allowbreak{}ec1710095d17\allowbreak{}b7f7be62dfff\allowbreak{}124b}；PR 最终 run \texttt{51628825449}，main run \texttt{51629383573}。（早期失败的 \texttt{51627479433}、\texttt{51628289157} 及旧稿撰写时的 \texttt{IN\_\allowbreak{}PROGRESS} 快照均不是最终状态。）\par
+\noindent PR \#36（\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}SectionCarti\allowbreak{}er.\allowbreak{}lean}）：merge \texttt{016e22b53ce0\allowbreak{}291b3a23b2e1\allowbreak{}e631f3a84a5d\allowbreak{}30ab}；PR run \texttt{51627480918}，main run \texttt{51627952728}（94 文件 / 658 条历史快照）。\par
+\noindent PR \#37（\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}SectionPullb\allowbreak{}ack.\allowbreak{}lean}）：merge \texttt{855a077edb23\allowbreak{}be0f797e8d29\allowbreak{}900910506773\allowbreak{}ef87}；CI run \texttt{51630519673}（随后与 PR \#35 合计为 96 文件 / 705 条历史快照）。\par
+\noindent PR \#38（\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}SectionRank\allowbreak{}One.\allowbreak{}lean}）：merge \texttt{0cccf53b1953\allowbreak{}cfdf94b5d3ed\allowbreak{}4023743a1b2b\allowbreak{}960a}；CI run \texttt{51633437402}（97 文件 / 707 条历史快照）。\par
+\noindent PR \#39（\texttt{CartierDivis\allowbreak{}orSum.\allowbreak{}lean}）：merge \texttt{083fd0f65537\allowbreak{}e62000ca9b7a\allowbreak{}7a46d1c01dcd\allowbreak{}27f1}；CI run \texttt{51636485529}（98 文件 / 710 条历史快照）。\par
+\noindent PR \#40（\texttt{Weierstrass\allowbreak{}SectionRule\allowbreak{}OfStd.\allowbreak{}lean}）：merge \texttt{7af148d4d248\allowbreak{}c21176790834\allowbreak{}80d47ab36832\allowbreak{}c5e3}；CI run \texttt{51637853798}（99 文件 / 714 条历史快照）。\par
+\noindent PR \#41（\texttt{CartierZero\allowbreak{}DivisorSum.\allowbreak{}lean}；\texttt{isRelative\allowbreak{}Effective\allowbreak{}Cartier\_\allowbreak{}ker\_\allowbreak{}mul} 带 \texttt{Flat} 参数）：merge \texttt{45c451b3dbdb\allowbreak{}15285cdda044\allowbreak{}32c636111340\allowbreak{}227e}；CI run \texttt{51639500226}（100 文件 / 717 条历史快照）。\par
+\noindent PR \#42（\texttt{Weierstrass\allowbreak{}SectionDiscr\allowbreak{}iminantRule\allowbreak{}Full.\allowbreak{}lean}）：merge \texttt{a2ed5b4746f0\allowbreak{}c78989d17609\allowbreak{}c4b97f6b70f8\allowbreak{}20a0}；修复后 CI run \texttt{51641418469}（101 文件 / 722 条历史快照）。\par
+\noindent PR \#43（\texttt{Weierstrass\allowbreak{}Bridge.\allowbreak{}lean}）：merge \texttt{fc32a1cc55ff\allowbreak{}e02633270226\allowbreak{}04ed982d606a\allowbreak{}2217}；第四次 CI run \texttt{51645571066}（102 文件 / 725 条历史快照）。\par
+\noindent PR \#44（\texttt{Weierstrass\allowbreak{}Unconditiona\allowbreak{}l.\allowbreak{}lean}）：证明 \texttt{smoothRelati\allowbreak{}veDivisor\allowbreak{}Ideal} 与小写定理 \texttt{infinity\allowbreak{}SectionCarti\allowbreak{}erInput}，给出 \texttt{NoInput} 规则族（该 PR 的旧 HEAD 不作为当前快照）。\par
+\noindent PR \#45（\texttt{Rules/\allowbreak{}CartierZero\allowbreak{}DivisorSum.\allowbreak{}lean}）：新增已审计定理 \texttt{isEffective\allowbreak{}Cartier\_\allowbreak{}ker\_\allowbreak{}mul}，计入当前 739 条审计快照（该 PR 单独的 merge commit 与 CI run 号未在本次快照更新中给出，其内容已包含在当前 HEAD \texttt{12d976e4ac5e\allowbreak{}441127851b77\allowbreak{}d533c5355549\allowbreak{}3fb5} 中）。\par
+\noindent PR \#46（\texttt{StringTheory/\allowbreak{}Weierstrass\allowbreak{}Bridge.\allowbreak{}lean}）：新增已审计定理 \texttt{weierstrass\_\allowbreak{}total\_\allowbreak{}mult\_\allowbreak{}le}，计入当前 739 条审计快照（单独的 merge commit 与 CI run 号未在本次快照更新中给出，其内容已包含在当前 HEAD 中）。\par
+\noindent \textbf{PR \#47（当前 \texttt{main} HEAD）}（\texttt{Rules/\allowbreak{}CartierDivis\allowbreak{}orSum.\allowbreak{}lean}）：新增已审计定理 \texttt{isSMulRegula\allowbreak{}r\_\allowbreak{}pow} 与 \texttt{monicPoly\allowbreak{}CartierDivis\allowbreak{}orObj\_\allowbreak{}pow}；merge commit \texttt{12d976e4ac5e\allowbreak{}441127851b77\allowbreak{}d533c5355549\allowbreak{}3fb5}；门禁 run \texttt{51653710545}（\textbf{103} 个扫描文件、\textbf{739} 条审计声明：\textbf{13} 条无公理、\textbf{726} 条仅使用 \texttt{propext}、\texttt{Classical.\allowbreak{}choice}、\texttt{Quot.\allowbreak{}sound} 子集，$13+726=739$）。PR \#45--\#47 的新声明都在既有 \texttt{.\allowbreak{}lean} 文件中追加，故扫描文件数保持 103 不变，无公理计数保持 13 不变，四条新定理使审计声明总数净增 4。
+
+\medskip
+\noindent 内部核对材料（均位于目录 \path{I:/birkar-paper-draft}，除非另注）：\path{paper-draft.md}（被转换的 582 行 Markdown 底稿）、\path{HANDOFF.md}（特别是 \S 9.2 与 \S 13.13--\S 13.20）、\path{page0-option2-elliptic-rule.md}（方案 2 修订稿）、\path{demarker-notes.md}（PR \#33 的 18 条声明与 \texttt{Demarking\allowbreak{}Input} 字段说明）、\path{example-notes.md}（PR \#35 的 43 条定理清单与精度说明），以及只读背景文件 \path{UnifiedDivisorRules.tex}、\path{TheoremsInventory.tex}、\path{README.md}、\path{Problem6-novelty-notes.md}、\path{PaperStructureCatalog.md}、\path{page0-candidate3-elliptic-group.md} 与 \path{_abc_main.tex}。项目 Lean 仓库 \path{docs/FTheoryEllipticRuleAndLctAudit.md} 中的 prose/脚本估计均按未形式化或外部转述处理。Birkar 原文的背景定理账本快照（\texttt{theorems\_\allowbreak{}proved = 0/\allowbreak{}61}）属于外部账本仓库记录，不是本文定理。
+
+\end{thebibliography}
