@@ -12,7 +12,7 @@
 | `refs.tex` | 内联自包含参考文献（`thebibliography` + `\bibitem`），由 `main.tex` 末尾的 `\input{refs}` 引入；不需要 `.bib` 文件，也不需要 BibTeX/Biber。 |
 | `README.md` | 本编译说明。 |
 | `../manuscript-notes.md` | 相对 `paper-draft.md` 的逐项修改记录、修正理由、快照更新记录与尚未解决事项（位于上一级目录 `I:\birkar-paper-draft\manuscript-notes.md`）。 |
-| `main.pdf` 及 `main.aux/.log/.out/.toc` | 实测编译生成的 PDF（当前为 165 页）与辅助文件。可删除后用下面两次命令重新生成。 |
+| `main.pdf` 及 `main.aux/.log/.out/.toc` | 实测编译生成的 PDF（当前为 166 页）与辅助文件。可删除后用下面两次命令重新生成。 |
 
 ## 编译方法（必须使用 XeLaTeX）
 
@@ -71,7 +71,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 - 两遍 `xelatex` 进程退出码均为 **0**；
 - 以 `!` 开头的 LaTeX 错误数为 **0**（使用 `-halt-on-error` 也无中断）；
-- 输出 `main.pdf`：**165 页**（实测 1,054,534 字节，约 1029 KB，随微调可能略有字节变化）；
+- 输出 `main.pdf`：**166 页**（实测 1,062,156 字节，约 1037 KB，随微调可能略有字节变化）；
 - 未定义的 `\ref` 或 `\cite` 数为 **0**（无 `Reference ... undefined` / `Citation ... undefined` / `There were undefined references`）；
 - 缺字警告 `Missing character` 数为 **0**（中文、数学符号与 `\ensuremath` 希腊字母全部有字形渲染）；
 - `Overfull \hbox` 数为 **0**，`Overfull \vbox` 数为 **0**（横向与纵向均无溢出版心的盒子）；
