@@ -15,7 +15,9 @@ written. All Lean declaration names quoted in the draft were read out of the
 local source trees (`I:\birkar-p0-work\tree_full\BirkarProblem6\`,
 `I:\birkar-psi-staging\BirkarProblem6\`).
 
-**Docs consistency pass (2026-12-25).** Birkar section pointers, the
+**Final Lean snapshot sync (2026-12-25, frozen `main`).** All current Lean-snapshot numbers in `UnifiedDivisorRules.tex`, `TheoremsInventory.tex` and this `README.md` have been advanced to final frozen `main` = **`72f16d9b515d`** (full merge commit `72f16d9b515dc3ce13f2c6995fa39a3690121410`, PR #69), CI gate run **`51784571081`** (`success`): **119 Lean files scanned / 1437 declarations audited (51 axiom-free, 1386 using only subsets of `[propext, Classical.choice, Quot.sound]`)**, `51 + 1386 = 1437`. **PRs #27–#69 are all merged**; PR #18 was closed unmerged on 2026-12-25 and there are **no open PRs**. Representative rows for PRs #50 and #52–#69 were added to the module tables, and every declaration name in those new rows was verified programmatically against that PR's added `#print axioms` entries on `main`'s first-parent chain and against final `Audit.lean`. `flat` of relative sums is derived (PR #48, not an open hypothesis). Details below.
+
+**Earlier docs consistency pass (2026-12-25, historical pass description).** Birkar section pointers, the
 bibliography, the Lean audit snapshot and the Lean-module tables of
 `UnifiedDivisorRules.tex` and `TheoremsInventory.tex` (and matching entries
 here) were updated in a documentation-only pass — still **no `pdflatex`,
@@ -36,12 +38,12 @@ restored from the verified clean text and re-synced to commit `c61f6f38`
 
 | File | Size | What it is |
 | --- | ---: | --- |
-| `UnifiedDivisorRules.tex` | 5790 lines | Main paper source: abstract, 8 sections, 4 appendices, inline `thebibliography` (14 bibitems). |
-| `TheoremsInventory.tex` | 419 lines | Standalone theorem → module → audit inventory (longtable; its newer-module rows cover the **#27–#49** module set with block header label `PRs #27--#49` (including the PR #45–#49 rows added 2026-12-25), plus shared preamble macros), plus the consolidated residual `\todo` list. Snapshot numbers refreshed to `c61f6f38` / 104 / 799. |
+| `UnifiedDivisorRules.tex` | 6019 lines | Main paper source: abstract, 8 sections, 4 appendices, inline `thebibliography` (14 bibitems). Lean module tables (`tab:modules` and App. C) cover PRs #27–#69 at the final `72f16d9b` / 119 / 1437 snapshot. |
+| `TheoremsInventory.tex` | 457 lines | Standalone theorem → module → audit inventory (longtable; newer-module rows cover the historical `#27–#49` / `PRs #27--#49` batch labels plus a new block for PRs #50 and #52–#69 through final `main`, plus shared preamble macros), plus the consolidated residual `\todo` list. Current audit snapshot refreshed to `72f16d9b` (full `72f16d9b515dc3ce13f2c6995fa39a3690121410`, PR #69) / 119 / 1437 (51 axiom-free, 1386 standard-subset), gate run `51784571081`. |
 | `Problem6-novelty-notes.md` | 119 lines | Novelty-audit evidence file (written by the parent agent, not by this draft pass): exact Birkar line ranges for what the paper already contains, and the resulting positioning rules. Read it alongside the paper. |
 | `flat-notes.md` | notes | Port log for #48 and line-by-line TauCeti (Apache-2.0) attribution for `flat_ker_mul_subschemeι_comp` / `isRelativeEffectiveCartier_ker_mul'` (author notes of #48). |
 | `demark-core-notes.md` | notes | `DemarkingCore` (#49) design, minimality and survey of external Lean formalisations (Kodaira vanishing, Néron–Severi, Fano rigidity) (author notes of #49). |
-| `README.md` | this file | Draft notes, current Lean snapshot and #27–#49 module coverage, structure map, compile instructions, residual `\todo` list, open/blocked items. |
+| `README.md` | this file | Draft notes, current Lean snapshot and #27–#69 module coverage, structure map, compile instructions, residual `\todo` list, open/blocked items. |
 | `docs-cleanup-notes.md` | report | Change-by-change log and unresolved items for the documentation consistency clean-up. |
 
 **Provenance of the Birkar citations.** All section/label/line references to
@@ -87,40 +89,27 @@ that file:
 
 ---
 
-## Current Lean snapshot and what is / is not formalised (PRs #27–#49)
+## Current Lean snapshot and what is / is not formalised (PRs #27–#69, final frozen snapshot)
 
-**Current audit snapshot (`main` HEAD).** As of commit `c61f6f38` (PR #51 gate-axiom-regex fix; PR #48 and #49 just before);
-#45–#47 just before), i.e. full merge commit
-**`c61f6f380d9a16a402ee04d496b3eb8c6cac9454`** (**PR #51**, current `main` HEAD; merge
-commit of **PR #49** **`e433867d1ddeb0674c7830dcc896ace3bfb600dc`** merged immediately
-before it, and **PRs #45–#47** merged just before that):
+**Current audit snapshot (`main` HEAD, final frozen).** Lean `main` is frozen at PR #69, full merge commit
+**`72f16d9b515dc3ce13f2c6995fa39a3690121410`** (short hash `72f16d9b` / `72f16d9b515d`); PR #67's merge `54248893fa0d...` is immediately before it on `main`'s first-parent chain. **PRs #27–#69 are all merged**; PR #18 (`agent/flex-universal`) was closed **unmerged** on 2026-12-25 (recorded in repo PR #68), so there are **zero open PRs**.
 
-* **`main` gate result: 104 Lean files scanned / 799 audited declarations
-  (18 axiom-free, 781 using only subsets of `[propext, Classical.choice, Quot.sound]`)**
-  (note `18 + 781 = 799`; the intermediate pre-#48 figure 794 is superseded).
-* **CI gate run: `51731661038`** (post-merge `main` run for #48, success).
-* Historical progression (not current numbers): #49's `main` run was `51725223229`
-  (104 files / 794 declarations then, superseded by 799); #47's was `51653710545`
-  (103 / 739 then); #44's merge was `afdf53b653...` (103 / 735 then).  All older counts
-  (`517 / 11 / 506`, `735`, `739`, `794`) and gate runs (`50999157039`, `51649172660`)
-  are superseded by the `104 / 799` (`18`/`781`) figures and run `51731661038` above.
-  Those `104 / 799` and `c61f6f38` / `51731661038` numbers were also refreshed into
-  `UnifiedDivisorRules.tex` (§7.1 and App. C) and `TheoremsInventory.tex` by the main agent.
+* **`main` gate result: 119 Lean files scanned / 1437 audited declarations (51 axiom-free, 1386 using only subsets of `[propext, Classical.choice, Quot.sound]`)**
+  (`51 + 1386 = 1437`; matches exact strings `OK: Scanned 119 Lean files; zero sorry/admit/axiom/implemented_by/extern in code.` and `OK: Audited 1437 declarations (51 axiom-free, 1386 using only subsets of ['Classical.choice', 'Quot.sound', 'propext']).`).
+* **CI gate run: `51784571081`** (post-merge `main` run for PR #69, `conclusion = success`, head SHA `72f16d9b515dc3ce13f2c6995fa39a3690121410`).
+* **What 119 files means:** `gate.sh` scans `BirkarProblem6/**/*.lean` plus root `BirkarProblem6.lean`. On final `main`, `BirkarProblem6.lean` has 118 unique `import` lines matching the 118 modules under `BirkarProblem6/` (none missing, none extra), so `118 + 1 = 119` files are scanned. `Audit.lean` (1437 distinct `#print axioms` directives after stripping comments) is not in the lexical scan list but is executed and cross-checked by `gate.sh`.
+* **Historical progression (superseded, kept as history only):**
+  - PR #44: 103 files / 735 declarations (merge `afdf53b653e122e45ab7703ff3a80badda06295c`, main run `51649609986`).
+  - PR #45 / #46 / #47 (existing files only): 103 files throughout; audits 736 / 737 / **739** (PR #47 `103 / 739` = 13 + 726, merge `12d976e4ac5e441127851b77d533c53555493fb5`, main run `51653710545`). All 739 PR-#47 declarations remain in the final 1437.
+  - PR #49 merged before PR #48 on `main` first-parent: PR #49 (`e433867d1dde`, run `51725223229`) added `WeierstrassDemarkingCore.lean` (+55 audited entries) → 104 files / 794; PR #48 (`c669051ac7f4ab9e499a08555ab845e585591990`, run `51725969783`) appended to `Rules/CartierZeroDivisorSum.lean` (+5 audited entries out of 12 new in-file lemmas) → 104 files / **799**.
+  - PR #51 (`c61f6f380d9a16a402ee04d496b3eb8c6cac9454`, main run `51731661038`) changed `gate.sh` regex only (at that time 799 directives, old regex parsed 798); count stayed 104 / 799 (18 axiom-free + 781 standard-subset then). *(Older README text mistakenly labelled run `51731661038` as "#48's run"; it is PR #51's main run — corrected above.)*
+  - Linear first-parent path from 104 / 799 to final 119 / 1437: #52 (105/831), #50 (106/884), #53 (107/890), #61 (107/890, CI cache), #57 (108/957), #56 (109/1064), #55 (110/1131), #54 (111/1212), #60 (112/1237), #58 (113/1281), #59 (114/1306), #62 (115/1336), #64 (116/1356), #63 (117/1381), #65 (117/1381, hygiene), #66 (117/1384), #68 (117/1384, docs), #67 (118/1406), #69 (**119/1437**). Net change after PR #51: **15 new modules** (`104 + 15 = 119` scanned files) and **+638 audited declarations** (`799 + 638 = 1437`; relative to PR #47's 739 it is **+698**). All these per-PR node numbers were computed by reading `Audit.lean` and the tree at each first-parent commit on `main` via `gh api`. Final values `119 / 1437` (`51`/`1386`) and run `51784571081` supersede all of them and were also refreshed into `UnifiedDivisorRules.tex` (§7.1 and App. C) and `TheoremsInventory.tex`.
 
 **Module tables pointers (and what those tables currently list).**
 
-* `UnifiedDivisorRules.tex` §7.2 module architecture longtable (`tab:modules`) and Appendix C `tab:audit` (theorem → module
-  → Lean declaration table, ~120 original data rows plus the appended newer-module blocks) list the original formalisation
-  modules plus the **#27–#49** module set, including the **PR #45–#49** rows added in the 2026-12-25 docs update
-  (`isEffectiveCartier_ker_mul`; `weierstrass_total_mult_le`; `isSMulRegular_pow`, `monicPolyCartierDivisorObj_pow`;
-  `flat_ker_mul_subschemeι_comp`, `isRelativeEffectiveCartier_ker_mul'` plus the 10 `CartierSumFlat` lemmas; the PR #49
-  `WeierstrassDemarkingCore` rows); the old `isRelativeEffectiveCartier_ker_mul` row marks `hflat` as **derivable (PR #48), not an open hypothesis**; snapshot numbers are `c61f6f38` / 104 / 799.
-* `TheoremsInventory.tex` standalone longtable likewise carries the newer-module blocks with header label
-  `PRs #27--#49`, the PR #45–#49 rows, the `c61f6f38` / 104 / 799 audit row, and the `flat` status cell
-  updated to `hflat` derivable (PR #48).
-* This README summary (covering **#27–#49**) and the `.tex` tables now agree: the `.tex` tables carry the
-  corresponding PR #45–#49 rows and the updated `flat` status, so the summary below is no longer the only
-  authoritative source for #45–#49.
+* `UnifiedDivisorRules.tex` §7.2 module architecture longtable (`tab:modules`) and Appendix C `tab:audit` list the original formalisation modules, the historical **#27–#49** batch (with batch subheaders retained and labelled), and the **new rows for PRs #50 and #52–#69** (modules `WeierstrassDemarkingDischarge`, `WeierstrassDivisionPoly`, `Ports/Adjunction`, `WeierstrassCommonAmbientRule`, `WeierstrassOpenSubfunctorA3`, `WeierstrassDemarkingGen`, `Ports/Intersection`, `WeierstrassReconstructibility`, `GeneralHMTCBridge`, `WeierstrassNumericalAlignment`, `Ports/Kodaira`, `Cy3CodimTwoCollision`, `WeierstrassQuasiFinite`, `WeierstrassDemarkingDischarge2`, `WeierstrassRelativeStructure`, plus the PR #66 additions in `Cy3CodimTwoCollision`), plus the zero-audit-delta merges PR #61 / #65 / #68. The old `isRelativeEffectiveCartier_ker_mul` row marks `hflat` as **derivable (PR #48), not an open hypothesis**; snapshot numbers are `72f16d9b` (PR #69) / 119 / 1437 (51 axiom-free, 1386 standard-subset) and run `51784571081`.
+* `TheoremsInventory.tex` standalone longtable likewise carries the historical newer-module blocks (`PRs #27--#49`, `PRs #45--#49` — kept as labelled historical batch names) and a new block `Modules and declarations merged after PR #51 up to final frozen main (PRs #50, #52–#69; ...)`, the updated audit Fact row with `72f16d9b` / 119 / 1437 / 51 / 1386 / run `51784571081`, and `hflat` derivable (PR #48). Status cells in the new block use `P / I` where both proved theorems and structures/interfaces appear (with `PriceInput`, `DemarkingGen`, `CodimTwoLctLowerInput` etc. explicitly described as hypothesis bundles / skeletons).
+* This README summary (covering **#27–#69**) and the `.tex` tables now agree on the final snapshot and on which PRs belong to which historical batch.
 
 **What landed in PRs #27–#49 (module coverage).**
 
@@ -162,7 +151,7 @@ before it, and **PRs #45–#47** merged just before that):
   `isSMulRegular_pow` and `monicPolyCartierDivisorObj_pow` — powers of regular elements and
   `k`-fold powers of monic principal Cartier zero divisors (`Z(f^k)`).
 * **PR #48 (`Rules/CartierZeroDivisorSum.lean`, helpers in `CartierSumFlat` namespace; merge
-  `c61f6f380d9a16a402ee04d496b3eb8c6cac9454`, current HEAD):**
+  `c669051ac7f4ab9e499a08555ab845e585591990`; main run `51725969783`):** (merged immediately after PR #49 `e433867d...` on `main`'s first-parent chain; the later PR #51 gate-regex merge `c61f6f38...` is no longer HEAD)
   `flat_ker_mul_subschemeι_comp` proves `Flat ((i₁.ker * i₂.ker).subschemeι ≫ p)` from flatness
   of each summand (`h₁ : Flat (i₁ ≫ p)`, `h₂ : Flat (i₂ ≫ p)`) and local rank one (only `k₁`
   mathematically needed; `_k₂` position kept in signature).  Consequently
@@ -196,39 +185,41 @@ before it, and **PRs #45–#47** merged just before that):
     shows `σ' ≠ σ` is impossible there — so it proves non-emptiness/consistency of the input
     structure only, **not** geometric existence or geometric discharge.
 
+**What landed in PRs #50 and #52–#69 (final snapshot sync; PRs #27–#69 all merged).**
+
+Exact audited counts below are verified first-parent deltas in `Audit.lean` on `main` (more accurate than PR-description estimates in a few PR bodies). Listed in `main` first-parent merge order:
+
+* **PR #52 (`StringTheory/WeierstrassDemarkingDischarge.lean`, merge `c3c5a88baab7`, main run `51739712073`, +32 audited; node 105/831):** builds `demarkingDischargeCore` / `demarkingDischargeInput` on the point set `dcBase k` of Aglib's `ℙ²_k` and ruled set `dcTotal k = dcBase k × k`, proving all 22 fields on that model (`weierstrass_cy3_demarking_discharge`) with non-constant `h0` and non-trivial `LinearlyEquivalent`. *Source-verified caveat (merged file docstring):* total space is **not** an elliptic CY3, model has `π=π'` and `σ=σ'` so `hsecond` is vacuous, and `h0`/`h0ω` are combinatorial functions in this file (identification with sheaf cohomology explicitly not proved there).
+* **PR #50 (`StringTheory/WeierstrassDivisionPoly.lean`, merge `957dc5436efe`, main run `51743159063`, +53 audited; node 106/884):** `psiThree`/`psiFourBody`/`psiFive` expansions, derivatives, degrees and leading coefficients; symbolic `discr_psiThree_mv` (`disc ψ₃ = −6912 Δ²`) and resultant chain over `MvPolynomial (Fin 2) ℤ` and all integer pairs; `(3,a²)` non-principality (`psiThreeCoeffIdealZ_not_principal`); slice identity `weierstrass_rfold_IIstar_slice` (`Δ|_{s=t^m} = 108 t^{12m+10}`) and volume identities. **Boundary:** `ψ₅` closed-form discriminant `2^88·5^11·Δ^22` is **not formalized** in Lean (11-step subresultant chain exceeded heartbeat budget; CAS reference only per module docstring); `ψ₅` coefficient-ideal non-principality also prose/CAS only.
+* **PR #53 (`Ports/Adjunction.lean`, merge `349bdcdad6b0`, main run `51743959808` `cancelled` due to supersession by later merges — not a proof failure, +6 audited; node 107/890):** ports MMP canonical adjunction `i^*(ω_{P/S} ⊗ O(T)) ≅ ω_{D/S}` (Apache-2.0) via Aglib purity isomorphisms (`smoothClosedImmersionCanonicalIso`, `derivedClosedImmersionRightAdjointCartierIso`) without `StacksFrontier`; local Noetherian ambient assumed. Included in subsequent green main runs through `51784571081`.
+* **PR #61 (CI workflow + `lakefile.toml`, merge `05b465c67223`, main run `51761149528`, 0 audit delta; node 107/890):** Aglib official native artifact cache (`lean-native-1943d6ee...`), `LAKE_CACHE_DIR`/`actions/cache@v4`.
+* **PR #57 (`Rules/WeierstrassCommonAmbientRule.lean`, merge `301b30ec6e5c`, main run `51762448306`, +67 audited; node 108/957):** unconditional common-ambient linear combinations `kD₁ + mD₂` (`commonAmbientLinearCombObj`, `isRelativeEffectiveCartier_mul_pow`, `linearComb_scaling_and_ample_iff`), universal discriminant ideal `weierstrassDiscIdealUniv` pulled back along coefficient points (`weierstrassDiscIdealUniv_comap_coeffPoint` gives `⟨4f_R³+27g_R²⟩` on `Spec R` — fixes old `SecDiscPair` structure-map pullback mismatch), `weierstrassCommonAmbientRule`, `weierstrassUnivCombRule`, and `weierstrassSmoothLocusCombRule` over `D(Δ)` in `CartierZeroDivisorObj`. *Remaining:* global `d`-fold `Proj` scheme model over general base `B`, relative Cartier of `Δ_S` over arbitrary `S` itself, `divPullback`/`MCl`/geometric `smmObj` alignment.
+* **PR #56 (`Rules/WeierstrassOpenSubfunctorA3.lean`, merge `660fea5e0a58`, main run `51764717113`, +107 audited — verified count, PR body said 108; node 109/1064):** `D(Δ)` open parameter scheme (module abbreviation `weierstrassSmoothParamSchemeA3`, disambiguated from PR #57's `weierstrassSmoothParamScheme`, isomorphic to `Spec ℤ[f,g][1/Δ]`), unit-discriminant factorisation criterion, open-subfunctor base-change closure and reduced/locally Noetherian instances, `OpenKltMinLocus` (explicit `kltOpens`/`minOpens` open inputs) with literal A3 closure `OpenKltMinLocus.baseChange_isUnit_discriminant` on `totalOpens` for all `g : T → S`, characteristic-free `(4,6)` closed non-minimality loci (`isClosed_zeroLocus_nonMinimalIdeal46`), ideal-kernel/`DivIso` equalities, `strictIdealSheafRule`, upgraded target rule `weierstrassOpenUpgradedRuleNoInput`, groupoid naturality and `G_m` scaling (`gmScaleSmoothAut`). *Remaining:* `kltOpens`/`minOpens` are explicit inputs (not derived from general MMP klt-openness on a flat `Q̄`-Gorenstein family), and literal A3 equality on the full moduli functor in `MCl` is open.
+* **PR #55 (`StringTheory/WeierstrassDemarkingGen.lean` + `gate.sh`, merge `41cab245de1f`, main run `51766719671`, +67 audited; node 110/1131):** parameterized `DemarkingGen` skeleton (`weierstrass_gen_demarking`, `DemarkingCore.toDemarkingGen`), `DelPezzoFamily` (all 10 smooth del Pezzo numerical families), `sigmaPoly` volume polynomials (`c=1/4` values such as `171 t³`, `152 t³`, `4160 t⁴`) and `weierstrass_higher_dim_demarking` (`d≥4`), sharpness/boundary theorems `delPezzo_b2_no_contradiction`, `non_1b_polarization_counterexample`, `distinct_bb_fibrations_counterexample`, `torsion_hsecond_strictly_weaker`. Also folds in the `gate.sh` `mktemp` fix for E2BIG (audit output written to temp file and read by path). *Boundary:* skeleton needs geometric scheme instances; non-`(1,b)` results are counterexamples, not positive recovery.
+* **PR #54 (`Ports/Intersection.lean`, merge `4ac20cd55586`, main run `51768211227`, +81 audited; node 111/1212):** self-contained port of PaperLib `NeronSeveri.lean` (Apache-2.0; no TauCeti dep) and OAI Euler-characteristic intersection: `IsHyperbolicSectionFibrePair` (`B(ξ,ξ)=d`, `B(ξ,F)=1`, `B(F,F)=0`, Gram det `-1`), `projBundleNeronSeveriDirectSumEquiv`, `lineDegree`/`picInter`, Aglib curve bridge `aglibLineDegreeEuler_eq_curveDegree`, concrete `ℙ²` and `Bl_p ℙ²` Euler models (`blowup_isHyperbolicSectionFibrePair`) and `SectionFibreIntersectionFacts` (5 numerical Prop shapes `hsigF`, `hkBF'`, `hnef`, `hproj`, `hdeg`) with `blSectionFibreIntersectionModel`. **Honest weakening:** bi-additivity is explicit field `PicEulerSurface.inter_add_right`, and models are not CY3 intersection theory.
+* **PR #60 (`StringTheory/WeierstrassReconstructibility.lean`, merge `9b189e5eeeb2`, main run `51769183459`, +25 audited; node 112/1237):** `Core.reconstruction_criterion` instantiated on a numerical `(1,b)`-bound model (`weierstrassBound_reconstruction_iff`, `weierstrassBound_reconstructs`), `b = A·σ − σ²`, `f=0` two-to-one fibres (`ncard = 2` when `g≠0`, `2≠0`, `27≠0`, domain; `ZMod 3`/`ZMod 8` counterexamples), decoupled polarisation counterexample `weierstrassDecoupled_reconstruction_fails`. *Boundary:* numerical-class model, not scheme `MCl` Torelli.
+* **PR #58 (`TensorGeometry/GeneralHMTCBridge.lean`, merge `b33a6ce8318e`, main run `51770009038`, +44 audited; node 113/1281):** general/ramified DVR Smith and `diagLoss` derivative theorems (`dvr_smith_maxMinorIdeal_and_mult`, `dvr_ramification_baseChange_compat`), explicit hypothesis structure `PriceInput` (places, exponents, height, width, comparison; **not an axiom and not a proof of G/A**) with `PriceInput.toSimultaneousComparisonBound`, `UniformFamilyHeightBound` and `uniform_family_codim1_klt_threshold` (`exists_bounded_weierstrass_priceInput` witness), unconditional `2×2×2` Cayley hyperdeterminant comparison (`tensor222_hyperdet_simultaneous_comparison`, `nondiagTensor3_beyond_flattenings`), all-prime coverage and `iiStarSylvester` / `30H` vs `12H` slack results, and `codim1_cannot_imply_codim2_lct`. *Remaining:* general non-DVR family HMTC bridge to `D_c` with `Ξ`-controlled height.
+* **PR #59 (`StringTheory/WeierstrassNumericalAlignment.lean`, merge `a6d1fd693009`, main run `51770820454`, +25 audited; node 114/1306):** `Φ_{1/k}` grid membership and `k<12` threshold `sectionRule_ample_iff_inv_grid`, target `NumericalData` instance `weierstrassTargetNumericalData`, exact `ord`/`fiberLct`/`deltaLct` for 10 Kodaira fibre classes and `weierstrass_ten_delPezzo_target_spec` for 10 del Pezzo families at `c=1/4`. *Boundary:* numerical `NumericalData`/rational level, not scheme `IsAmple` or geometric `S_{Ξ'}` membership.
+* **PR #62 (`Ports/Kodaira.lean`, merge `56b653dba8fd`, main run `51772066662`, +30 audited; node 115/1336):** real Zariski sheaf cohomology `CategoryTheory.Sheaf.H` (`projectiveCohomologyDim`): `kodaira_vanishing_projectiveSpace_omega_twist` on `ℙⁿ` over **any commutative ring** (`d>0`, `q≠0`), `projectiveCanonicalSerreDuality` and `projectiveCanonicalSerrePairing_isPerfPair` with canonical sheaf over a field, `p2H0ω` from real cohomology (`p2H0ω_succ`, not combinatorial `rfl`), `demarkingCoreKodairaFano` (`h0ω` cohomological, `h0` still combinatorial `dcH0` in this definition) and `weierstrass_cy3_demarking_kodaira_fano`. *Boundary:* `ℙⁿ`/`ℙ²` model only; arbitrary-`X` Kodaira vanishing not claimed.
+* **PR #64 (`StringTheory/Cy3CodimTwoCollision.lean`, merge `4508484a56e4`, main run `51772144002`, +20 audited; node 116/1356):** codim-2 `(4,6)` failure at height-2 `originIdeal` with exact order 11 and **no height-1 prime witness** (`codimOne_height_one_minimal46`); weights `(2(6m+5),3(6m+5),6m,6)` (`Σw − w(F) = 1`), log discrepancy `1−(72m+60)u` (`codimTwoPairLogDisc_eq`), analytic integrability bound `cy3_codimTwo_collision_analytic_pair_bound`, exact threshold ceiling `weierstrass_codimTwo_delta3_threshold` (`δ₃ ≤ 1/(72m+60)`) and uniform `1/636` for `m≤8` (`weierstrass_codimTwo_bounded_degree_klt_control`). *Boundary:* does not instantiate `Vendor.LogPairs` scheme `IsKlt` or family slc.
+* **PR #63 (`StringTheory/WeierstrassQuasiFinite.lean`, merge `3297108c2c3c`, main run `51772900732`, +25 audited; node 117/1381):** exact `Module.finrank` of homogeneous submodules giving `91, 190, 703` and parameter dimension `281` (`weierstrass_p2_h0_values`, `weierstrass_param_finrank_281`), linear-map non-surjectivity and existence of non-injective maps (`weierstrass_linearMap_exists_not_injective` — `281 < 703` does not imply injectivity), injective-fibre quasi-finiteness and rule-component extensions, `reconstruction_criterion_quasifinite`, `b_eq_inter_sigma_sub` (`b = I(A,σ) − I(σ,σ)` under `I(kB,σ)=1`), discriminant homogeneity (degree 36) and weighted homogeneity, fixed-`f` fibre `ncard ≤ 2`, and explicit `f≠0` pair collision `(1,1)` and `(−17,27)` both giving `Δ = 31` (`weierstrassDiscriminant_fNeZero_not_injective`). *Boundary:* combinatorial/linear-algebra core done; geometric quasi-finiteness on coarse moduli for `f≠0` not proved.
+* **PR #65 (hygiene/attribution, merge `a8ee0a471dfe`, main run `51774817220`, 0 audit delta; node 117/1381):** ColdPrice provenance clarification in `ExternalCitations.lean`, `openai/math` toolchain correction note (`v4.34.1` + Mathlib `d13f23b7...`; `v4.36.0` only `atlas-lean`/`AxiomMath/MMP`) in `ExternalCitations.lean` and `OpenAISync2026.lean` docstrings, `NOTICE` addition for AxiomMath/MMP (Apache-2.0, commit `53e5ba1a...`) covering `Ports/Adjunction` and `Ports/Kodaira`, docstring pointers to unconditional `isRelativeEffectiveCartier_ker_mul'`. No theorem/proof/signature changes.
+* **PR #66 (`Cy3CodimTwoCollision.lean` extension, merge `6942fba50896`, main run `51775882848`, +3 audited; node 117/1384):** `CodimTwoLctLowerInput` (`structure ... : Prop` with `0 < δ₃` and `δ₃ ≤ 1/(72m+60)`), `codimTwo_klt_control_of_lctInput`, `codimTwo_no_uniform_lct_lower_bound` (no `m`-uniform positive `δ₃`); cites `openai/math` BSD lemmas (`Statement.lean`, `RADCOM.lean`, `WeakBSD.lean`, `Assembly.lean` `of_bounds`, `Good.lean`, etc., Apache-2.0) rather than importing, with non-applicability analysis (unit discriminant / smooth model hypotheses incompatible with our codim-1-degenerate `f=0` family). Cites ATG 5.8 / Cor 5.9 / SimAdelic Thm 1.3 as preprints only (not formalized in `openai/math`).
+* **PR #68 (docs only, merge `80bbff0e17f8`, main run `51776522032`, 0 audit delta; node 117/1384):** records PR #18 (`agent/flex-universal`) closed unmerged on 2026-12-25 in Lean repo `README.md` and `docs/FTheoryEllipticRuleAndLctAudit.md` (field-level content covered by `WeierstrassFlexProjective.lean`'s `projectiveFlex_isRelativeEffectiveCartier` for fields `k` with `3≠0`; packaged non-field statement over `Spec ℤ[1/3][f,g]` stays in frozen `d=1` archive).
+* **PR #67 (`StringTheory/WeierstrassDemarkingDischarge2.lean`, merge `54248893fa0d`, main run `51777621751`, +22 audited; node 118/1406):** `p2CohH0` = literal `Module.finrank` of degree-0 `CategoryTheory.Sheaf.H` of twisting sheaves on `ℙ²_k` (`p2CohH0_eq` proves binomial formula from sheaf cohomology), `projectiveCohomologyDim_h0_le_of_shortExact` from actual Aglib cohomology exactness; `h0ω = p2H0ω` from #62; `DemarkingCore2` with 11 data fields and **only 9 numerical `Prop` fields** (`hb`, `hA`, `hA'`, `hDnef_def`, `hsigF`, `hkBF'`, `hnef`, `hproj`, `hdeg`), **13 `Prop` fields** discharged as theorems in `DemarkingCore2.toDemarkingCore`; Euler-characteristic intersection from #54's `Bl_p ℙ²` model (`blowupSectionFibreIntersectionFacts`); concrete `demarkingCore2Full` proves all **22/22** `Prop` fields, giving hypothesis-free `weierstrass_cy3_demarking_discharge2` (`(k : Type) [Field k]`). *Boundary:* model ambient is still `dcBase k × k` (`ℙ²_k × 𝔸¹_k` point set), not a Weierstrass CY3 scheme, and `σ'=σ` in model data makes `hsecond` vacuous.
+* **PR #69 (`StringTheory/WeierstrassRelativeStructure.lean`, merge `72f16d9b515d`, main run `51784571081` success, +31 audited; node 119/1437 — current HEAD):** smooth infinity chart normal-bundle/canonical isomorphisms (`section_normal_iso_canonical_of_pullback_omega_unit`, `infinitySmoothSection_normal_iso_unit`, `infinitySmoothSection_normal_nonempty_iso_canonical` — `σ|_σ ≅ ω_B` on smooth chart), chart ring identity `shortCurve_chartV_mul_factor` (`v(1-fuv-gv²)=u³`), ideal kernel `infinitySmoothEval_ker`, ideal-sheaf identities `shortCurveLocalDivU_ker_eq` and `shortCurveLocalDivV_ker_eq_sigma_ker_pow` (`3σ` ideal cube relation on localized ring), canonical module trivialization `smoothChart_omega_iso_unit` and `PicardGroup` `classOf` vanishing `smoothChart_relativeCanonical_classOf_eq_zero` (`K_{X/S}=0` smooth-chart version). *Remaining:* global relative `Proj` line-bundle class `3σ ∼ O(1)|_X`, scheme `IsAmple` of `D_c|_σ`, and `MCl`/geometric A1(b).
+
 **What is not formalised / blocked items (honesty summary).**
 
-* **Demarking geometric hypotheses still open:** the remaining **22 `Prop` fields** of
-  `DemarkingCore` and **`DemarkingInput` itself** are **still not discharged geometrically**
-  (only reduced from 25 to a minimal 22).  Geometric discharge still needs surface intersection
-  theory / numerical groups / projection formula / `(-K_B)·C ≥ 3` and nefness, cohomology LES
-  with adjunction `O_σ(σ) ≅ ω_B` and the corresponding `h0`/`Div`/`LinearlyEquivalent` models,
-  algebraic Kodaira vanishing, and geometric sources of `himage_point`/`hsecond`.  The survey
-  of external formalizations is in **`demark-core-notes.md`**: Aglib `LineBundle.IsAmple` is
-  already available at the pin; `openai/math` has `Picard/NeronSeveri.lean`,
-  `IntersectionTheory/Defs.lean` (definition only) and `Kodaira/Vanishing.lean` (analytic Dolbeault
-  Kodaira vanishing, no sorry/axiom, toolchain matches but would add a dependency); `AxiomMath/MMP`
-  (`KodairaSerreDual.lean`, `SmoothAdjunction.lean`, v4.36.0 + Stacks), `PaperLib` Néron–Severi
-  files (v4.37.0) and `TauCeti` Néron–Severi (v4.38.0-rc2/master) have toolchain mismatches; Fano
-  rigidity itself had no public formalisation and is no longer needed (derived in #49 above).
-* **`SecDiscPair` still uses two separate ambients:** the `σ` divisor object lives on the
-  smooth chart (`Spec (infinitySmoothRing W)`) and `Δ` on `Spec ℤ[f,g]`; `SecDiscPair` pairs
-  `(k, p, σ_S, Δ_S)` rather than summing them into one ambient divisor.
-* **A3 quantifier still restricted:** on the Weierstrass elliptic subfunctor `𝔉_ell`, (A3) is
-  stated for `T → S` with `X_T` still in the subfunctor (klt is not stable under specialisation),
-  weaker than Birkar's literal "(3) for every `T → S`".
+* **Demarking geometric hypotheses on a real CY3 still open (model discharge now complete):** in `DemarkingInput` (25 `Prop`) and `DemarkingCore` (22 `Prop`) the geometric hypotheses are not discharged **on a real Weierstrass CY3 scheme**. However, on structured/concrete models all 22 are now proved by Lean theorems: PR #52 (`demarkingDischargeCore`, combinatorial `h0`/`h0ω` in that file), PR #62 (`demarkingCoreKodairaFano`, cohomological `h0ω = p2H0ω`), and PR #67 (`DemarkingCore2` with **only 9 numerical `Prop` fields** and 13 theorem-discharged; `demarkingCore2Full` 22/22; hypothesis-free `weierstrass_cy3_demarking_discharge2`, with real `Sheaf.H` `p2CohH0` and `p2H0ω` and `Bl_p ℙ²` Euler intersection). *Caveats:* all these models use the ruled set `dcBase k × k` (not a CY3 scheme) and model data with `σ'=σ` (so `hsecond` is vacuous). Real-CY3 geometric sources of the 9 numerical fields (global `hnef`, intersection without `inter_add_right` assumed, non-vacuous geometric `hsecond` and scheme-level `Set`/closed-subscheme upgrade) remain open. The survey in `demark-core-notes.md` is historical pre-port context; several ported ingredients now exist in-tree under `Ports/` (PRs #53, #54, #62) with the scopes noted above.
+* **Old `SecDiscPair` keeps two separate ambients, while common-ambient assembly exists only at curve/abstract level:** PR #42's `SecDiscPair` still pairs `(k, p, σ_S, Δ_S)` on different ambients (smooth chart and `Spec ℤ[f,g]`) with fourth component pulled back along `S → Spec ℤ` — unchanged for compatibility. PR #57 adds common-ambient linear combination objects (`commonAmbientLinearCombObj`) and corrected coefficient-point pullback (`weierstrassDiscIdealUniv_comap_coeffPoint`), but its global carrier is the `d=1` universal curve (or `CommonAmbientSecDisc` closed subscheme / smooth locus `D(Δ)` rules). The global `d`-fold `Proj` scheme model over general `B` and `MCl` alignment remain open.
+* **A3 quantifier still restricted on `𝔉_ell` (partial open-locus progress in PR #56):** on `𝔉_ell`, (A3) is stated for `T → S` with `X_T` still in the subfunctor (klt is not stable under specialisation), weaker than Birkar's literal "(3) for every `T → S`". PR #56 proves literal A3 base-change closure on `totalOpens` of `OpenKltMinLocus` for arbitrary `g : T → S` and closure of `D(Δ)` (`weierstrassSmoothParamSchemeA3`), but `kltOpens`/`minOpens` are supplied open data and full-moduli literal A3 in `MCl` remains open.
 * **`weierstrassDiscriminantRuleScheme` functor is `Spec ℤ`:** its `F` and `S'` are both
   `yoneda.obj (Spec ℤ)` (via `cartierZeroRuleOfUniversal`), **not**
   `yoneda.obj weierstrassParamScheme` (the parameter-space variant is
   `weierstrassSectionDiscriminantRuleFull`).
-* **HMTC bridge on the Weierstrass rules is the ℤ-model instance only:**
-  `weierstrass_snf_simultaneous_comparison` and `weierstrass_total_mult_le` instantiate HMTC
-  over the ℤ Sylvester presentation; abstract unconditional comparisons exist over ℤ and
-  `k[t]`, but no general family-level geometric HMTC bridge is formalised yet.
-* **Other standing boundaries (unchanged):** codimension-1 HMTC thresholds do not imply full
-  klt/slc (the `1/(72m+60) → 0` counterexample is at higher-codimension centres); full relative
-  Mumford-divisor machinery and strict Problem (6) reading open; `D_{α,β}` parked; full-text
-  ledger still reports `theorems_proved = 0/61` (external snapshot).
+* **HMTC bridge to the Weierstrass `D_c` rule still not general/family-level:** the Weierstrass rule instances `weierstrass_snf_simultaneous_comparison` and `weierstrass_total_mult_le` are still the ℤ Sylvester presentation instances; PR #58 additionally proves general/ramified DVR Smith and `diagLoss` derivative identities, defines `PriceInput` as an explicit hypothesis bundle and proves `uniform_family_codim1_klt_threshold` under `UniformFamilyHeightBound`, plus unconditional `2×2×2` hyperdeterminant comparison. Supplying the `PriceInput` height uniformly from `Ξ` and connecting to `D_c` as a relative Mumford divisor on general families remains open. External G (ATG Cor 5.9) and A (SimAdelic Thm 1.3) are cited as preprint premises and are **not formalized in `openai/math`** (whose toolchain is `v4.34.1`, not `v4.36.0`; `openai/math`'s own ERH/abc/Beal/BSD proofs use weaker price mechanisms).
+* **Other standing boundaries (with codim-2 and structure updates):** codimension-1 HMTC thresholds do not imply full klt/slc (the `1/(72m+60) → 0` counterexample acts at higher-codimension centres). PRs #64/#66 prove the codim-2 local log discrepancy `1−(72m+60)u`, exact ceiling `δ₃ ≤ 1/(72m+60)`, uniform `1/636` for `m≤8` and `codimTwo_no_uniform_lct_lower_bound` — so no `m`-uniform positive `δ₃` exists on that unbounded family and only bounded-degree/fixed-numerical-class subclasses (or explicit `δ` parameters) can have uniform positive bounds. PR #69 proves smooth-chart `σ|_σ ≅ ω_B`, `3σ` and `K_{X/S}=0` versions, while scheme `IsAmple`, `Vendor/LogPairs` `IsKlt` connection and family-level slc remain open. §3.3 combinatorial quasi-finiteness core is done (PR #63) while geometric Torelli on coarse moduli is open. Full relative Mumford-divisor machinery and strict Problem (6) reading open; `D_{α,β}` parked; full-text ledger still reports `theorems_proved = 0/61` (external snapshot).
 
 ---
 
@@ -254,9 +245,15 @@ Packages used: `geometry`, `amsmath`, `amssymb`, `amsthm`, `mathtools`,
 * `\todo{...}` (red) and `\snapshot{...}` (blue italics).
 
 After the second pass, grep the log for `Warning: Reference` / `undefined`.
-The draft was written without a compile run, so a handful of label typos are
-possible; the expected set of labels is listed in
-`TheoremsInventory.tex`.
+The expected set of labels is listed in `TheoremsInventory.tex`.
+
+> **Standalone compile caveat (verified 2026-12-25 during final snapshot sync; left unchanged per no-package / no-renumber scope).**
+> Standalone `pdflatex UnifiedDivisorRules.tex` currently stops on a pre-existing line around
+> `\item[Functorial divisor rule; \cite[\S 3.1]{Birkar2026}]` (an optional `\cite[...]` bracket inside an unbraced `\item[...]` optional argument; needs `\item[{...}]` to fix).
+> Standalone `pdflatex TheoremsInventory.tex` currently stops on two pre-existing issues in its own preamble/earlier rows:
+> (i) its longtable uses `\toprule`/`\midrule`/`\bottomrule` but `booktabs` is not in its own `\usepackage` list; and
+> (ii) an earlier PR #49 model row uses `\NN` while the preamble defines only `\PP`, `\QQ`, `\ZZ`, etc.
+> We did **not** add packages, macros or theorem environments in this sync. All new rows/blocks added for the final snapshot were compiled separately in isolated test harnesses (`pdflatex`, 2 passes): **0 `!` errors, 0 undefined refs/cites**.
 
 ---
 
@@ -270,7 +267,7 @@ possible; the expected set of labels is listed in
 | 4 | Arithmetic tensor-geometry loss and global comparison | **Layer B.** `softR`, `diagLoss = Δ_{E,λ}`; derivative calculus (first/second/rank-drop); tensor additivity; conditional theory over ℤ (Hadamard + Frobenius `−½ log q`; archimedean HMTC height `h = log‖T‖_F − ½ log q` with log-weighted exponents, distinguished from the integer-exponent single-prime threshold with effective height `h/log p ≤ log‖T‖_F/log p`) and over `k[t]` at all closed points (zero loss); thresholds; `birkarCurveMatrix`; the `5×5` Sylvester `30H` vs `12H` gap. |
 | 5 | The Height–Multiplicity–Threshold Correspondence | Main theorem (proved form), conditional geometric form (Conjecture), compatibility with `Ξ'`, and **Layer C**: tensor restriction / Vojta / BMY / many-term `abc` premise shapes and their derived bridges. |
 | 6 | Geometric models and sharpness | **Layer D.** Sylvester `Fitt₀ = ⟨Δ⟩` (explicitly attributed to Birkar §4's mechanism; discriminant-sign footnote unifying `+675` / `−675` / `−10800`); 7-brane `D_c` volume polynomial `(12c)^d − (12c−1)^d`, pushforward `π_*O(1) = O ⊕ L^{-2} ⊕ L^{-3}` giving `36c − 3 > 0 ⟺ c > 1/12`, `3σ ∼ O(1)` via `div(z) = 3σ`, `Γ' = {(12c)^d − (12c−1)^d}·K_B^{d−1}` (not `{1}`) and `σ'(t) = t^d D_c^d`, small-`t` `t < min(1, δ₃/c)` and subfunctor-restricted (A3); Kodaira table (elliptic fibres of `X → B`) and blow-up log discrepancies; K3 `min(1, 1/(60c))` sharp at `c=1/6, t=1/10`; CY3 `1/132` and `1/564`; CY4 `1/708 < 1/564`; `r`-fold family `1/(72m+60) → 0`; the jet table; **`R₂(L)`** (Ψ₃, 2-jet Wronskian `2Ψ₃`, Bézout identity, 9 reduced points, rank 9, contact orders `{0,1,3}` / `{0,1,2}`) with an explicit "this is `cor-relative-wronskians` + `lem-wronskian`" remark and a comparison with the paper's Hessian example; §6.7 coefficient divisor `D_{α,β}`; §6.8 affine Problem (6) instances; **§6.9 "Problem (6): novelty boundary and open directions"** — strict reading, Lemma "Ω¹_E ≅ Θ_E ≅ O_E" obstruction in `d=1`, three concrete `d=1` obstacles, Table of candidate sources. |
-| 7 | The Lean 4 formalisation | Toolchain, zero-custom-axiom discipline, `gate.sh`, module architecture table (containing the #27–#49 newer-module rows with snapshot numbers refreshed to `c61f6f38` / 104 / 799; README section "Current Lean snapshot" above records PRs #27–#49 coverage including #44–#49 updates), audit snapshot as of commit `c61f6f38` (104 files scanned / 799 declarations: 18 axiom-free, 781 standard-subset; gate run `51731661038`), what the audit does **not** say, the full-text ledger snapshot (`0/61`), reproduction, and an explicit list of things the formalisation does not prove. |
+| 7 | The Lean 4 formalisation | Toolchain (`v4.34.1`, Mathlib `d13f23b7...`), zero-custom-axiom discipline, `gate.sh` (apostrophe regex cross-check and `mktemp` E2BIG fix), module architecture table (covering #27–#69 modules at final snapshot `72f16d9b` / 119 files / 1437 declarations; README section "Current Lean snapshot" above records full PR coverage and per-PR first-parent progression), audit snapshot as of final commit `72f16d9b515dc3ce13f2c6995fa39a3690121410` (PR #69; 119 files scanned / 1437 declarations: 51 axiom-free, 1386 standard-subset; gate run `51784571081`), what the audit does **not** say, the full-text ledger snapshot (`0/61`), reproduction, and an explicit list of things the formalisation does not prove. |
 | 8 | Conclusion, limitations, open problems | What is claimed (explicitly: none of the four is a new divisor rule); Remark on priority ordering; 10 named limitations with (M1) "No new Problem (6) construction" and (M2) "Both concrete rules we treat are the paper's" first; 5 open problems; outlook. |
 | A | Proof details | Deferred proofs: Frobenius sharpening, factorisation log, closed-point sum, the K3 `1/(60c)` bound, weighted blow-up discrepancy. |
 | B | Worked computations | Sylvester determinant by hand; Bézout expansion; jet-rank arithmetic; K3 `II*` numbers. |
@@ -310,7 +307,9 @@ possible; the expected set of labels is listed in
    newly added #27–#49 identifiers come from the verified `main` snapshot
    records (#27–#49 checked during the table pass; #44–#49 checked against
    `HANDOFF.md` §13 and the notes files) at commit `c61f6f38` (and #27–#30
-   files checked locally).  Identifiers
+   files checked locally).  The newer #50 and #52–#69 declaration names added in the final sync were checked
+   programmatically against `Audit.lean` at final commit `72f16d9b` (each taken from that PR's added
+   `#print axioms` entries on `main`'s first-parent chain), not transcribed unchecked.  Identifiers
    containing Greek letters (`WeierstrassCurve.Δ_short`,
    `idealModule_ker_mul_subschemeι_isLocallyRankOne`) are never placed raw
    inside `\code{}` (which uses `\detokenize` in `\texttt`); the Greek letter
@@ -356,8 +355,11 @@ possible; the expected set of labels is listed in
     is unconditional (old `isRelativeEffectiveCartier_ker_mul` kept with
     `flat` for compatibility).  `DemarkingCore` (#49) derives 3 of the 25
     `DemarkingInput` fields (`hπ_surj`, `hrigid` Fano rigidity, `hF'_curve`),
-    leaving a minimal 22 fields that — together with `DemarkingInput` itself —
-    are still not discharged geometrically.  `InfinitySectionCartierInput` and Aglib's
+    leaving a minimal 22 fields that on a real Weierstrass CY3 — together with `DemarkingInput` itself —
+    are still not discharged geometrically.  PR #67's `DemarkingCore2` (built on #52/#62/#54 ports)
+    further reduces the structured-model premise to 9 numerical `Prop` fields and proves all 22 on
+    `demarkingCore2Full` (hypothesis-free `weierstrass_cy3_demarking_discharge2`), but that model is a
+    ruled set with `σ'=σ` (vacuous `hsecond`), not a CY3 scheme.  `InfinitySectionCartierInput` and Aglib's
     `SmoothRelativeDivisorIdeal` are **discharged/proved** unconditionally by
     `infinitySectionCartierInput` and `smoothRelativeDivisorIdeal` in
     `Rules/WeierstrassUnconditional.lean`, never listed as open assumptions.
@@ -468,14 +470,14 @@ red):**
   higher-codimension geometric `lct` results; also fixed pre-existing text-mode
   `\log-discrepancy`.
 * Audit-count todo (old body item 10) updated to the verified snapshot and its
-  red `\todo` replaced by a `%` comment.  Latest numbers (updated again in
-  this README on 2026-12-25): **104 Lean files scanned / 799 audited
-  declarations, 18 axiom-free, 781 using only subsets of
-  `[propext, Classical.choice, Quot.sound]`**, gate run **`51731661038`**,
-  merge commit **`c61f6f380d9a16a402ee04d496b3eb8c6cac9454`** (merge of **PR #51**, which also fixed the gate `gate.sh` axiom-line regex so names containing an apostrophe are parsed: count 798 → **799**) —
-  phrased **as of commit `c61f6f38` (PR #51 gate fix; PR #48 and #49 just before)**.
+  red `\todo` replaced by a `%` comment. Latest numbers (final sync on 2026-12-25): **119 Lean files scanned / 1437 audited
+  declarations, 51 axiom-free, 1386 using only subsets of
+  `[propext, Classical.choice, Quot.sound]`** (`51+1386=1437`), gate run **`51784571081`** (`success`),
+  merge commit **`72f16d9b515dc3ce13f2c6995fa39a3690121410`** (short `72f16d9b`, merge of **PR #69**, current frozen `main` HEAD; PRs #27–#69 all merged, PR #18 closed unmerged) —
+  phrased **as of final commit `72f16d9b` (PR #69)**.
+  Historical values from earlier syncs (`103/739` at `12d976e4` run `51653710545` for PR #47; `104/799`, 18/781 at `c61f6f38` run `51731661038` for PR #51, when PR #51 fixed the gate apostrophe regex so 798 parsed became 799 directives checked then) are superseded by the final figures above.
   Stale `517 / 11 / 506`, `986d9ae`, `50999157039` remain 0 hits in the three
-  files; details for #44–#49 are summarised in the README section
+  files; details for #44–#69 are summarised in the README section
   "Current Lean snapshot" above.
 * Pre-existing undefined reference `Proposition~\ref{prop:width-cmp}` (inside
   Lemma `lem:softR` itself) fixed to `Lemma~\ref{lem:softR}` — all `\ref`s in
@@ -532,17 +534,22 @@ Hessian example (6567–6581) and the evaluation bundle/Gaussian map
   the `flat` hypothesis of relative Cartier sums is discharged in #48
   (`isRelativeEffectiveCartier_ker_mul'`, via `flat_ker_mul_subschemeι_comp`;
   old `isRelativeEffectiveCartier_ker_mul` keeps `flat` only for compatibility
-  and existing callers have not all been rewired).  Demarking now comes in a
-  minimal-core form too (`DemarkingCore` in `StringTheory/WeierstrassDemarkingCore.lean`,
-  #49, `weierstrass_cy3_demarking_core` via `DemarkingCore.toDemarkingInput`),
-  but the remaining 22 `Prop` fields of `DemarkingCore` and `DemarkingInput`
-  itself are still not discharged geometrically; its `demarkingInputModel`
-  gives satisfiability only (`σ'=σ` in the model, `demarkingInput_sigma_ne_impossible`),
-  and the external formalisation survey is in `demark-core-notes.md`.  The HMTC
-  bridge instantiated for these rules is the ℤ-model instance only
-  (`weierstrass_snf_simultaneous_comparison`, #46 `weierstrass_total_mult_le`).
-  On `page0-option2-elliptic-rule.md` the sharp value of `δ₃ > 0` and the
-  `Φ_c`/`Φ_{c'}` matching remain open (natural-language side).
+  and existing callers have not all been rewired).  Demarking now has
+  `DemarkingCore` (#49, 22 `Prop` fields) and `DemarkingCore2` (#67, only 9 numerical `Prop` fields;
+  13 theorem-discharged) with model-level proofs `weierstrass_cy3_demarking_discharge` (#52) and
+  `weierstrass_cy3_demarking_discharge2` (#67, hypothesis-free on `demarkingCore2Full`), and cohomological
+  `h0ω` via `demarkingCoreKodairaFano` (#62); but none of these is a geometric instance on a real
+  Weierstrass CY3 scheme (`σ'=σ` in model data makes `hsecond` vacuous, and the ruled ambient is not a CY3).
+  `flat` is derived (#48) and PR #57 supplies common-ambient linear combinations plus corrected
+  coefficient-point pullback on the universal curve / `D(Δ)`, while the global $d$-fold `Proj` scheme
+  model over general base $B$ is still open. HMTC bridge instantiated directly for these rules remains
+  the ℤ-model instance (`weierstrass_snf_simultaneous_comparison`, #46 `weierstrass_total_mult_le`), with
+  PR #58 adding general DVR and `PriceInput` interface components (`PriceInput` is an explicit hypothesis
+  bundle, not a proof of G/A) — the general family bridge with `Ξ`-controlled height is still open. PRs #64/#66
+  give exact codim-2 local control and prove no $m$-uniform positive `δ₃` on the unbounded family; PR #63
+  gives §3.3 dimension/combinatorial core (`91/190/703/281`, `b=I(A,σ)−I(σ,σ)`) while geometric Torelli on
+  coarse moduli remains open. Sharp `δ₃(B)` for unbounded classes and literal A3 on full `MCl` remain open.
+
 * `R₂(L)` is not packaged as a full Birkar §3.1 rule: the seesaw bridge is
   proved at group level only; Riemann–Roch, cohomology base change, the
   projection formula, the seesaw theorem, Kollár's local stability criterion and
@@ -562,7 +569,7 @@ Hessian example (6567–6581) and the evaluation bundle/Gaussian map
    the ledger numbers (item 8 in the updated list) and the `72m+60` ↔ height
    link (item 3, which needs new mathematics connecting a presentation height
    to the collision family).  The audit-count snapshot (old item 10) has now
-   been updated to the verified commit `c61f6f38` snapshot.
+   been updated to the verified final commit `72f16d9b` snapshot (119 files / 1437 declarations, run `51784571081`).
 3. Decide the target venue: a formalisation / computer-mathematics venue
    (*Formalized Mathematics*, *Journal of Formalized Reasoning*) or a Q4
    general mathematics journal. No quartile claim is made here — check the
