@@ -435,12 +435,22 @@ $w(F)$、$w(\DD)$ 由代数的加权阶计算给出（$F$ 为 Weierstrass 方程
 把 $t\,D_c=t\,\sigma+t c\,\pi^*\DD$ 代入：纤维上 $\sigma$ 的贡献为 $t>0$、$\DD$ 的贡献为 $t c\le\delta_3$（由 $t<\delta_3/c$）；两项之和落在表~\ref{tab:kodaira} 与命题~\ref{prop:codim2-lct} 给出的窗口内。纤维级与余维 $2$ 级分别是 \S\ref{sec:numerics} 与命题~\ref{prop:codim2-lct} 的计算。族层（把逐纤维提升为族上局部稳定）需要 Kollár 的局部稳定性判据，本文作为开放项列出（\S\ref{sec:conclusion}）。
 \end{proof}
 
-\subsection{高度--重数--阈值对应（HMTC）作为第二条通道}
+\subsection{高度--重数--阈值对应（HMTC）：算术张量几何的阈值通道}
+\label{sec:hmtc}
 
 上面所有"精确"阈值来自局部加权计算。另有一条来自算术张量几何的通道，它给出的数值极弱但显式，本文把它整理成一条接口。
 
+先记价格侧的两个基本对象。对正权 $w=(w_j)$、整数向量 $a=(a_j)$（$q$ 个分量）与标度 $\lambda>0$，定义价格损失
+\[
+\mathrm{diagLoss}\,w\,a\,\lambda \;=\; w\log m - w\log\sum_{j=1}^{q} e^{-\lambda a_j/w},\qquad m=\max_j a_j ,
+\]
+{\sloppy 它非负；当 $\lambda\to0^+$ 时趋于零，一阶导数趋于 $\sum_j a_j/q$，二阶导数为 $-\operatorname{Var}(a)/w\le0$。\par}高度取
+\[
+h=\log\|T\|_F-\tfrac12\log q ,
+\]
+$\|T\|_F$ 是相应整矩阵的 Frobenius 范数，$h$ 同时是 $\lambda$ 充分大时的线性项。下面的接口即由这两个对象与"同时比较"组成。
 \begin{definition}[HMTC 接口]\label{def:hmtc}
-一个\textbf{同时比较数据}由一个有限位置集 $\mathrm{places}$、损失函数 $\mathrm{loss}_p(\lambda)$（由价格泛函 $\mathrm{diagLoss}$ 给出：$\mathrm{diagLoss}\,w\,a\,\lambda=w\log m-w\log\sum_j e^{-\lambda a_j/w}$）、高度 $h=\log\|T\|_F-\tfrac12\log q$ 与常数 $b,\beta$ 组成，满足对一切 $\lambda>0$ 有 $\sum_{p}\mathrm{loss}_p(\lambda)\le\lambda h$。
+一个\textbf{同时比较数据}由一个有限位置集 $\mathrm{places}$、损失函数 $\mathrm{loss}_p(\lambda)$（由上面的价格损失给出）、高度 $h$ 与常数 $b,\beta$ 组成，满足对一切 $\lambda>0$ 有 $\sum_{p}\mathrm{loss}_p(\lambda)\le\lambda h$。
 \end{definition}
 
 \begin{theorem}[HMTC：由同时比较到阈值]\label{thm:B-hmtc}
@@ -451,6 +461,14 @@ $w(F)$、$w(\DD)$ 由代数的加权阶计算给出（$F$ 为 Weierstrass 方程
 按 $\lambda\to0^+$ 展开 $\mathrm{diagLoss}$：其一阶导数为 $(\sum_j a_j)/q$，二阶导数为 $-\operatorname{Var}(a)/w\le0$，且 $\mathrm{diagLoss}\ge0$；把 $\sum_p\mathrm{loss}_p(\lambda)\le\lambda h$ 中的损失与 $\sum_p a_p$（由 $A\cdot F=1$ 的分解 $D$ 的系数）比较，解出 $t$ 的窗口即得。完整的常数与归一化约定见 \S\ref{sec:formal}。
 \end{proof}
 
+\begin{example}[这条通道的两个已形式化实例]\label{ex:hmtc-instances}
+(i) $\ZZ$-模型：取 Weierstrass 方程与其 $x$-导数的 Sylvester 矩阵 $\Phi$ 为张量；$\det\Phi=\DD$，Smith 标准形 $\operatorname{diag}(d_1,\dots,d_5)$ 给出逐素数重数 $v_p(d_j)$，取损失 $\mathrm{loss}_p(\lambda)=\sum_j v_p(d_j)\log p$（乘以 $\lambda$ 后），高度 $h=\log\|\Phi\|_F-\tfrac12\log q$。此时同时比较不等式对一切 $\lambda>0$ 成立，且是仓库中已审计的定理；$y^2=x^3+5$ 的具体数值见 \S\ref{sec:numerics}。
+(ii) $k[t]$-模型（函数域版本）：同样的不等式成立，同样已审计。这两个实例是本文在算术张量几何一侧的全部可断言内容；一般形态不在此列。
+\end{example}
+
+\begin{remark}[两个外部前提的精确陈述]\label{rem:G-A-statements}
+本文用到的两条外部陈述是：\cite{ATG} 的 \textbf{Corollary~5.9}（标签 \texttt{modular:\allowbreak{}cor:\allowbreak{}hilbert}，不变 Hilbert 空间上的模谱泛函；其支撑为 Lemma~5.6、Proposition~5.7 与 Theorem~5.8，后者的输入是一个两误差二进预序：把矩阵拆成 $X^n=P_n+G_n+L_n$，其中 $G_n$ 的元素受 $2^{cn}\ZZ$ 控制、$L_n$ 的元素被 $2^{-cn}$ 控制）与 \cite{SimAdelic} 的 \textbf{Theorem~1.3}（标签 \texttt{thm:A3}：对每个素数 $p$ 有一条与张量无关的 Borel 概率律 $\mu_{\lambda,p}$，使得支撑上 $P_\lambda(T)\le H(T)$ 对一切 $T$、$\lambda$ 成立，且 $\sum_p\mathbb E_{\lambda,p}[H-P_\lambda]\le\lambda h_\infty(T)$）。后者的直接前身是 \cite{ATG} 一侧的"所有数域上的 adelic 比较"（逐张量、逐有限位置集的局部上确界版本），该前身在其 Lean 库中有形式化；而从"逐张量的局部上确界"到"单一概率律"这一步正是差距所在。
+\end{remark}
 \begin{remark}[这条通道的两个外部前提，以及它们的现状]\label{rem:G-A}
 定理~\ref{thm:B-hmtc} 在 Weierstrass 情形要接上两条外部输入：\cite{ATG} 的 Corollary~5.9（标签 \texttt{modular:\allowbreak{}cor:\allowbreak{}hilbert}）与 \cite{SimAdelic} 的 Theorem~1.3（标签 \texttt{thm:A3}）。截至 2026 年 12 月，这两条都只是预印本中的陈述，未被形式化（包括原作者一方：其 Lean 库的范围文档明确说明不覆盖这些主结果，见 \S\ref{sec:formal}）。因此本文的几何阈值（定理~\ref{thm:B-kodaira}--\ref{thm:B-bounded}）不依赖它们；依赖它们的只有这条数值通道，且处处以显式前提出现。本文给出的显式数值非常弱——在 $B=\PP^2$ 的最粗估计下为 $10^{-1347}$ 量级——与局部精确值（$1/60$ 等）差几千个数量级；如实写明这一点，以免把弱通道误认为主机制。
 \end{remark}
@@ -459,7 +477,6 @@ $w(F)$、$w(\DD)$ 由代数的加权阶计算给出（$F$ 为 Weierstrass 方程
 命题~\ref{prop:codim2-lct} 与定理~\ref{thm:B-bounded} 合起来是一个否定性结论：把外部比较数据（G、A）无条件地接入也不能得到对 $m$ 一致的正 $\delta_3$，因为 $1-(72m+60)t$ 在 $t=1/(72m+60)\to0$ 处消失。\S\ref{sec:formal} 中这条有独立的 Lean 声明。
 \end{remark}
 
-\clearpage
 % =====================================================================
 \section{去标记：唯一性}
 \label{sec:demark}
@@ -625,16 +642,13 @@ $A\cdot F=(\sigma+b\,k_B)\cdot F=1+0$。在亏格 $1$ 的 $F$ 上，次数 $m$ �
 上面两个数字的对比值得强调：沿余维 $1$ 的分支，判别式的阶被 $10$ 这样的数有界控制；而同一族在余维 $2$ 的中心给出 $1/(72m+60)$。所以 "$A\cdot F$ 与 $A\cdot C$ 有界"不能推出 "$m$-一致的 klt 阈值"，必须把余维 $\ge2$ 的中心单独处理——这正是本文 \S\ref{sec:threshold} 第三小节的工作。
 \end{remark}
 
-\clearpage
 % =====================================================================
 \section{收束与开放问题}
 \label{sec:conclusion}
 
 \subsection{本文做了什么}
 
-回到引论的主线：在最短 Weierstrass 椭圆 Calabi--Yau 的类上，判别式与截面一起决定了规则 $D_c=\sigma+c\,\pi^*\DD$ 的三件事。合法性：$D_c$ 是有效除子，其数值类由 $\sigma$ 与 $\pi^*\DD$ 给出，并在受限量词下满足三条公理（\S\ref{sec:axioms}）。稳定性：逐纤维的精确阈值由 $\DD$ 的加权阶给出（表~\ref{tab:kodaira}），余维 $2$ 中心给出精确的天花板 $1/(72m+60)$，有界次数下有统一的 $1/636$，无界时阈值趋于零（\S\ref{sec:threshold}）。唯一性：$(1,b)$-极化下（$b\ge2$）第二条椭圆纤维化必与给定者重合，$\sigma'=\sigma$、$\pi'=\alpha\circ\pi$（\S\ref{sec:demark}）。判别式还支配数值侧：除法多项式的判别式是纯判别式幂、椭圆曲线上所有"显然的"典范张量都掉回 $\DD$、$d\ge2$ 时 \cite{Birkar2026} 的射流/余核机制在类上给出零规则（\S\ref{sec:numerics}）。
-
-与此并行的是一份可机检的资产：截至 2026 年 12 月 25 日，形式化已覆盖规则链、除子求和、三项移植（伴随、相交、Kodaira--Serre）、去标记的假设结构、阈值与数值表，并在 Lean 4 中通过零自定义公理的审计（\S\ref{sec:formal}）。
+回到引论的主线：在最短 Weierstrass 椭圆 Calabi--Yau 的类上，判别式与截面一起决定了规则 $D_c=\sigma+c\,\pi^*\DD$ 的三件事——合法性（受限量词下三条公理，\S\ref{sec:axioms}）、稳定性（逐纤维阈值表~\ref{tab:kodaira}；余维 $2$ 中心给天花板 $1/(72m+60)$，有界次数下有 $1/636$，无界时趋于零，\S\ref{sec:threshold}）、唯一性（$(1,b)$-极化下 $\sigma'=\sigma$、$\pi'=\alpha\circ\pi$，\S\ref{sec:demark}）；数值侧同样由判别式支配（\S\ref{sec:numerics}）。与并行的是一份可机检资产：规则链、除子求和、三项移植、去标记的假设结构、阈值与数值表均已形式化，并通过零自定义公理的审计（\S\ref{sec:formal}）。
 
 \subsection{真正剩余的开放问题}
 
@@ -648,6 +662,10 @@ $A\cdot F=(\sigma+b\,k_B)\cdot F=1+0$。在亏格 $1$ 的 $F$ 上，次数 $m$ �
 \item \textbf{推广：} del Pezzo 底（$b\ge3$ 的链仍给矛盾），$d\ge4$，非 $(1,b)$-极化（去标记论证不适用于一般组合极化），以及一般 $f\neq0$ 的精细下界（本文的 $1/3444$ 只是 $f=0$ 约化子族的显式例子）。
 \end{enumerate}
 
+\subsection{后续：与算术张量几何配套的第二篇}
+\label{sec:secondpaper}
+
+本文把算术张量几何只放在条件化的阈值通道上（\S\ref{sec:hmtc}），原因是两条外部前提（G 与 A）尚未完成形式化、也未在源码层面互相核对。一旦它们的一般形态被写出并被接受，剩余的工作足以另成一篇论文：其内容将是 (i) 一般的（非 $\ZZ$、非 $k[t]$）HMTC 桥——把同时比较直接翻成 log-canonical 阈值的下界，并定出极值常数 $\frac{1-\beta}{b\beta+qh}$ 的最优性；(ii) 在这个桥上的阈值表与比较；(iii) 更高维与一般源类上的实例；(iv) 与本文局部计算（\S\ref{sec:threshold}）的对照，特别地解释为什么"高度比较"给不出族上的一致阈值（\S\ref{sec:threshold} 的否定性结论在此需要一个统一解释）；(v) 若届时 G/A 的形式化已经存在，则第二篇的形式化可直接引用而不必重复移植。可以先做的部分（接口结构、$\ZZ$-模型与 $k[t]$-模型的实例、价格泛函与高度的定义、以及那条否定性结论）本文已经放进仓库，第二篇不必重造。
 \subsection{外部依赖的归属}
 
 本文把两类工作明确记为不属于自己：一是 \cite{Birkar2026} 的纲领本身（扩展到一般 $\mathfrak F_{\mathrm{slc}}$ 的函子除子规则与模空间、Torelli 理论），本文只在其已给出的框架内工作；二是算术张量几何一侧（\cite{ATG}、\cite{SimAdelic}）的一般比较定理，本文只用其陈述作为条件化输入，并在 \S\ref{sec:formal} 中如实记录它们未被形式化的事实。据此，本文的"剩余"只有一条：形式化与几何基础设施的欠缺，而非数学上的未知。
@@ -674,6 +692,7 @@ $A\cdot F=(\sigma+b\,k_B)\cdot F=1+0$。在亏格 $1$ 的 $F$ 上，次数 $m$ �
 \end{theorem}
 
 \subsection{逐项对照}
+{\footnotesize
 
 \sloppy 规则与公理侧：仿射层的规则 \texttt{weierstrass\-Section\-Discriminant\-Rule}、判据 \texttt{sectionRule\_ample\_iff}、无穷远截面的闭浸入与除子对象、方案层 $\sigma$-规则与加权 $k\sigma$-规则、完整规则 \texttt{weierstrass\-Section\-Discriminant\-Rule\-Full}（承载 $(k,p,\sigma_D,\Delta_D)$ 的元组）以及四条无输入版本；它们的"无输入"来自两个被消去的假设：\texttt{smoothRelative\allowbreak{}Divisor\allowbreak{}Ideal :\allowbreak{} Scheme.\allowbreak{}Hom.\allowbreak{}Smooth\allowbreak{}Relative\allowbreak{}Divisor\allowbreak{}Ideal} 与 \texttt{infinity\allowbreak{}Section\allowbreak{}Cartier\allowbreak{}Input :\allowbreak{} Infinity\allowbreak{}Section\allowbreak{}Cartier\allowbreak{}Input}，二者现均为定理。
 
@@ -685,6 +704,7 @@ $A\cdot F=(\sigma+b\,k_B)\cdot F=1+0$。在亏格 $1$ 的 $F$ 上，次数 $m$ �
 
 \sloppy 阈值与数值侧：\texttt{weierstrass\allowbreak{}Vol\allowbreak{}Coeff} 与 \texttt{weierstrass\_\allowbreak{}self\_\allowbreak{}intersection\_\allowbreak{}formula}；\texttt{weierstrass\_\allowbreak{}snf\_\allowbreak{}simultaneous\_\allowbreak{}comparison} 与 \texttt{weierstrass\_\allowbreak{}total\_\allowbreak{}mult\_\allowbreak{}le}（$\ZZ$-模型的高度/重数比较实例）；\texttt{Weierstrass\allowbreak{}Division\allowbreak{}Poly}（$\psi_3$ 的判别式与 $\DD$ 的关系、$\psi$ 的无穷远切片恒等式）；\texttt{Weierstrass\allowbreak{}Numerical\allowbreak{}Alignment}（$\Phi_{1/k}$ 网格、十个 Kodaira 类的精确 $\mathrm{ord}\DD$/纤维 lct/$\delta$-lct、十个 del Pezzo 族的 $c=1/4$ 体积）；\texttt{Cy3CodimTwoCollision}（$(4,6)$ 极小性失败与无余维 $1$ 见证、加权吹起的权与阶、对数差异 $1-(72m+60)u$、精确的天花板与有界次数下的 $1/636$、以及"无 $m$-一致下界"）；\texttt{Weierstrass\allowbreak{}Quasi\allowbreak{}Finite}（$91,190,703,281$ 的维数、\texttt{b} 的相交数恢复、判别式的齐次性与 $f=0$ 的二对一）；\texttt{Weierstrass\allowbreak{}Reconstructibility}（重建判据的实例化与解耦极化的反例）。
 
+}
 \subsection{什么是假设、什么是模型}
 
 要把账单写完整，也必须说清哪些不是无条件定理。其一是去标记定理的假设：\texttt{DemarkingInput} 的 $25$ 条条件中，$3$ 条已被证为其余 $22$ 条的推论；核心的 $22$ 条彼此不可推（极小性证书），而其中 $13$ 条在结构化的族上作为定理给出、$9$ 条数值条件在具体的 $\PP^2$/吹起模型上被证出。其二是模型的性质：\texttt{demarkingCore2Full} 里的 $X$ 是 $\PP^2\times\mathbb A^1$ 的点集（不是椭圆三重）、$h^0$ 是 $\PP^2$ 上扭曲层的上同调维数（而非三重上的 $h^0$）。其三是族层：局部稳定（slc）所需的 Kollár 判据尚未接入。其四是外部前提：定理~\ref{thm:B-hmtc} 依赖的 \cite{ATG} Corollary~5.9 与 \cite{SimAdelic} Theorem~1.3 未被形式化，且据其作者一方的范围文档（\texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md}）它们不在其 Lean 库的覆盖范围内；其 Lean 库所证的是另一条价格机制下的下游结果（例如 \cite{OpenAIMath} 的 Riemann 假设、$abc$、Beal、BSD 秩等式的形式化）。其五是量词：A3 是受限量词版本（\S\ref{sec:axioms}）。
