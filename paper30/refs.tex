@@ -4,11 +4,14 @@
 %  xelatex runs, no BibTeX/Biber.
 % =====================================================================
 
-\clearpage
 \phantomsection
 \addcontentsline{toc}{section}{参考文献}
 \begin{thebibliography}{99}
 \setlength{\itemsep}{0pt}
+\footnotesize
+\setlength{\parsep}{0pt}
+\setlength{\topsep}{0pt}
+\setlength{\partopsep}{0pt}
 
 \bibitem{Birkar2026}
 C.~Birkar,
@@ -33,7 +36,7 @@ Annals of Mathematics Studies \textbf{108}, Princeton University Press, 1985.
 OpenAI,
 \emph{Arithmetic tensor geometry},
 OpenAI Math Release preprint, December 11, 2026.
-（本文引用其 Corollary~5.9，标签 \texttt{modular:cor:hilbert}；支撑条目 Lemma~5.6、Proposition~5.7、Theorem~5.8。）
+（本文引用其 Corollary~5.9；支撑：Lemma~5.6、Prop.~5.7、Thm~5.8。）
 
 \bibitem{SimAdelic}
 OpenAI,
@@ -45,8 +48,7 @@ OpenAI Math Release preprint, December 14, 2026.
 OpenAI,
 \textbf{openai/math} Lean~4 形式化仓库,
 \url{https://github.com/openai/math}.
-本文核对过其范围文档 \texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md} 与
-\texttt{lean/lean-toolchain}（\texttt{v4.34.1}，Mathlib \texttt{d13f23b7}）。
+其范围文档 \texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md}；\texttt{lean/lean-toolchain} 为 \texttt{v4.34.1}。
 
 \bibitem{Lean4}
 L.~de Moura and S.~Ullrich et al.,
