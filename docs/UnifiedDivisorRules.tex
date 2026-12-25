@@ -4212,10 +4212,12 @@ Construction~\ref{con:instances} (Table~\ref{tab:modules}):
       \code{demarkingInputModel_demarking}, \code{demarkingInput_sigma_eq} and
       \code{demarkingInput_sigma_ne_impossible} proves \textbf{satisfiability
       only, not geometric content}: in that model $\sigma'=\sigma$ and
-      $\sigma'\neq\sigma$ is impossible.  The remaining 22 \code{Prop} fields
-      (and \code{DemarkingInput} itself) are \textbf{still not discharged
-      geometrically}; the external formalisation survey and details are in
-      \texttt{demark-core-notes.md}.
+      $\sigma'\neq\sigma$ is impossible.  In that PR \#49 module (and on a real
+      Weierstrass CY3 scheme), the remaining 22 \code{Prop} fields and
+      \code{DemarkingInput} itself are \textbf{not discharged geometrically}
+      (on structured and concrete models they are subsequently proved as
+      theorems in PRs \#52, \#62 and \#67 below); the external formalisation
+      survey and details are in \texttt{demark-core-notes.md}.
 \item The scheme rule \code{weierstrassDiscriminantRuleScheme} (in
       \code{Rules/WeierstrassDiscriminantRuleScheme}) is built by
       \code{cartierZeroRuleOfUniversal}, which sets $F$ and $S'$ both to
@@ -4228,6 +4230,29 @@ Construction~\ref{con:instances} (Table~\ref{tab:modules}):
       in \code{SecDiscPair}; its $\sigma$ and $\Delta$ divisor objects still
       sit on their respective ambient schemes (the smooth chart and
       $\Spec\,\ZZ[f,g]$) rather than being summed into one ambient divisor.
+\item \textbf{Further modules merged after PR \#49 (PRs \#50, \#52--\#69; PRs \#27--\#69 all merged).}
+      Relative-sum \code{flat} is derived, not an open hypothesis (PR \#48).
+      PR \#57 supplies common-ambient $kD_1+mD_2$ (\code{commonAmbientLinearCombObj})
+      and corrected coefficient-point pullback (\code{weierstrassDiscIdealUniv_comap_coeffPoint}),
+      while the global $d$-fold \code{Proj} scheme model and \code{MCl} alignment remain open.
+      De-marking premises shrink to \code{DemarkingCore2} (PR \#67: 9 numerical \code{Prop}
+      fields, 13 theorem-discharged; \code{demarkingCore2Full} proves 22/22 and gives
+      hypothesis-free \code{weierstrass_cy3_demarking_discharge2}), but those models
+      are ruled sets with $\sigma'=\sigma$, not Weierstrass CY3 schemes.
+      PRs \#53, \#54 and \#62 add canonical adjunction, Néron--Severi/Euler
+      intersection and $\mathbb P^n$ Kodaira/Serre ports (scopes in
+      Table~\ref{tab:modules}). PR \#56 adds $D(\Delta)$ open-locus A3 closure
+      and $(4,6)$ closed non-minimality sets; PR \#58 adds general DVR results
+      and the explicit hypothesis bundle \code{PriceInput}; PR \#59 aligns numerical
+      targets; PR \#60 instantiates \code{reconstruction_criterion} numerically;
+      PR \#63 proves exact dimensions $91,190,703,281$ and $b=I(A,\sigma)-I(\sigma,\sigma)$;
+      PRs \#64 and \#66 give codimension-2 log discrepancy $1-(72m+60)u$, exact
+      ceiling $\delta_3\le1/(72m+60)$, $1/636$ for $m\le8$ and no $m$-uniform
+      positive bound; PR \#69 gives smooth-chart structural identities; PR \#55
+      parameterises del Pezzo/$d\ge4$ skeletons and boundaries; PR \#50 proves
+      $\psi_3$ discriminant formulas (the $\psi_5$ closed form is \textbf{not}
+      formalized). PRs \#61, \#65 and \#68 are CI cache, attribution/notice and
+      PR \#18-closure documentation merges with zero audit delta.
 \item These are relative \emph{Cartier} interfaces and rules in the shape of
       Birkar \S 3.1; they do not prove full $\mathrm{slc}$/$\mathrm{klt}$
       membership (Remark~\ref{rem:klt-honesty}) or Birkar's full relative
@@ -4442,16 +4467,31 @@ The discipline it enforces is the following.
       \code{axiom}.
 \end{itemize}
 
-\snapshot{As of commit \texttt{c61f6f38}
-(\texttt{c61f6f380d9a16a402ee04d496b3eb8c6cac9454}, merge commit of PR \#51,
-current \texttt{main} HEAD; PR \#49 merged immediately before it, with PRs
-\#45--\#47 just before) on \texttt{main}, \textbf{104} Lean files were
-scanned and \texttt{Audit.lean} audited \textbf{799} declarations:
-\textbf{18} axiom-free and \textbf{781} using only subsets of
-\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}; the gate
-passed in CI gate run \texttt{51731661038}.}
-% Snapshot as of commit c61f6f38 (PR #48 HEAD; PR #49 immediately before, then PRs #45--#47; gate run 51731661038).
+\snapshot{As of final frozen commit \code{72f16d9b}
+(\texttt{72f16d9b515d\allowbreak{}c3ce13f2c6\allowbreak{}99f9a36901\allowbreak{}21410},
+merge commit of PR \#69, current \code{main} HEAD on branch \code{main}; PRs
+\#27--\#69 are all merged and PR \#18 is closed unmerged, with no open PRs) on
+\texttt{main}, \textbf{119} Lean files were scanned and \code{Audit.lean} audited
+\textbf{1437} declarations: \textbf{51} axiom-free and \textbf{1386} using only
+subsets of \code{propext}, \code{Classical.choice}, \code{Quot.sound}
+($51+1386=1437$); the gate passed in CI run \code{51784571081} (\code{success}).}
+% Snapshot at final frozen main HEAD 72f16d9b515dc3ce13f2c6995fa39a3690121410 (PR #69; gate run 51784571081, success).
+% Historical snapshots (kept as history only): PR #47 merge 12d976e4ac5e441127851b77d533c53555493fb5 (103 files / 739 declarations, 13+726, run 51653710545); PR #51 merge c61f6f380d9a16a402ee04d496b3eb8c6cac9454 (104 / 799, 18+781, run 51731661038).
+% Scanned set = BirkarProblem6/**/*.lean (118 files) + root BirkarProblem6.lean (1 file) = 119; Audit.lean (1437 #print axioms directives) is not in the lexical scan list but is run by gate.sh.
 % Re-run gate.sh on the submission commit before publication.
+\noindent\textbf{Toolchain and \code{openai/math} note (2026-12-25 recon).}
+Our toolchain is \texttt{leanprover/lean4:v4.34.1} with Mathlib
+\texttt{d13f23b723b8a846827a245b89c10fc7d3f11612}. \code{openai/math}'s
+\code{lean/lean-toolchain} is also \texttt{v4.34.1} and its Mathlib pin is the
+same commit \texttt{d13f23b7...}: the earlier attribution of \texttt{v4.36.0} to
+\code{openai/math} was a misattribution (\texttt{v4.36.0} belongs only to
+\code{atlas-lean} and \code{AxiomMath/MMP}). Neither external input G (ATG
+Corollary~5.9) nor A (SimAdelic Theorem~1.3 \code{thm:A3}) is formalised in
+\code{openai/math}: its own scope guides \code{lean/docs/382.md},
+\code{lean/docs/379.md} and \code{lean/docs/385.md} explicitly exclude or leave
+them unformalised. \code{openai/math}'s downstream headline proofs (ERH, abc,
+Beal, BSD rank equality) go through weaker price mechanisms such as
+\code{ColdPrice.exists_pf}, not G or A.
 
 \subsection{Module architecture}
 
@@ -4757,7 +4797,7 @@ exterior-power grading lemmas.\\
 \code{weierstrassDataFunctor}, \code{discriminantTarget},
 \code{weierstrassDiscriminantRule}, \code{weierstrassFittRule},
 \code{weierstrassDiscriminantNatTrans}.\\
-% --- Newer modules merged into main after the first draft (PRs #27--#49; snapshot as of commit c61f6f38) ---
+% --- Newer modules merged into main after the first draft (PRs #27--#69 all merged; final audit snapshot at commit 72f16d9b, PR #69, run 51784571081) ---
 \code{Core/WeierstrassSectionDiscriminantRule} &
 Affine formal-class model of $k\sigma+p\pi^*\Delta$: divisor object
 \code{SecDiv} ($\ZZ\times$ base ring, reading $(n,d)$ as formal $n\cdot\sigma+\operatorname{div}(d)$,
@@ -4932,13 +4972,53 @@ assumption.  Unconditional rules
 \code{weierstrassChartSectionRuleNoInput},
 \code{weierstrassSectionDiscriminantRuleFullNoInput} (only
 \code{IsQuasicoherent} instance parameters remain) (PR \#44; audit snapshot
-refreshed as of commit \code{c61f6f38}, PR \#48).\\
+refreshed to final commit \code{72f16d9b}, PR \#69).\\
+% --- Modules merged after PR #51 up to final frozen HEAD 72f16d9b (PR #69; PRs #50, #52-#69 all merged; representative audited declarations) ---
+\code{StringTheory/WeierstrassDemarkingDischarge} &
+model-level discharge of all 22 \code{DemarkingCore} fields on a ruled set over the point set of $\mathbb P^2_k$ (\code{weierstrass_cy3_demarking_discharge}); not a CY3, \code{hsecond} vacuous, $h0$/$h0\omega$ combinatorial in this file (PR \#52, +32 audited) Representative audited declarations: \code{demarkingDischargeCore}, \code{demarkingDischargeInput}, \code{weierstrass_cy3_demarking_discharge}, \code{demarkingDischarge_h0_nonconstant}.\\
+\code{StringTheory/WeierstrassDivisionPoly} &
+\code{psiThree} discriminant \code{discr_psiThree_mv} and resultant formulas over $\mathbb Z[a,b]$, non-principal $(3,a^2)$ ideal, slice identity \code{weierstrass_rfold_IIstar_slice}; \textbf{$\psi_5$ discriminant closed form NOT formalized} (heartbeat budget; CAS reference only) (PR \#50, +53 audited) Representative audited declarations: \code{psiThree}, \code{psiFive}, \code{discr_psiThree_mv}, \code{resultant_psiThree_eq_three_mul_discr_mv}.\\
+\code{Ports/Adjunction} &
+canonical adjunction port via Aglib purity isomorphisms (no \code{StacksFrontier}; local Noetherian ambient) (PR \#53, +6 audited) Representative audited declarations: \code{canonicalModule_isLocallyRankOne}, \code{nonempty_pullback_canonical_twist_iso}, \code{nonempty_pullback_canonical_twist_iso_of_isEffectiveCartier}.\\
+\code{Rules/WeierstrassCommonAmbientRule} &
+unconditional common-ambient $kD_1+mD_2$ \code{commonAmbientLinearCombObj} and corrected coefficient-point pullback \code{weierstrassDiscIdealUniv_comap_coeffPoint}; rules on universal curve and $D(\Delta)$ (\code{weierstrassSmoothLocusCombRule}); global $d$-fold \code{Proj} model still open (PR \#57, +67 audited) Representative audited declarations: \code{commonAmbientLinearCombObj}, \code{isRelativeEffectiveCartier_mul_pow}, \code{linearComb_scaling_and_ample_iff}, \code{weierstrassDiscIdealUniv_comap_coeffPoint}.\\
+\code{Rules/WeierstrassOpenSubfunctorA3} &
+open locus $D(\Delta)$ (abbrev \code{weierstrassSmoothParamSchemeA3}), open-subfunctor closure, literal A3 closure \code{OpenKltMinLocus.baseChange_isUnit_discriminant} on explicit open data, $(4,6)$ closed non-minimality locus, \code{weierstrassOpenUpgradedRuleNoInput}; \code{kltOpens}/\code{minOpens} are inputs (PR \#56, +107 audited) Representative audited declarations: \code{weierstrassSmoothParamIsoSpecAway}, \code{factors_through_weierstrassSmoothParam_iff}, \code{openSubfunctor_baseChange_closed}, \code{OpenKltMinLocus.baseChange_isUnit_discriminant}.\\
+\code{StringTheory/WeierstrassDemarkingGen} &
+parameterized \code{DemarkingGen} skeleton (\code{weierstrass_gen_demarking}), 10 \code{DelPezzoFamily} numerical families and $d\ge4$ volumes, sharpness \code{delPezzo_b2_no_contradiction} and non-$(1,b)$ counterexamples; geometric instances on concrete bases open; \code{gate.sh} \code{mktemp} E2BIG fix (PR \#55, +67 audited) Representative audited declarations: \code{DemarkingGen}, \code{weierstrass_gen_demarking}, \code{weierstrass_higher_dim_demarking}, \code{delPezzo_b2_no_contradiction}.\\
+\code{Ports/Intersection} &
+Néron--Severi \code{IsHyperbolicSectionFibrePair} port and Euler-characteristic \code{picInter} with $\mathbb P^2$ and $\mathrm{Bl}_p\mathbb P^2$ models (\code{blowup_isHyperbolicSectionFibrePair}), 5 numerical Prop shapes \code{SectionFibreIntersectionFacts}; bi-additivity \code{PicEulerSurface.inter_add_right} is an explicit field (PR \#54, +81 audited) Representative audited declarations: \code{IsHyperbolicSectionFibrePair}, \code{projBundleNeronSeveriDirectSumEquiv}, \code{picInter}, \code{aglibLineDegreeEuler_eq_curveDegree}.\\
+\code{StringTheory/WeierstrassReconstructibility} &
+\code{Core.reconstruction_criterion} instantiated on a numerical $(1,b)$ model (\code{weierstrassBound_reconstructs}), $f=0$ two-to-one fibres and decoupled polarisation counterexample \code{weierstrassDecoupled_reconstruction_fails}; scheme \code{MCl} Torelli open (PR \#60, +25 audited) Representative audited declarations: \code{weierstrassBound_reconstruction_iff}, \code{weierstrassBound_reconstructs}, \code{weierstrassBound_b_eq_inter}, \code{weierstrassDiscriminant_zero_fiber_ncard}.\\
+\code{TensorGeometry/GeneralHMTCBridge} &
+general/ramified DVR Smith and \code{diagLoss} results (\code{dvr_smith_maxMinorIdeal_and_mult}, \code{dvr_ramification_baseChange_compat}), explicit hypothesis bundle \code{PriceInput} (not a proof of G/A) and \code{uniform_family_codim1_klt_threshold}, $2\times2\times2$ hyperdeterminant comparison (PR \#58, +44 audited) Representative audited declarations: \code{dvr_smith_maxMinorIdeal_and_mult}, \code{dvr_ramification_baseChange_compat}, \code{PriceInput}, \code{uniform_family_codim1_klt_threshold}.\\
+\code{StringTheory/WeierstrassNumericalAlignment} &
+$\Phi_{1/k}$ grid and $k<12$ threshold \code{sectionRule_ample_iff_inv_grid}, \code{NumericalData} target \code{weierstrassTargetNumericalData}, exact \code{ord}/\code{fiberLct}/\code{deltaLct} for 10 Kodaira classes and 10 del Pezzo $c=1/4$ volumes; numerical/rational level (PR \#59, +25 audited) Representative audited declarations: \code{weierstrass_coefficients_mem_phiSet_inv}, \code{sectionRule_ample_iff_inv_grid}, \code{weierstrassTargetNumericalData}, \code{kodairaLctPoly}.\\
+\code{Ports/Kodaira} &
+real \code{CategoryTheory.Sheaf.H} cohomology: Kodaira vanishing on $\mathbb P^n$ over any commutative ring (\code{kodaira_vanishing_projectiveSpace_omega_twist}), canonical-sheaf Serre duality, cohomological pluricanonical $h^0$ and \code{demarkingCoreKodairaFano}; $\mathbb P^n$ model only, general arbitrary-$X$ case not claimed (PR \#62, +30 audited) Representative audited declarations: \code{kodairaCanonicalPower}, \code{kodaira_vanishing_projectiveSpace_omega_twist}, \code{projectiveCanonicalSerreDuality}, \code{projectiveCanonicalSerrePairing_isPerfPair}.\\
+\code{StringTheory/Cy3CodimTwoCollision} &
+codim-2 $(4,6)$ failure with no codim-1 witness (\code{codimOne_height_one_minimal46}), weights $(2(6m+5),3(6m+5),6m,6)$, log discrepancy $1-(72m+60)u$, exact ceiling \code{weierstrass_codimTwo_delta3_threshold} and uniform $1/636$ for $m\le8$; scheme \code{IsKlt}/family slc not instantiated (PR \#64, +20 audited) Representative audited declarations: \code{originIdeal_height}, \code{codimOne_height_one_minimal46}, \code{codimTwo_origin_minimality_fails}, \code{codimTwo_weightedBlowup_weights_and_orders}.\\
+\code{StringTheory/WeierstrassQuasiFinite} &
+exact \code{Module.finrank} dimensions $91/190/703/281$ (\code{weierstrass_p2_h0_values}), $b=I(A,\sigma)-I(\sigma,\sigma)$ (\code{b_eq_inter_sigma_sub}), discriminant homogeneity and $f\neq0$ collision $\Delta=31$; $281<703$ alone does not imply injectivity; geometric coarse-moduli quasi-finiteness open (PR \#63, +25 audited) Representative audited declarations: \code{weierstrass_p2_h0_values}, \code{weierstrass_param_finrank_281}, \code{weierstrass_linearMap_exists_not_injective}, \code{reconstruction_criterion_quasifinite}.\\
+\code{StringTheory/Cy3CodimTwoCollision} (PR \#66 addition) &
+explicit lct lower-bound input \code{CodimTwoLctLowerInput}, \code{codimTwo_klt_control_of_lctInput} and \code{codimTwo_no_uniform_lct_lower_bound} (no $m$-uniform positive bound); cites (does not import) \code{openai/math} BSD lemmas with non-applicability analysis (PR \#66, +3 audited) Representative audited declarations: \code{CodimTwoLctLowerInput}, \code{codimTwo_klt_control_of_lctInput}, \code{codimTwo_no_uniform_lct_lower_bound}.\\
+\code{StringTheory/WeierstrassDemarkingDischarge2} &
+\code{DemarkingCore2} with only \textbf{9 numerical \code{Prop} fields} (13 discharged by \code{DemarkingCore2.toDemarkingCore}), real \code{Sheaf.H} cohomological $h^0$, \code{demarkingCore2Full} proving 22/22 and hypothesis-free \code{weierstrass_cy3_demarking_discharge2}; model is still not a CY3 scheme and \code{hsecond} is vacuous there (PR \#67, +22 audited) Representative audited declarations: \code{projectiveCohomologyDim_h0_le_of_shortExact}, \code{p2CohH0}, \code{p2CohH0_eq}, \code{DemarkingCore2}.\\
+\code{StringTheory/WeierstrassRelativeStructure} &
+smooth infinity chart $\sigma|_\sigma\cong\omega_B$ adjunction, $3\sigma$ ideal-sheaf power identity (\code{shortCurveLocalDivV_ker_eq_sigma_ker_pow}) and $K_{X/S}=0$ \code{classOf} version (\code{smoothChart_relativeCanonical_classOf_eq_zero}); global \code{Proj} class and \code{IsAmple} open (PR \#69, +31 audited; current HEAD) Representative audited declarations: \code{infinitySmoothSection_normal_iso_unit}, \code{infinitySmoothSection_normal_nonempty_iso_canonical}, \code{shortCurveLocalDivV_ker_eq_sigma_ker_pow}, \code{shortCurveLocalDivU_ker_eq}.\\
+\code{CI / NOTICE / README} (non-theorem merges) &
+PR \#61: CI native cache configuration only: reuses Aglib's official Lean 4.34.1 native release archive (\code{lean-native-1943d6ee}) via \code{LAKE_CACHE_DIR} and \code{actions/cache@v4}, artifact-cache flags, timeout 30 min; touches no \code{.lean} proof file (node count 107 files / 890 declarations, first-parent delta 0; main run \code{51761149528} success). PR \#65: Pure hygiene / attribution pass (no theorem statement, proof, or signature change; 0 audit delta at its node, 117 / 1381, run \code{51774817220} success): \code{ExternalCitations.lean} clarifies \code{ColdPrice.exists_pf} provenance --- not itself a \code{formalization.yaml} entry, but an unconditional \code{public theorem} inside the Comparator-checked axiom closures of ERH and Beal (records 242-module transitive \code{OAI} static audit with 0 forbidden tokens); explicitly records \code{openai/math} \code{lean/lean-toolchain} as v4.34.1 and Mathlib \code{d13f23b723b8...} (identical to this repo; v4.36.0 belongs only to \code{atlas-lean}/\code{AxiomMath/MMP}). \code{NOTICE} adds AxiomMath/MMP (Apache-2.0, commit \code{53e5ba1a}) attribution for \code{Ports/Adjunction} and \code{Ports/Kodaira}; docstrings in \code{CartierZeroDivisorSum} and \code{WeierstrassSectionDiscriminantRuleFull} updated to point to unconditional \code{isRelativeEffectiveCartier_ker_mul'} and note the second rank-one parameter of the flatness lemma is positional compatibility only. PR \#68: Documentation-only record of PR \#18 closure: PR \#18 (branch \code{agent/flex-universal}, P1.2 universal Hessian-flex Cartier statement) was closed \textbf{unmerged} on 2026-12-25; Lean repo \code{README.md} and \code{docs/FTheoryEllipticRuleAndLctAudit.md} record the decision and rationale (field-level content over any field $k$ with $3\neq0$, including $\Delta=0$, is covered by \code{projectiveFlex_isRelativeEffectiveCartier} in \code{WeierstrassFlexProjective.lean} already on \code{main}; the packaged non-field statement over $\operatorname{Spec}\mathbb Z[1/3][f,g]$ stays in the frozen $d=1$ archive). No \code{.lean} changes (node 117 / 1384, run \code{51776522032} success). \textbf{At this point PRs \#27--\#69 are all merged, PR \#18 is closed, and there are zero open PRs in the Lean repo.}\\
 \code{ExternalCitations} &
 Provenance registry (no \code{axiom}): Birkar \texttt{arXiv:2612.25799v1},
-\texttt{openai/math} (registry docstring quotes older inspected commit
-\texttt{d8a83e95}; current local checkout pin is \texttt{25d68c07}, full hash
-in \cite{OpenAIMath}),
-\texttt{AndrewVSutherland/alpoge-anon-claude} \texttt{91ea0fd9}.\\
+\code{openai/math} (checkout pin \code{25d68c07}, full hash in
+\cite{OpenAIMath}; older docstring pin \code{d8a83e95}), and
+\texttt{AndrewVSutherland/alpoge-anon-claude} \code{91ea0fd9}. Updated by PR
+\#65 (docstring/provenance only, no axiom or theorem change): clarifies that
+\code{ColdPrice.exists_pf} is not itself a \code{formalization.yaml} entry but
+an unconditional theorem inside ERH/Beal Comparator closures, and explicitly
+records \code{openai/math} toolchain \texttt{v4.34.1} with Mathlib
+\texttt{d13f23b7...} (\texttt{v4.36.0} belongs only to \code{atlas-lean} /
+\code{AxiomMath/MMP}).\\
 \end{longtable}
 \end{center}
 
@@ -5034,6 +5114,8 @@ large Lean development: our development does \emph{not} prove
 \end{itemize}
 Everything listed above is either an interface with named hypotheses or an
 explicitly stated open problem.
+
+At the final snapshot (\code{main} at commit \code{72f16d9b}, PR \#69; 119 files scanned and 1437 declarations audited, 51 axiom-free and 1386 standard-subset, gate run \code{51784571081}), additional scope boundaries apply. Relative-sum \code{flat} is \textbf{derived} (PR \#48 \code{isRelativeEffectiveCartier_ker_mul'}), and common-ambient sums exist (PR \#57), yet no global $d$-fold \code{Proj} Weierstrass family over a general base $B$ is assembled as a Mumford-divisor rule. \code{DemarkingCore2} (PR \#67) assumes only 9 numerical \code{Prop} fields and \code{demarkingCore2Full} proves 22/22 on a concrete model (\code{weierstrass_cy3_demarking_discharge2} needs no \code{Prop} hypothesis), but those models are ruled sets with $\sigma'=\sigma$ (vacuous \code{hsecond}), not Weierstrass CY3 schemes. Ported Kodaira vanishing and Serre duality hold on $\mathbb P^n$ (PR \#62), not for arbitrary varieties; \code{PicEulerSurface.inter_add_right} in PR \#54 is an explicit field. \code{PriceInput} (PR \#58) and \code{CodimTwoLctLowerInput} (PR \#66) are explicit hypothesis structures; PR \#64/\#66 prove no $m$-uniform positive $\delta_3$ on the unbounded collision family and do not instantiate scheme \code{IsKlt} or family slc. The $\psi_5$ discriminant closed form (PR \#50) is not formalised in Lean. Finally, \code{openai/math} uses Lean \code{v4.34.1} and Mathlib \code{d13f23b7...} (identical to this repository; \code{v4.36.0} is only \code{atlas-lean}/\code{AxiomMath/MMP}), and neither G nor A is formalised in \code{openai/math} (scope guides \code{lean/docs/382.md}, \code{379.md}, \code{385.md}), so G and A remain external preprint premises.
 
 %=====================================================================
 \section{Conclusion, limitations, and open problems}
@@ -5581,7 +5663,7 @@ machine-readable version is the companion file
 \ref{prop:ff-basechange} & base change $t\mapsto p(u)$ & \code{functionField_baseChange_comparison} & \code{UsageB/CurveFamilyAndTensorExamples}\\
 \ref{ex:int-matrix} & concrete $\ZZ$ matrix & \code{example_int_matrix_dec14_bound}, \code{example_int_matrix_klt_at_2} & \code{UsageB/CurveFamilyAndTensorExamples}\\
 \ref{con:instances} & Problem (6) instances & \code{weierstrassDiscriminantRule}, \code{weierstrassFittRule}, \code{weierstrassDiscriminantNatTrans} & \code{Problem6Instance}\\
-\multicolumn{4}{@{}l}{\textbf{Additional Lean artefacts merged after the first draft (PRs \#27--\#49; audit snapshot as of commit \code{c61f6f38}, PR \#48; see Table~\ref{tab:modules})}}\\
+\multicolumn{4}{@{}l}{\textbf{Additional Lean artefacts merged after the first draft (module batch PRs \#27--\#49; audit snapshot throughout this table is final commit \code{72f16d9b}; see Table~\ref{tab:modules})}}\\
 \ref{sec:disc-fitt} & affine $k\sigma+p\pi^*\Delta$ formal-class rule & \code{weierstrassSectionDiscriminantRule}, \code{sectionRule_ample_iff} & \code{Core/WeierstrassSectionDiscriminantRule}\\
 \ref{sec:disc-fitt} & $\Delta(0,5)=675$ SNF and $c=3/4$ volume & \code{weierstrassDiscriminant_zero_five}, \code{sylvesterCubic_zero_five_snF}, \code{weierstrassVolCoeff3} & \code{Core/WeierstrassPriceExample}\\
 \ref{sec:disc-fitt} & scheme discriminant rule \textbf{over $\Spec\,\ZZ$} ($F=S'$, both \code{yoneda.obj} of $\Spec\,\ZZ$, not \code{weierstrassParamScheme}) & \code{weierstrassDiscriminantRuleScheme} & \code{Rules/WeierstrassDiscriminantRuleScheme}\\
@@ -5598,7 +5680,7 @@ machine-readable version is the companion file
 \ref{sec:7brane-subsec} & demarking / marking recovery (from \code{DemarkingInput}) & \code{weierstrass_cy3_demarking}, \code{weierstrass_cy3_reconstruct_sigma} & \code{StringTheory/WeierstrassDemarking}\\
 \ref{sec:disc-fitt} & Sylvester $\ZZ$ presentation comparison bridge & \code{weierstrass_snf_simultaneous_comparison} & \code{StringTheory/WeierstrassBridge}\\
 \ref{sec:models-instances} & \textbf{unconditional discharge} of \code{SmoothRelativeDivisorIdeal} and \code{InfinitySectionCartierInput}; \emph{NoInput} rules (PR \#44) & \code{smoothRelativeDivisorIdeal}, \code{infinitySectionCartierInput}, \code{weierstrassInfinitySectionRuleNoInput}, \code{weierstrassWeightedSectionRuleNoInput}, \code{weierstrassChartSectionRuleNoInput}, \code{weierstrassSectionDiscriminantRuleFullNoInput} & \code{Rules/WeierstrassUnconditional}\\
-\multicolumn{4}{@{}l}{\textbf{PRs \#45--\#49 additions (same snapshot as of commit \code{c61f6f38}, PR \#48 HEAD; PR \#49 merged immediately before)}}\\
+\multicolumn{4}{@{}l}{\textbf{PRs \#45--\#49 additions (historical merge batch, PR \#49 immediately before PR \#48 on first-parent chain; final audit snapshot commit \code{72f16d9b})}}\\
 \ref{sec:7brane-subsec} & absolute Cartier sum, no flatness (PR \#45) & \code{isEffectiveCartier_ker_mul} & \code{Rules/CartierZeroDivisorSum}\\
 \ref{sec:disc-fitt} & HMTC total-multiplicity corollary via \code{total_mult_le_of_simultaneous_comparison} ($\ZZ$-model instance, PR \#46) & \code{weierstrass_total_mult_le} & \code{StringTheory/WeierstrassBridge}\\
 \ref{sec:7brane-subsec} & monic principal divisor powers (PR \#47) & \code{isSMulRegular_pow}, \code{monicPolyCartierDivisorObj_pow} & \code{Rules/CartierDivisorSum}\\
@@ -5608,8 +5690,30 @@ machine-readable version is the companion file
 \ref{sec:7brane-subsec} & \code{DemarkingCore} structure (22 of 25 fields; 3 dropped derived, \textbf{not assumptions}), PR \#49 & \code{DemarkingCore}, \code{DemarkingCore.toDemarkingInput}, \code{DemarkingCore.ofDemarkingInput}, \code{weierstrass_cy3_demarking_core} & \code{StringTheory/WeierstrassDemarkingCore}\\
 \ref{sec:7brane-subsec} & \code{DemarkingCore} derivations of dropped fields, part 1 (PR \#49) & \code{demarkingCore_surj}, \code{demarkingCore_surj_second}, \code{demarkingCore_not_isCurveB_image}, \code{demarkingCore_image_eq_singleton}, \code{demarkingCore_pi_eq_of_pi'_eq} & \code{StringTheory/WeierstrassDemarkingCore}\\
 \ref{sec:7brane-subsec} & \code{DemarkingCore} derivations of dropped fields, part 2 (PR \#49) & \code{demarkingCore_exists_beta}, \code{demarkingCore_bijective_of_comp}, \code{demarkingCore_h0_smul_eq_one}, \code{demarkingCore_sigma_prime_subset}, \code{demarkingCore_isCurveX_preimage} & \code{StringTheory/WeierstrassDemarkingCore}\\
-\ref{sec:7brane-subsec} & 22 minimality certificates (22 remaining fields minimal; still not discharged geometrically, PR \#49) & 22 certificates of pattern \code{demarkingCore_minimal_*} & \code{StringTheory/WeierstrassDemarkingCore}\\
+\ref{sec:7brane-subsec} & 22 minimality certificates (22 fields minimal in PR \#49; discharged on structured/concrete models in PRs \#52/\#62/\#67 below, still open on a real Weierstrass CY3) & 22 certificates of pattern \code{demarkingCore_minimal_*} & \code{StringTheory/WeierstrassDemarkingCore}\\
 \ref{sec:7brane-subsec} & satisfiability model (satisfiability only, \textbf{not} geometric content; $\sigma'=\sigma$ in model, PR \#49) & \code{demarkingInputModel}, \code{demarkingInputModel_nonempty}, \code{demarkingCoreModel_nonempty}, \code{demarkingInputModel_demarking}, \code{demarkingInput_sigma_eq}, \code{demarkingInput_sigma_ne_impossible} & \code{StringTheory/WeierstrassDemarkingCore}\\
+\multicolumn{4}{@{}l}{\textbf{PRs \#50 and \#52--\#69 additions (final audit snapshot commit \code{72f16d9b}, PR \#69, run \code{51784571081}; PRs \#27--\#69 all merged)}}\\
+\midrule
+\ref{sec:lean} & model-level discharge of all 22 \code{DemarkingCore} fields on a ruled set over the point set of $\mathbb P^2_k$ (\code{weierstrass_cy3_demarking_discharge}); not a CY3, \code{hsecond} vacuous, $h0$/$h0\omega$ combinatorial in this file (PR \#52, +32 audited) & \code{demarkingDischargeCore}, \code{demarkingDischargeInput}, \code{weierstrass_cy3_demarking_discharge} & \code{StringTheory/WeierstrassDemarkingDischarge}\\
+\ref{sec:lean} & \code{psiThree} discriminant \code{discr_psiThree_mv} and resultant formulas over $\mathbb Z[a,b]$, non-principal $(3,a^2)$ ideal, slice identity \code{weierstrass_rfold_IIstar_slice}; \textbf{$\psi_5$ discriminant closed form NOT formalized} (heartbeat budget; CAS reference only) (PR \#50, +53 audited) & \code{psiThree}, \code{psiFive}, \code{discr_psiThree_mv} & \code{StringTheory/WeierstrassDivisionPoly}\\
+\ref{sec:lean} & canonical adjunction port via Aglib purity isomorphisms (no \code{StacksFrontier}; local Noetherian ambient) (PR \#53, +6 audited) & \code{canonicalModule_isLocallyRankOne}, \code{nonempty_pullback_canonical_twist_iso}, \code{nonempty_pullback_canonical_twist_iso_of_isEffectiveCartier} & \code{Ports/Adjunction}\\
+\ref{sec:lean} & unconditional common-ambient $kD_1+mD_2$ \code{commonAmbientLinearCombObj} and corrected coefficient-point pullback \code{weierstrassDiscIdealUniv_comap_coeffPoint}; rules on universal curve and $D(\Delta)$ (\code{weierstrassSmoothLocusCombRule}); global $d$-fold \code{Proj} model still open (PR \#57, +67 audited) & \code{commonAmbientLinearCombObj}, \code{isRelativeEffectiveCartier_mul_pow}, \code{linearComb_scaling_and_ample_iff} & \code{Rules/WeierstrassCommonAmbientRule}\\
+\ref{sec:lean} & open locus $D(\Delta)$ (abbrev \code{weierstrassSmoothParamSchemeA3}), open-subfunctor closure, literal A3 closure \code{OpenKltMinLocus.baseChange_isUnit_discriminant} on explicit open data, $(4,6)$ closed non-minimality locus, \code{weierstrassOpenUpgradedRuleNoInput}; \code{kltOpens}/\code{minOpens} are inputs (PR \#56, +107 audited) & \code{weierstrassSmoothParamIsoSpecAway}, \code{factors_through_weierstrassSmoothParam_iff}, \code{openSubfunctor_baseChange_closed} & \code{Rules/WeierstrassOpenSubfunctorA3}\\
+\ref{sec:lean} & parameterized \code{DemarkingGen} skeleton (\code{weierstrass_gen_demarking}), 10 \code{DelPezzoFamily} numerical families and $d\ge4$ volumes, sharpness \code{delPezzo_b2_no_contradiction} and non-$(1,b)$ counterexamples; geometric instances on concrete bases open; \code{gate.sh} \code{mktemp} E2BIG fix (PR \#55, +67 audited) & \code{DemarkingGen}, \code{weierstrass_gen_demarking}, \code{weierstrass_higher_dim_demarking} & \code{StringTheory/WeierstrassDemarkingGen}\\
+\ref{sec:lean} & Néron--Severi \code{IsHyperbolicSectionFibrePair} port and Euler-characteristic \code{picInter} with $\mathbb P^2$ and $\mathrm{Bl}_p\mathbb P^2$ models (\code{blowup_isHyperbolicSectionFibrePair}), 5 numerical Prop shapes \code{SectionFibreIntersectionFacts}; bi-additivity \code{PicEulerSurface.inter_add_right} is an explicit field (PR \#54, +81 audited) & \code{IsHyperbolicSectionFibrePair}, \code{projBundleNeronSeveriDirectSumEquiv}, \code{picInter} & \code{Ports/Intersection}\\
+\ref{sec:lean} & \code{Core.reconstruction_criterion} instantiated on a numerical $(1,b)$ model (\code{weierstrassBound_reconstructs}), $f=0$ two-to-one fibres and decoupled polarisation counterexample \code{weierstrassDecoupled_reconstruction_fails}; scheme \code{MCl} Torelli open (PR \#60, +25 audited) & \code{weierstrassBound_reconstruction_iff}, \code{weierstrassBound_reconstructs}, \code{weierstrassBound_b_eq_inter} & \code{StringTheory/WeierstrassReconstructibility}\\
+\ref{sec:lean} & general/ramified DVR Smith and \code{diagLoss} results (\code{dvr_smith_maxMinorIdeal_and_mult}, \code{dvr_ramification_baseChange_compat}), explicit hypothesis bundle \code{PriceInput} (not a proof of G/A) and \code{uniform_family_codim1_klt_threshold}, $2\times2\times2$ hyperdeterminant comparison (PR \#58, +44 audited) & \code{dvr_smith_maxMinorIdeal_and_mult}, \code{dvr_ramification_baseChange_compat}, \code{PriceInput} & \code{TensorGeometry/GeneralHMTCBridge}\\
+\ref{sec:lean} & $\Phi_{1/k}$ grid and $k<12$ threshold \code{sectionRule_ample_iff_inv_grid}, \code{NumericalData} target \code{weierstrassTargetNumericalData}, exact \code{ord}/\code{fiberLct}/\code{deltaLct} for 10 Kodaira classes and 10 del Pezzo $c=1/4$ volumes; numerical/rational level (PR \#59, +25 audited) & \code{weierstrass_coefficients_mem_phiSet_inv}, \code{sectionRule_ample_iff_inv_grid}, \code{weierstrassTargetNumericalData} & \code{StringTheory/WeierstrassNumericalAlignment}\\
+\ref{sec:lean} & real \code{CategoryTheory.Sheaf.H} cohomology: Kodaira vanishing on $\mathbb P^n$ over any commutative ring (\code{kodaira_vanishing_projectiveSpace_omega_twist}), canonical-sheaf Serre duality, cohomological pluricanonical $h^0$ and \code{demarkingCoreKodairaFano}; $\mathbb P^n$ model only, general arbitrary-$X$ case not claimed (PR \#62, +30 audited) & \code{kodairaCanonicalPower}, \code{kodaira_vanishing_projectiveSpace_omega_twist}, \code{projectiveCanonicalSerreDuality} & \code{Ports/Kodaira}\\
+\ref{sec:lean} & codim-2 $(4,6)$ failure with no codim-1 witness (\code{codimOne_height_one_minimal46}), weights $(2(6m+5),3(6m+5),6m,6)$, log discrepancy $1-(72m+60)u$, exact ceiling \code{weierstrass_codimTwo_delta3_threshold} and uniform $1/636$ for $m\le8$; scheme \code{IsKlt}/family slc not instantiated (PR \#64, +20 audited) & \code{originIdeal_height}, \code{codimOne_height_one_minimal46}, \code{codimTwo_origin_minimality_fails} & \code{StringTheory/Cy3CodimTwoCollision}\\
+\ref{sec:lean} & exact \code{Module.finrank} dimensions $91/190/703/281$ (\code{weierstrass_p2_h0_values}), $b=I(A,\sigma)-I(\sigma,\sigma)$ (\code{b_eq_inter_sigma_sub}), discriminant homogeneity and $f\neq0$ collision $\Delta=31$; $281<703$ alone does not imply injectivity; geometric coarse-moduli quasi-finiteness open (PR \#63, +25 audited) & \code{weierstrass_p2_h0_values}, \code{weierstrass_param_finrank_281}, \code{weierstrass_linearMap_exists_not_injective} & \code{StringTheory/WeierstrassQuasiFinite}\\
+\ref{sec:lean} & explicit lct lower-bound input \code{CodimTwoLctLowerInput}, \code{codimTwo_klt_control_of_lctInput} and \code{codimTwo_no_uniform_lct_lower_bound} (no $m$-uniform positive bound); cites (does not import) \code{openai/math} BSD lemmas with non-applicability analysis (PR \#66, +3 audited) & \code{CodimTwoLctLowerInput}, \code{codimTwo_klt_control_of_lctInput}, \code{codimTwo_no_uniform_lct_lower_bound} & \code{StringTheory/Cy3CodimTwoCollision}\\
+\ref{sec:lean} & \code{DemarkingCore2} with only \textbf{9 numerical \code{Prop} fields} (13 discharged by \code{DemarkingCore2.toDemarkingCore}), real \code{Sheaf.H} cohomological $h^0$, \code{demarkingCore2Full} proving 22/22 and hypothesis-free \code{weierstrass_cy3_demarking_discharge2}; model is still not a CY3 scheme and \code{hsecond} is vacuous there (PR \#67, +22 audited) & \code{projectiveCohomologyDim_h0_le_of_shortExact}, \code{p2CohH0}, \code{p2CohH0_eq} & \code{StringTheory/WeierstrassDemarkingDischarge2}\\
+\ref{sec:lean} & smooth infinity chart $\sigma|_\sigma\cong\omega_B$ adjunction, $3\sigma$ ideal-sheaf power identity (\code{shortCurveLocalDivV_ker_eq_sigma_ker_pow}) and $K_{X/S}=0$ \code{classOf} version (\code{smoothChart_relativeCanonical_classOf_eq_zero}); global \code{Proj} class and \code{IsAmple} open (PR \#69, +31 audited; current HEAD) & \code{infinitySmoothSection_normal_iso_unit}, \code{infinitySmoothSection_normal_nonempty_iso_canonical}, \code{shortCurveLocalDivV_ker_eq_sigma_ker_pow} & \code{StringTheory/WeierstrassRelativeStructure}\\
+\multicolumn{4}{@{}l}{\textbf{Zero-audit-delta merges (CI cache, hygiene/attribution, PR \#18 closure documentation)}}\\
+\ref{sec:lean} & CI native cache configuration only: reuses Aglib's official Lean 4.34.1 native release archive (\code{lean-native-1943d6ee}) via \code{LAKE_CACHE_DIR} and \code{actions/cache@v4}, artifact-cache flags, timeout 30 min; touches no \code{.lean} proof file (node count 107 files / 890 declarations, first-parent delta 0; main run \code{51761149528} success). & --- (no new audited theorem) & \code{lakefile.toml}\\
+\ref{sec:lean} & Pure hygiene / attribution pass (no theorem statement, proof, or signature change; 0 audit delta at its node, 117 / 1381, run \code{51774817220} success): \code{ExternalCitations.lean} clarifies \code{ColdPrice.exists_pf} provenance --- not itself a \code{formalization.yaml} entry, but an unconditional \code{public theorem} inside the Comparator-checked axiom closures of ERH and Beal (records 242-module transitive \code{OAI} static audit with 0 forbidden tokens); explicitly records \code{openai/math} \code{lean/lean-toolchain} as v4.34.1 and Mathlib \code{d13f23b723b8...} (identical to this repo; v4.36.0 belongs only to \code{atlas-lean}/\code{AxiomMath/MMP}). \code{NOTICE} adds AxiomMath/MMP (Apache-2.0, commit \code{53e5ba1a}) attribution for \code{Ports/Adjunction} and \code{Ports/Kodaira}; docstrings in \code{CartierZeroDivisorSum} and \code{WeierstrassSectionDiscriminantRuleFull} updated to point to unconditional \code{isRelativeEffectiveCartier_ker_mul'} and note the second rank-one parameter of the flatness lemma is positional compatibility only. & --- (no new audited theorem) & \code{ExternalCitations}\\
+\ref{sec:lean} & Documentation-only record of PR \#18 closure: PR \#18 (branch \code{agent/flex-universal}, P1.2 universal Hessian-flex Cartier statement) was closed \textbf{unmerged} on 2026-12-25; Lean repo \code{README.md} and \code{docs/FTheoryEllipticRuleAndLctAudit.md} record the decision and rationale (field-level content over any field $k$ with $3\neq0$, including $\Delta=0$, is covered by \code{projectiveFlex_isRelativeEffectiveCartier} in \code{WeierstrassFlexProjective.lean} already on \code{main}; the packaged non-field statement over $\operatorname{Spec}\mathbb Z[1/3][f,g]$ stays in the frozen $d=1$ archive). No \code{.lean} changes (node 117 / 1384, run \code{51776522032} success). \textbf{At this point PRs \#27--\#69 are all merged, PR \#18 is closed, and there are zero open PRs in the Lean repo.} & --- (no new audited theorem) & \code{README.md}\\
 \end{longtable}
 \end{center}
 
@@ -5617,9 +5721,10 @@ machine-readable version is the companion file
 Every row above is reported in \code{Audit.lean} and checked by
 \code{gate.sh}.  The audit status of each declaration is
 ``axioms $\subseteq\{\code{propext},\code{Classical.choice},\code{Quot.sound}\}$''
-unless noted otherwise (\snapshot{104 files scanned / 799 audited declarations,
-18 axiom-free and 781 standard-subset, as of commit \code{c61f6f38} (PR \#48;
-PRs \#27--\#49), gate run \code{51731661038}}); the declarations known to be axiom-free include
+unless noted otherwise (\snapshot{119 files scanned / 1437 audited declarations,
+51 axiom-free and 1386 standard-subset, as of final commit \code{72f16d9b}
+(full \code{72f16d9b515dc3ce13f2c6995fa39a3690121410}, PR \#69; PRs \#27--\#69
+all merged), gate run \code{51784571081}}); the declarations known to be axiom-free include
 \code{jet_r_add_c_eq_r_succ}
 (\snapshot{as recorded in \code{docs/BirkarProblem6Synthesis.md} for the module
 \code{UsageB/BirkarProblem6Synthesis.lean}; re-verify with the audit at
