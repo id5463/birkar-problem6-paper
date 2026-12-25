@@ -1,8 +1,8 @@
 # Manuscript: Weierstrass Elliptic Calabi–Yau 上的截面–判别式除子规则
 
-本目录包含由 `I:\birkar-paper-draft\paper-draft.md` 转换并按当前 `main`（PR #47 合并后）状态与数学修正重写后的完整 LaTeX 手稿，**已在本机用 XeLaTeX 实际编译通过**。
+本目录包含由 `I:\birkar-paper-draft\paper-draft.md` 转换并按当前 `main`（PR #69 合并后最终冻结状态，`PRs #27–#69` 全部合入）与数学修正重写后的完整 LaTeX 手稿，**已在本机用 XeLaTeX 实际编译通过**。
 
-当前审计快照：合并提交（HEAD）`12d976e4ac5e441127851b77d533c53555493fb5`（PR #47），门禁运行号 `51653710545`，103 个 Lean 文件扫描、739 条声明审计（13 条无公理依赖，726 条仅使用 `propext`/`Classical.choice`/`Quot.sound` 子集，`13+726=739`）。
+当前审计快照：合并提交（HEAD）`72f16d9b515dc3ce13f2c6995fa39a3690121410`（短哈希 `72f16d9b515d`，PR #69；PRs #27–#69 全部合入，PR #18 已关闭未合并），门禁运行号 `51784571081`（`success`），119 个 Lean 文件扫描、1437 条声明审计（51 条无公理依赖，1386 条仅使用 `propext`/`Classical.choice`/`Quot.sound` 子集，`51+1386=1437`）。
 
 ## 文件
 
@@ -12,7 +12,7 @@
 | `refs.tex` | 内联自包含参考文献（`thebibliography` + `\bibitem`），由 `main.tex` 末尾的 `\input{refs}` 引入；不需要 `.bib` 文件，也不需要 BibTeX/Biber。 |
 | `README.md` | 本编译说明。 |
 | `../manuscript-notes.md` | 相对 `paper-draft.md` 的逐项修改记录、修正理由、快照更新记录与尚未解决事项（位于上一级目录 `I:\birkar-paper-draft\manuscript-notes.md`）。 |
-| `main.pdf` 及 `main.aux/.log/.out/.toc` | 实测编译生成的 PDF（当前为 132 页）与辅助文件。可删除后用下面两次命令重新生成。 |
+| `main.pdf` 及 `main.aux/.log/.out/.toc` | 实测编译生成的 PDF（当前为 165 页）与辅助文件。可删除后用下面两次命令重新生成。 |
 
 ## 编译方法（必须使用 XeLaTeX）
 
@@ -51,7 +51,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 ## 表格、长代码与路径的防溢出处理
 
-1. **可跨页的小表格组**：为不使用 `longtable` 又避免“整张不可分 `tabular` 比一页还高、把内容挤出页面底部”，所有表格都用普通 `tabular` 的 `p{...}` 定宽列，并拆成 **55 个可独立分页的小型 `tabular`**（每组最多 2 行或约 950 源字符以内，组间以段落分隔）。非末组底部带 `\midrule`、首组顶部带 `\toprule`、末组底部带 `\bottomrule`；由于组间段距为 0，同页上的小组连续时外观与原长表一致，跨页处则可在行间干净断开。
+1. **可跨页的小表格组**：为不使用 `longtable` 又避免“整张不可分 `tabular` 比一页还高、把内容挤出页面底部”，所有表格都用普通 `tabular` 的 `p{...}` 定宽列，并拆成 **81 个可独立分页的小型 `tabular`**（每组 1–2 行或约 950 源字符以内；表组 G/H 为保持短行每组 1 行，组间以段落分隔）。非末组底部带 `\midrule`、首组顶部带 `\toprule`、末组底部带 `\bottomrule`；由于组间段距为 0，同页上的小组连续时外观与原长表一致，跨页处则可在行间干净断开。
 2. **Lean 声明名**：以 `\texttt{…}` 排印，下划线写为 `\_`；其中希腊字母（如 `subschemeι` 的 `ι`、`h0ω_vanish` 的 `ω`）用 `\ensuremath{…}` 内数学命令排印。避免在窄表格单元格的 `$…$` 数学公式里嵌入长 `\texttt`（数学 hbox 不易折行），相应位置改写为文本模式 `\texttt` 加短数学片段。
 3. **软换行提示 `\allowbreak{}`**：在 `\texttt{…}` 内部的组件边界（下划线、点、驼峰边界、斜杠、连字符以及 40 位哈希内部）插入 `\allowbreak{}`：
    - 它是 penalty 0 加空组，**不打印任何字符、不加连字符**，只允许在需要时换行；
@@ -71,7 +71,7 @@ xelatex -interaction=nonstopmode -halt-on-error main.tex
 
 - 两遍 `xelatex` 进程退出码均为 **0**；
 - 以 `!` 开头的 LaTeX 错误数为 **0**（使用 `-halt-on-error` 也无中断）；
-- 输出 `main.pdf`：**132 页**（约 935 KB，随微调可能略有字节变化）；
+- 输出 `main.pdf`：**165 页**（实测 1,054,534 字节，约 1029 KB，随微调可能略有字节变化）；
 - 未定义的 `\ref` 或 `\cite` 数为 **0**（无 `Reference ... undefined` / `Citation ... undefined` / `There were undefined references`）；
 - 缺字警告 `Missing character` 数为 **0**（中文、数学符号与 `\ensuremath` 希腊字母全部有字形渲染）；
 - `Overfull \hbox` 数为 **0**，`Overfull \vbox` 数为 **0**（横向与纵向均无溢出版心的盒子）；
