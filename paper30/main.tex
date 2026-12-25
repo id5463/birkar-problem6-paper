@@ -117,7 +117,7 @@ D_c=\sigma+c\,\pi^*\DD,\qquad c\in\QQ_{>0}.
 \end{theorem}
 
 \begin{theorem}[形式化，定理~\ref{thm:F}]\label{thm:F-intro}
-上述全部几何结论（含定理~\ref{thm:A1}--\ref{thm:E} 的可形式化部分）已在 Lean~4（Mathlib、Aglib 钉定版本）中给出机器验证：截至 2026 年 12 月 25 日，仓库含 118 个 Lean 文件、1406 条审计声明，其中 51 条不依赖任何公理、其余仅使用 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}；无 \texttt{sorry}、无自定义 \texttt{axiom}。形式化的边界（哪些是假设、哪些是模型）在 \S\ref{sec:formal} 中如实列出。
+上述全部几何结论（含定理~\ref{thm:A1}--\ref{thm:E} 的可形式化部分）已在 Lean~4（Mathlib、Aglib 钉定版本）中给出机器验证：截至 2026 年 12 月 25 日，仓库含 119 个 Lean 文件、1437 条审计声明，其中 51 条不依赖任何公理、其余 1386 条仅使用 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}；无 \texttt{sorry}、无自定义 \texttt{axiom}。形式化的边界（哪些是假设、哪些是模型）在 \S\ref{sec:formal} 中如实列出。
 \end{theorem}
 
 \subsection{与已有工作的关系与新颖性边界}
@@ -387,7 +387,10 @@ $\mathfrak m$ 是素理想，其 Krull 高为 $2$（是真余维 $2$ 的中心�
 \begin{proposition}[加权吹起、对数差异与精确阈值]\label{prop:codim2-lct}
 在原点取权 $w=\bigl(2(6m+5),\,3(6m+5),\,6m,\,6\bigr)$（基权 $(w_s,w_t)=(6m,6)$）。则
 \[
-\sum_i w_i=36m+31,\qquad w(F)=6(6m+5),\qquad w(\DD)=72m+60,\qquad A(w)=\sum_i w_i-w(F)=1 .
+\begin{gathered}
+\sum_i w_i=36m+31,\qquad w(F)=6(6m+5),\\
+w(\DD)=72m+60,\qquad A(w)=\sum_i w_i-w(F)=1 .
+\end{gathered}
 \]
 于是配对 $(X,t\,\pi^*\DD)$ 在 $E_w$ 处的对数差异为 $1-(72m+60)t$，从而
 \[
@@ -407,7 +410,10 @@ $w(F)$、$w(\DD)$ 由代数的加权阶计算给出（$F$ 为 Weierstrass 方程
 \begin{theorem}[有界次数恢复一致阈值]\label{thm:B-bounded}
 若把次数限制在有界范围（$B=\PP^2$ 时 $\deg g=10+m\le18$，即 $m\le8$），则
 \[
-\delta_3=\frac1{636}=\frac1{72\cdot 8+60}\quad\text{给出一致阈值：}\quad 0<t<\min\Bigl(1,\frac{1/636}{c}\Bigr)\ \Rightarrow\ \text{逐纤维 klt}.
+\begin{gathered}
+\delta_3=\frac1{636}=\frac1{72\cdot 8+60}\quad\text{给出一致阈值：}\\
+0<t<\min\Bigl(1,\frac{1/636}{c}\Bigr)\ \Rightarrow\ \text{逐纤维 klt}.
+\end{gathered}
 \]
 \end{theorem}
 
@@ -446,7 +452,7 @@ $w(F)$、$w(\DD)$ 由代数的加权阶计算给出（$F$ 为 Weierstrass 方程
 \end{proof}
 
 \begin{remark}[这条通道的两个外部前提，以及它们的现状]\label{rem:G-A}
-定理~\ref{thm:B-hmtc} 在 Weierstrass 情形要接上两条外部输入：\cite{ATG} 的 Corollary~5.9（标签 \texttt{modular:cor:hilbert}）与 \cite{SimAdelic} 的 Theorem~1.3（标签 \texttt{thm:A3}）。截至 2026 年 12 月，这两条都只是预印本中的陈述，未被形式化（包括原作者一方：其 Lean 库的范围文档明确说明不覆盖这些主结果，见 \S\ref{sec:formal}）。因此本文的几何阈值（定理~\ref{thm:B-kodaira}--\ref{thm:B-bounded}）不依赖它们；依赖它们的只有这条数值通道，且处处以显式前提出现。本文给出的显式数值非常弱——在 $B=\PP^2$ 的最粗估计下为 $10^{-1347}$ 量级——与局部精确值（$1/60$ 等）差几千个数量级；如实写明这一点，以免把弱通道误认为主机制。
+定理~\ref{thm:B-hmtc} 在 Weierstrass 情形要接上两条外部输入：\cite{ATG} 的 Corollary~5.9（标签 \texttt{modular:\allowbreak{}cor:\allowbreak{}hilbert}）与 \cite{SimAdelic} 的 Theorem~1.3（标签 \texttt{thm:A3}）。截至 2026 年 12 月，这两条都只是预印本中的陈述，未被形式化（包括原作者一方：其 Lean 库的范围文档明确说明不覆盖这些主结果，见 \S\ref{sec:formal}）。因此本文的几何阈值（定理~\ref{thm:B-kodaira}--\ref{thm:B-bounded}）不依赖它们；依赖它们的只有这条数值通道，且处处以显式前提出现。本文给出的显式数值非常弱——在 $B=\PP^2$ 的最粗估计下为 $10^{-1347}$ 量级——与局部精确值（$1/60$ 等）差几千个数量级；如实写明这一点，以免把弱通道误认为主机制。
 \end{remark}
 
 \begin{remark}[$-m$-一致不可能]\label{rem:no-uniform}
@@ -656,11 +662,11 @@ $A\cdot F=(\sigma+b\,k_B)\cdot F=1+0$。在亏格 $1$ 的 $F$ 上，次数 $m$ �
 
 形式化在 Lean~4 \cite{Lean4}（工具链 \texttt{leanprover/lean4:v4.34.1}）中进行，Mathlib \cite{Mathlib} 与 Aglib \cite{Aglib} 均钉定版本（提交分别为 \texttt{d13f23b7} 与 \texttt{4f65be4e}）。仓库运行一条门禁脚本 \texttt{gate.sh}：它先在去掉注释与字符串后扫描全部模块，禁止 \texttt{sorry}、\texttt{admit}、自定义 \texttt{axiom}、\texttt{implemented\_by}、\texttt{extern} 五种词元；再运行 \texttt{Audit.lean}，逐条打印已登记声明所依赖的公理，只允许 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound} 三个。
 
-截至 2026 年 12 月 25 日（合并提交 \texttt{54248893}，门禁运行号 51777621751），门禁的输出是
+截至 2026 年 12 月 25 日（提交 \texttt{72f16d9b}，门禁运行号 51784571081），门禁的输出是
 
-\begin{quote}\small
-\texttt{OK: Scanned 118 Lean files; zero sorry/admit/axiom/implemented\_by/extern in code.}\\
-\texttt{OK: Audited 1406 declarations (51 axiom-free, 1355 using only subsets of ['Classical.choice', 'Quot.sound', 'propext']).}
+\begin{quote}\small\sloppy
+\texttt{OK: Scanned 119 Lean files; zero sorry/\allowbreak{}admit/\allowbreak{}axiom/\allowbreak{}implemented\_\allowbreak{}by/\allowbreak{}extern in code.}\\
+\texttt{OK: Audited 1437 declarations (51 axiom-free, 1386 using only subsets of ['Classical.choice',\allowbreak{} 'Quot.sound',\allowbreak{} 'propext']).}
 \end{quote}
 
 \begin{theorem}[形式化覆盖]\label{thm:F}
@@ -669,15 +675,15 @@ $A\cdot F=(\sigma+b\,k_B)\cdot F=1+0$。在亏格 $1$ 的 $F$ 上，次数 $m$ �
 
 \subsection{逐项对照}
 
-规则与公理侧：仿射层的规则 \texttt{weierstrass\-Section\-Discriminant\-Rule}、判据 \texttt{sectionRule\_ample\_iff}、无穷远截面的闭浸入与除子对象、方案层 $\sigma$-规则与加权 $k\sigma$-规则、完整规则 \texttt{weierstrass\-Section\-Discriminant\-Rule\-Full}（承载 $(k,p,\sigma_D,\Delta_D)$ 的元组）以及四条无输入版本；它们的"无输入"来自两个被消去的假设：\texttt{smoothRelativeDivisorIdeal : Scheme.Hom.SmoothRelativeDivisorIdeal} 与 \texttt{infinitySectionCartierInput : InfinitySectionCartierInput}，二者现均为定理。
+\sloppy 规则与公理侧：仿射层的规则 \texttt{weierstrass\-Section\-Discriminant\-Rule}、判据 \texttt{sectionRule\_ample\_iff}、无穷远截面的闭浸入与除子对象、方案层 $\sigma$-规则与加权 $k\sigma$-规则、完整规则 \texttt{weierstrass\-Section\-Discriminant\-Rule\-Full}（承载 $(k,p,\sigma_D,\Delta_D)$ 的元组）以及四条无输入版本；它们的"无输入"来自两个被消去的假设：\texttt{smoothRelative\allowbreak{}Divisor\allowbreak{}Ideal :\allowbreak{} Scheme.\allowbreak{}Hom.\allowbreak{}Smooth\allowbreak{}Relative\allowbreak{}Divisor\allowbreak{}Ideal} 与 \texttt{infinity\allowbreak{}Section\allowbreak{}Cartier\allowbreak{}Input :\allowbreak{} Infinity\allowbreak{}Section\allowbreak{}Cartier\allowbreak{}Input}，二者现均为定理。
 
-除子与求和侧：\texttt{idealModule\_ker\_mul\_subscheme$\iota$\_isLocallyRankOne}（理想积闭子概形的理想模局部秩一）、\texttt{isEffectiveCartier\_ker\_mul}（无条件）、\texttt{flat\_ker\_mul\_subscheme$\iota$\_comp} 与 \texttt{isRelativeEffectiveCartier\_ker\_mul}'（相对求和定理，不带平坦性形参）、\texttt{monicPolyCartierDivisorObj\_mul}、\texttt{isSMulRegular\_pow} 与 \texttt{monicPolyCartierDivisorObj\_pow}。
+\sloppy 除子与求和侧：\texttt{ideal\allowbreak{}Module\_\allowbreak{}ker\_\allowbreak{}mul\_\allowbreak{}subscheme$\iota$\_\allowbreak{}is\allowbreak{}Locally\allowbreak{}Rank\allowbreak{}One}（理想积闭子概形的理想模局部秩一）、\texttt{is\allowbreak{}Effective\allowbreak{}Cartier\_\allowbreak{}ker\_\allowbreak{}mul}（无条件）、\texttt{flat\_\allowbreak{}ker\_\allowbreak{}mul\_\allowbreak{}subscheme$\iota$\_\allowbreak{}comp} 与 \texttt{is\allowbreak{}Relative\allowbreak{}Effective\allowbreak{}Cartier\_\allowbreak{}ker\_\allowbreak{}mul}'（相对求和定理，不带平坦性形参）、\texttt{monic\allowbreak{}Poly\allowbreak{}Cartier\allowbreak{}Divisor\allowbreak{}Obj\_\allowbreak{}mul}、\texttt{isSMulRegular\_pow} 与 \texttt{monic\allowbreak{}Poly\allowbreak{}Cartier\allowbreak{}Divisor\allowbreak{}Obj\_\allowbreak{}pow}。
 
-移植侧：\texttt{Ports/Adjunction}（$\omega_Y\otimes\OO(T)|_T\simeq\omega_T$）；\texttt{Ports/Intersection}（双曲截面--纤维对、Euler 特征交数、$\PP^2$ 与吹起模型的交点、五条数值条件的模型）；\texttt{Ports/Kodaira}（真 Zariski 层上同调 \texttt{CategoryTheory.Sheaf.H}、$\PP^n$ 上 $H^q$ 的精确消失、Serre 对偶、\texttt{p2H0$\omega$} 与带同调 $h^0_\omega$ 的完整去标记输入）。
+\sloppy 移植侧：\texttt{Ports/Adjunction}（$\omega_Y\otimes\OO(T)|_T\simeq\omega_T$）；\texttt{Ports/Intersection}（双曲截面--纤维对、Euler 特征交数、$\PP^2$ 与吹起模型的交点、五条数值条件的模型）；\texttt{Ports/Kodaira}（真 Zariski 层上同调 \texttt{CategoryTheory.Sheaf.H}、$\PP^n$ 上 $H^q$ 的精确消失、Serre 对偶、\texttt{p2H0$\omega$} 与带同调 $h^0_\omega$ 的完整去标记输入）。
 
-去标记侧：\texttt{weierstrass\_cy3\_demarking}（原 $25$ 条条件）、\texttt{DemarkingCore} 与 \texttt{weierstrass\_cy3\_demarking\_core}（核心 $22$ 条，三条派生的证书，$22$ 条极小性证书，满足性模型）、\texttt{DemarkingCore2} 与 \texttt{weierstrass\_cy3\_demarking\_core2}（只剩 $9$ 条数值条件）、\texttt{demarkingCore2Full}（$22$ 条在该模型上全部证出）以及其无缝版本 \texttt{weierstrass\_cy3\_demarking\_discharge2}。
+\sloppy 去标记侧：\texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking}（原 $25$ 条条件）、\texttt{DemarkingCore} 与 \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}core}（核心 $22$ 条，三条派生的证书，$22$ 条极小性证书，满足性模型）、\texttt{DemarkingCore2} 与 \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}core2}（只剩 $9$ 条数值条件）、\texttt{demarkingCore2Full}（$22$ 条在该模型上全部证出）以及其无缝版本 \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}discharge2}。
 
-阈值与数值侧：\texttt{weierstrassVolCoeff} 与 \texttt{weierstrass\_self\_intersection\_formula}；\texttt{weierstrass\_snf\_simultaneous\_comparison} 与 \texttt{weierstrass\_total\_mult\_le}（$\ZZ$-模型的高度/重数比较实例）；\texttt{WeierstrassDivisionPoly}（$\psi_3$ 的判别式与 $\DD$ 的关系、$\psi$ 的无穷远切片恒等式）；\texttt{WeierstrassNumericalAlignment}（$\Phi_{1/k}$ 网格、十个 Kodaira 类的精确 $\mathrm{ord}\DD$/纤维 lct/$\delta$-lct、十个 del Pezzo 族的 $c=1/4$ 体积）；\texttt{Cy3CodimTwoCollision}（$(4,6)$ 极小性失败与无余维 $1$ 见证、加权吹起的权与阶、对数差异 $1-(72m+60)u$、精确的天花板与有界次数下的 $1/636$、以及"无 $m$-一致下界"）；\texttt{WeierstrassQuasiFinite}（$91,190,703,281$ 的维数、\texttt{b} 的相交数恢复、判别式的齐次性与 $f=0$ 的二对一）；\texttt{WeierstrassReconstructibility}（重建判据的实例化与解耦极化的反例）。
+\sloppy 阈值与数值侧：\texttt{weierstrass\allowbreak{}Vol\allowbreak{}Coeff} 与 \texttt{weierstrass\_\allowbreak{}self\_\allowbreak{}intersection\_\allowbreak{}formula}；\texttt{weierstrass\_\allowbreak{}snf\_\allowbreak{}simultaneous\_\allowbreak{}comparison} 与 \texttt{weierstrass\_\allowbreak{}total\_\allowbreak{}mult\_\allowbreak{}le}（$\ZZ$-模型的高度/重数比较实例）；\texttt{Weierstrass\allowbreak{}Division\allowbreak{}Poly}（$\psi_3$ 的判别式与 $\DD$ 的关系、$\psi$ 的无穷远切片恒等式）；\texttt{Weierstrass\allowbreak{}Numerical\allowbreak{}Alignment}（$\Phi_{1/k}$ 网格、十个 Kodaira 类的精确 $\mathrm{ord}\DD$/纤维 lct/$\delta$-lct、十个 del Pezzo 族的 $c=1/4$ 体积）；\texttt{Cy3CodimTwoCollision}（$(4,6)$ 极小性失败与无余维 $1$ 见证、加权吹起的权与阶、对数差异 $1-(72m+60)u$、精确的天花板与有界次数下的 $1/636$、以及"无 $m$-一致下界"）；\texttt{Weierstrass\allowbreak{}Quasi\allowbreak{}Finite}（$91,190,703,281$ 的维数、\texttt{b} 的相交数恢复、判别式的齐次性与 $f=0$ 的二对一）；\texttt{Weierstrass\allowbreak{}Reconstructibility}（重建判据的实例化与解耦极化的反例）。
 
 \subsection{什么是假设、什么是模型}
 
@@ -685,7 +691,7 @@ $A\cdot F=(\sigma+b\,k_B)\cdot F=1+0$。在亏格 $1$ 的 $F$ 上，次数 $m$ �
 
 \subsection{可复算性}
 
-门禁的两行输出即本节开头所引；每一条声明的名字都在 \texttt{Audit.lean} 的 \texttt{\#print axioms} 清单中，每轮合并都经过 CI 上的门禁验证。合并记录的清单在 \cite{BirkarRepo} 的条目中（$27$ 个合并请求对应 $27$ 个合并提交）；需要复核的读者可从该仓库直接重跑 \texttt{gate.sh}。
+门禁的两行输出即本节开头所引；每一条声明的名字都在 \texttt{Audit.lean} 的 \texttt{\#print axioms} 清单中，每轮合并都经过 CI 上的门禁验证。合并记录见 \cite{BirkarRepo} 仓库的合并请求列表（\#27--\#69 号合并请求均已合并，早期 \#18 号请求已关闭）；需要复核的读者可从该仓库直接重跑 \texttt{gate.sh}。
 
 \input{refs}
 
