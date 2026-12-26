@@ -1,0 +1,197 @@
+% =====================================================================
+%  § 算术侧面：价格、高度与算术张量界（label: sec:arithmetic, thm:B-hmtc）
+% =====================================================================
+\section{算术侧面：价格、高度与算术张量界}
+\label{sec:arithmetic}
+
+判别式 $\DD=4f^3+27g^2$ 的前两个侧面——几何判别除子 $\pi^*\DD$ 与 Sylvester 余核 $\Fitt_0(\coker\Phi)=(\DD)$——恒等（定理~\ref{thm:spine-one}），给出精确阈值（\S\ref{sec:threshold}）；第三个侧面算术张量几何（ATG，见 \cite{ATG,SimAdelic}）则从价格损失与高度作同时比较，与 \textcircled{1}=\textcircled{2} 的恒等不同，只给出\textbf{单向不等式}（定理~\ref{thm:spine-ineq}）。本节把 ATG 作为严肃的第三侧面完整展开：价格与高度、HMTC 桥、锐紧性、松弛与盲点、已形式化机制与三层边界。
+
+\subsection{价格损失与高度}
+
+\begin{definition}[价格损失与比较高度]\label{def:diagloss}
+对宽度 $w>0$、$m\ge1$ 个分量的指数向量 $a=(a_1,\dots,a_m)\in\mathbb R^{m}$ 与标度 $\lambda\in\mathbb R$，定义局部价格损失
+\begin{equation}\label{eq:diagloss}
+\mathrm{diagLoss}\,w\,a\,\lambda \;=\; w\log m-w\log\sum_{j=1}^{m}e^{-\lambda a_j/w}.
+\end{equation}
+对矩阵 $T$，记 $\|T\|_F=(\sum_{i,j}T_{ij}^{2})^{1/2}$ 为 Frobenius 范数，定义秩 $q$ 呈现的归一化高度 $h=\log\|T\|_F-\frac12\log q$。在素数位置 $p$ 上取 $\tilde a_{p,j}=v_p(d_j)\log p$（$d_j$ 为 Smith 不变因子）并令 $w=1$，即得位置损失 $\mathrm{loss}_p(\lambda)=\log q-\log\sum_j p^{-\lambda v_p(d_j)}$。
+\end{definition}
+
+\begin{proposition}[价格损失的基本性质]\label{prop:diagloss-basic}
+记 $L(\lambda)=\mathrm{diagLoss}\,w\,a\,\lambda$（$w>0$），$\bar a=\frac1m\sum_j a_j$，$a_{\min}=\min_j a_j$。则：
+(i) $L(0)=0$，$\lambda\to0^{+}$ 时 $L(\lambda)\to0$，一阶导 $L'(0)=\bar a=\frac1m\sum_j a_j$（与 $w$ 无关）；二阶导处处非正，零点处 $L''(0)=-\operatorname{Var}(a)/w\le0$（$\operatorname{Var}(a)=\frac1m\sum_j a_j^{2}-\bar a^{2}$）。
+(ii) 若 $a_j\ge0,\lambda\ge0$，则 $0\le L(\lambda)\le\lambda\bar a$；对一切实 $a$ 与 $\lambda\ge0$ 有 $\lambda a_{\min}\le L(\lambda)$。
+(iii) 常数指数 $a_j\equiv c$ 给出 $L(\lambda)=\lambda c$；若 $a_j\ge0$ 且零指数个数 $k_{0}\ge1$，则 $L(\lambda)\le w\log(m/k_{0})$ 且 $\lambda\to\infty$ 时趋于该值（秩亏饱和），一般渐近斜率为 $a_{\min}$。
+\end{proposition}
+
+式~\eqref{eq:diagloss} 首项的 $m$ 是\textbf{求和项数}（$q$ 元向量即 $m=q$），不能换成 $\max_j a_j$（否则 $L(0)$ 非零）；$\max_j a_j$ 属正向软最大值渐近斜率，本损失对应负标度。高度 $h$ 同时是右端线性项 $\lambda h$（含 $\lambda\to\infty$）的斜率，$w$ 在一阶导中消去。
+
+\begin{proposition}[Frobenius 高度界与 $\ZZ$ 矩阵同时比较]\label{prop:z-simultaneous}
+设 $q\times n$ 整数矩阵 $T$ 有非零 $q$ 阶子式（行列式 $D\ne0$），正整数 $d_1,\dots,d_q$ 之积 $P$ 整除 $|D|$（如 Smith 不变因子）。则
+\begin{equation}\label{eq:hadamard-frob}
+\frac1q\log|D|\le h(T)=\log\|T\|_F-\tfrac12\log q\le\log\|T\|_F,\qquad h(T)\ge0,
+\end{equation}
+且对一切有限素数集 $S$ 与 $\lambda>0$ 成立\textbf{无条件}的同时比较不等式
+\begin{equation}\label{eq:z-simcomp}
+\sum_{p\in S}\mathrm{diagLoss}\bigl(1,(v_p(d_j)\log p)_{j},\lambda\bigr)\;\le\;\lambda\Bigl(\log\|T\|_F-\tfrac12\log q\Bigr)\;\le\;\lambda\log\|T\|_F .
+\end{equation}
+对 $q=5$ 的 $\Phi_{f,g}$（$\DD\ne0$），$d_j$ 可内生给出（$\Fitt_0=(\prod d_j)$），式~\eqref{eq:z-simcomp} 与总重数界 $\le5h$ 成立。
+\end{proposition}
+
+\subsection{同时比较数据与 HMTC 桥}
+
+\begin{definition}[同时比较数据]\label{def:hmtc}
+单成员\textbf{同时比较数据}由有限位置集 $S$、非负损失 $\mathrm{loss}_p(\lambda)$、高度 $h\ge0$ 与 $\sum_{p\in S}\mathrm{loss}_p(\lambda)\le\lambda h$（一切 $\lambda>0$）组成；指数实现取 $\mathrm{loss}_p(\lambda)=\mathrm{diagLoss}\,w\,a_p\,\lambda$（$a_{p,j}\ge0$，$w>0$），配 $b\ge0$、$0\le\beta<1$、$\mathrm{mult}_B(p)\le\beta$ 与 $b\beta+qh>0$。族接口（\texttt{PriceInput}）对每成员 $x$ 给同样字段与比较；若另有 $h(x)\le H_0$ 与 $\mathrm{mult}_B(x,p)\le\beta$，称一致高度上界为 $H_0$。
+\end{definition}
+
+\begin{theorem}[HMTC 桥定理]\label{thm:B-hmtc}
+在定义~\ref{def:hmtc} 数据下，对 $0\le t<(1-\beta)/(b\beta+qh)$（族版为 $0\le t<(1-\beta)/(b\beta+qH_0)$，设分母正），小参数稳定性（余维 1 系数条件）成立：
+\begin{equation}\label{eq:hmtc-lt}
+\mathrm{mult}_B(p)+t\Bigl(\sum_{j=1}^{q}a_{p,j}+b\,\mathrm{mult}_B(p)\Bigr)<1
+\end{equation}
+（族版本换成成员 $x$ 的对应量，$t_0$ 与 $x$ 无关）；在 $t\le t_0$ 处把 $<1$ 换成 $\le1$ 亦成立。此外退化位置集 $\{p:\sum_j a_{p,j}\ge1\}$ 的基数不超过 $qH_0$（单成员 $\le qh$）。
+\end{theorem}
+
+\begin{proof}[证明要点]
+由 $F(0)=0$、$F'(0)=\frac1q\sum_p\sum_j a_{p,j}$ 与差商 $F(\lambda)/\lambda\le H_0$ 取 $\lambda\to0^{+}$，得总重数和 $\le qH_0$ 及单位置界。与 $A=\sigma+bk_B=D_{1/12}+(b-1)k_B$ 对照（$k_B=\pi^*(-K_B)$）：$\sigma\cdot F=1$、$k_B\cdot F=0$ 使 $A\cdot F=1$ 不随 $b$ 变，而 $b$ 在余核边界 $D_\Phi+bB$ 中以 $b\mathrm{mult}_B$ 放大系数；常数 $1$ 是 klt 差异归一化。代入得左端 $\le\beta+t(b\beta+qH_0)\le1$（$t<t_0$ 严格）。退化位置计数由每个坏位置重数 $\ge1$ 与非负求和立得。
+\end{proof}
+
+注意 $<1$ 只是余维 1 系数必要条件而非完整 klt/slc（高余维见 \S\ref{sec:threshold} 与定理~\ref{thm:blind-spot}，族层局稳见 \S\ref{sec:boundary}）。局部 Smith 对角呈现给出理想 $(\varpi^{\sum_j a_j})$ 与 $qL'(0)=\sum_j a_j$，在分歧 $e$ 下归一化导数 $L'(0)/e$ 不变，均已审计。
+
+\subsection{抽象接口上的锐紧性}
+
+\begin{theorem}[HMTC 接口常数与坏位置界的锐紧性]\label{thm:hmtc-sharp}
+在抽象 \texttt{PriceInput} 接口上，设 $q\ge1$、$H_0\ge0$、$b\ge0$、$0\le\beta<1$、$b\beta+qH_0>0$，$t_0=\frac{1-\beta}{b\beta+qH_0}$。则：
+(i) \textbf{iff}：对任意 $t\ge0$，$t<t_0$ 当且仅当一切满足 $H_0$ 高度上界的单成员单点位置接口输入与 $\mathrm{mult}_B\le\beta$ 都满足 $\mathrm{mult}_B+t(\sum_j a_j+b\mathrm{mult}_B)<1$。
+(ii) \textbf{下确界与上确界}：满足一致严格不等式的 $t\ge0$ 集合为 $[0,t_0)$，最小上界与上确界均为 $t_0$（外部严格上界的下确界亦为 $t_0$）。
+(iii) \textbf{最大性}：非严格（$\le1$）版本的可接受集为 $[0,t_0]$，最大元为 $t_0$ 且属于该集。
+(iv) \textbf{坏位置数}：$\mathrm{bad}(x)=\{p:\sum_j a_{x,p,j}\ge1\}$ 满足 $\mathrm{bad.card}\le qH_0$（亦 $\le\lfloor qH_0\rfloor$），且精确：对任意正整数 $N$ 与 $H_0=N/q$ 有输入达到 $\mathrm{bad.card}=N=qH_0$，指数为 $\{0,1\}$ 整数时也能达到。
+\end{theorem}
+
+\begin{proof}[证明要点]
+取常数指数极值输入（单点位置，指数与高度皆 $H_0$，$\mathrm{mult}_B=\beta$）：比较取等号，表达式化为 $\beta+t(qH_0+b\beta)$，在 $t_0$ 等于 $1$、$t>t_0$ 大于 $1$，给出 (i) 反向与端点归属。对 (iv) 取 $N$ 个位置、指数恒为 $1/q$、高度 $N/q$，比较取等号而每位置指数和为 $1$，故全坏且 $\mathrm{bad.card}=N=qH_0$；改用 $\{0,1\}$ 指数 $(1,0,\dots,0)$ 时由 Jensen 上界比较成立、计数仍达 $N$。
+\end{proof}
+
+\subsection{松弛与盲点：单向界的定量定位}
+
+\begin{proposition}[呈现松弛的精确常数]\label{prop:presentation-slack}
+(i) \textbf{$II^{*}$ 碰撞处的 $2/5$}：对 $f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$），$\DD_m=27g_m^{2}$。在权 $w=(2(6m+5),3(6m+5),6m,6)$（基权 $(6m,6)$）下 $\sum w_i=36m+31$、$w(F)=36m+30$，故 $A(w)=1$、$w(\DD_m)=72m+60$，差异 $1-(72m+60)t$ 与精确阈值 $t_{\mathrm{codim2}}=\frac{1}{72m+60}$。Sylvester 元素权 $\le H_{\mathrm{entry}}=36m+30$ 给出接口阈值 $t_{\mathrm{syl}}=\frac{1}{180m+150}$（预算比 $\frac{180m+150}{72m+60}=\frac52$）。记 $t_{\mathrm{mid}}=\frac{1}{108m+90}$，则
+\[
+\begin{gathered}
+t_{\mathrm{syl}}=\tfrac25 t_{\mathrm{codim2}}<t_{\mathrm{mid}}<t_{\mathrm{codim2}},\\
+1-(72m+60)t_{\mathrm{mid}}=\tfrac13,\qquad
+t_{\mathrm{mid}}\cdot5H_{\mathrm{entry}}=\tfrac53 .
+\end{gathered}
+\]
+故 $t_{\mathrm{mid}}$ 几何安全而接口可失败（$12(6m+5)=72m+60$、$30(6m+5)=180m+150$）。
+(ii) \textbf{函数域 $12n$ 对 $30n$}：$\PP^{1}_k$ 上高度 $n$ 椭圆曲面族（$\deg f\le4n,\deg g\le6n$，$\deg\DD\le12n$）在 $q=1$ 对角呈现下给 $t_0=\frac{1-\beta}{b\beta+12n}$ 与预算 $12n$；$q=5$ Sylvester（元素次数 $\le6n$）给预算 $30n$（阈值 $1/(30n)$），预算比 $12n/30n=2/5$。
+(iii) \textbf{整盒 $|f|,|g|\le M$（$M\ge1$）}：$q=5$ 高度上界 $H_0=\log\sqrt{29+7M^{2}}$ 与 $q=1$ 对角高度上界 $H_\DD=3\log M+\log31>0$ 满足 $H_\DD<5H_0=\frac52\log(29+7M^{2})$，故有效阈值 $\frac{1}{5H_0}<\frac{1}{H_\DD}$，且 $\lim_{M\to\infty}\frac{5\log\sqrt{29+7M^{2}}}{3\log M+\log31}=\frac53$。
+\end{proposition}
+
+\paragraph{$\ZZ$ 模型的数量级落差：$10^{-1347}$ 与 $1/60$}
+由式~\eqref{eq:z-simcomp} 取 $\lambda\to0^{+}$ 得锐化窗口 $t<\frac{(1-\beta)\log p}{b\beta\log p+qh}$（$q=5$，重数界 $5h/\log p$）。在算例 $y^{2}=x^{3}+5$ 的 $p=3$ 处，真实阶 $3$ 给余维 1 临界值 $1/3$，而高度桥上界 $5h/\log3\approx6.28$（未移位 $9.94$）只给 $t<0.1592$（包装版 $0.1006$）。在 $B=\PP^{2}$ 最粗全局构造性下界上，记录值为
+\begin{equation}\label{eq:10minus1347}
+\delta_3(\PP^{2})\ge\frac{1}{216(F_{6437}-1)}\approx10^{-1347.24},
+\end{equation}
+与 Kodaira 最小精确几何阈值 $II^{*}$ 的 $1/60$（\S\ref{sec:threshold} 表~\ref{tab:kodaira}）相差约 $1300$ 个数量级——即定理~\ref{thm:spine-ineq} 与表~\ref{tab:dictionary} 的“$10^{-1347}$ 对 $1/60$”。
+
+注意式~\eqref{eq:10minus1347} 出自项目 \texttt{docs/} 审计笔记（文字推导用 $S_{\log}\le6435$ 与 Fibonacci 估计），\textbf{未在 Lean 中形式化}，也非 \texttt{PriceInput} 桥的直接输出，此处按引论口径作数量级参照；内核已证精确松弛是命题~\ref{prop:presentation-slack} 的 $2/5$ 与 $5/3$。而 $1/60$ 是 $II^{*}$ 精确 $\delta$-lct（$d=3$ 高余维中心还可更小）。
+
+\paragraph{余维 1 的 $H_0=22$ 对余维 2 的 $\lct\to0$：跨中心盲点}
+\begin{theorem}[余维 1 盲区 No-Go 与无 $m$-一致正下界]\label{thm:blind-spot}
+对 $f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$），$\DD_m=27s^{10}t^{10}(s+t^{m})^{2}$：
+(i) 三个余维 1 分支的阶为 $10,10,2$（和 $22$），任意高度 1 素理想 $P$ 处 $g_m\notin P^{6}$，余维 1 上 $(4,6)$ 极小性成立。以 $(10,10,2)$ 作 $q=1$ 指数、$w=1$、高度 $22$ 的接口输入，总损失 $=22\lambda$（取等号），故 $H_0=22$ 对一切 $m$ 一致成立；桥给出统一阈值 $t_0=\frac{1-\beta}{b\beta+22}$（$b=\beta=0$ 为 $1/22$）与坏位置界 $22$。
+(ii) 在原点 $\mathfrak m=(s,t)$（高度 $2$）处 $\ord_{\mathfrak m}f=\infty$、$\ord_{\mathfrak m}g_m=11\ge6$，$(4,6)$ 失效，差异为 $1-(72m+60)u$。在安全区间 $[0,1/22)$ 内取 $m=1,u=1/66$ 即有差异 $-1<0$；且对任意 $\delta>0$ 存在 $m\ge1$ 与 $0<u<\delta$ 使差异 $<0$，故无与 $m$ 无关的正有理数 lct 下界，且 $\lct\le\frac{1}{72m+60}\to0$。
+(iii) 不存在从“余维 1 \texttt{PriceInput} 一致高度有界”推出“一致正余维 2 lct 下界”的一般蕴含。
+\end{theorem}
+
+\begin{proof}[证明要点]
+$s+t^{m}$ 作为 $\QQ[t][s]$ 中关于 $s$ 的首一一次式不可约，$s,t,s+t^{m}$ 在 $g_m$ 中幂次 $5,5,1<6$，排除高度 1 处的 $p^{6}\mid g_m$；原点处最低次项总次数为 $\min(11,m+10)=11$。代入 $u=1/66$ 或 $u=2/(72m+60)<\delta$ 差异皆为 $-1$，否定一致正下界与 (iii)。
+\end{proof}
+
+即便 G、A 无条件成立，$1/(180m+150)<1/(72m+60)\to0$ 仍排除无 $m$ 一致正下界；有界次数子族（$m\le8$）才恢复 $1/636$（定理~\ref{thm:threshold-table}(ii)）。
+
+\subsection{已形式化的机制清单}
+
+以下机制均已无条件在内核审计（不依赖 G、A），按机制分短段列出。
+
+\paragraph{精确阿基米德高度公式 \texttt{Price.arch}}
+\begin{proposition}[精确 \texttt{Price.arch} 与多位置实例]\label{prop:arch-height}
+设无限位置的欧氏范数为 $\mathrm{archEu}_v(T)=\sqrt{\sum_x v(T(x))^{2}}$，$\mathrm{Price.arch}(T)$ 定义为各地点 $\log\mathrm{archEu}_v(T)$ 的位置权重加权和。对非零整函数 $T:X\to\ZZ$（在 $\QQ$ 上无限位置权重为 $1$），展开得
+\[
+\mathrm{Price.arch}(T)=\tfrac12\log\sum_{x\in X}T(x)^{2}=\log\|T\|_F .
+\]
+故 $\mathrm{Price.arch}(\Phi_{f,g})=\frac12\log(29+5f^{2}+2g^{2})$。在 $(0,5)$（$\DD=675$）与两相异素位置 $s=\{\mathfrak p_3,\mathfrak p_5\}$ 上 $\mathrm{Price.arch}(\Phi_{0,5})=\frac12\log79$，且对一切 $t>0$ 存在来自 \texttt{ColdPrice.\allowbreak{}exists\_pf} 的样本满足
+\[
+0\le\sum_{v\in s}w_v\bigl(P_v(L,\Phi_{0,5})-H(L,\Phi_{0,5})\bigr)+t\cdot\tfrac12\log79 .
+\]
+此外非对角三阶张量实例（超行列式为 $5$）给出 $\mathrm{Price.arch}=\frac12\log5$；对任意数域 $K$、嵌入 $i:K\to A$ 与满足 $4u^{3}+27v_0^{2}=1$ 的 $I_0^{*}$ 数据，模型 $(uh^{2},v_0h^{3})$ 也在有限单射位置族 $I$ 上满足查询接口的加权不等式。
+\end{proposition}
+
+注意 \texttt{Price.arch} 是未移位 $\log\|\cdot\|_F$，桥用归一化 $h=\log\|\cdot\|_F-\frac12\log q$（亦记作 $h_\infty=\log\|\cdot\|_F-\frac12\log q$，勿与未移位值混用；A 的 $h_\infty$ 按其自身定义）。
+
+\paragraph{函数域 $k[t]$、$k(t)$ 与数域 $\QQ$ 的乘积公式}
+\begin{theorem}[函数域与数域乘积公式及矩阵比较]\label{thm:function-field-pf}
+(i) 任意域 $k$ 上非零 $P\in k[t]$ 满足 $\sum_p\operatorname{ord}_p(P)\deg p=\deg P$，带 $\operatorname{ord}_\infty(P)=-\deg P$ 的全局赋值和为 $0$，有限子集和 $\le\deg P$。
+(ii) 非零 $x=P/Q\in k(t)^{\times}$ 满足 $\sum_p\operatorname{ord}_p(x)\deg p+(\deg Q-\deg P)=0$（$\prod_v|x|_v^{\deg v}=1$ 的对数形式），约分与缩放不变。
+(iii) 若 $k[t]$ 上 $q\times n$ 矩阵 $\Phi$ 有非零 $q$ 阶子式且元素次数 $\le H$，则内生 Smith 因子 $d_j\ne0$ 使最大子式理想为 $(\prod_j d_j)$，且对两两非相伴不可约有限集 $S$ 成立
+\[
+\sum_{p\in S}\mathrm{diagLoss}\le\lambda H\ (\forall\lambda>0),\qquad
+\sum_{p\in S}\sum_j\operatorname{ord}_p(d_j)\deg p\le qH ,
+\]
+（首式左端逐项指数为 $\operatorname{ord}_p(d_j)\deg p$）推出退化位置计数 $\le qH$ 与闭点系数 $<1$。全局 $k(t)$ 方阵版给 $\deg\det M\le qD$、同时比较 $\le\lambda D$（$w>0,\lambda\ge0$）与高度参数 $D$ 的接口实例（预算 $qD$）。
+(iv) $\QQ$ 上 $\sum_p v_p(N)\log p=\log N$（$N>0$，有限子集和 $\le\log N$），即 $\prod_v|x|_v=1$ 的对数形式。
+(v) $\PP^{1}_k$ 上高度 $n$ 椭圆曲面族有 $\deg\DD\le12n$、$\sum_{\text{有限}}\operatorname{ord}_p(\DD)\deg p+(12n-\deg\DD)=12n$（残差非负）与坏位置数 $\le12n$（$n=1,2$ 时 $\le12,\le24$）。K3 例 $f=-3t^{4},g=t^{5}(t^{2}+2)$ 有 $\DD=27t^{10}(t^{4}+4)=27t^{10}(t^{2}-2t+2)(t^{2}+2t+2)$，在 $\QQ$ 上有限加权和 $14$ 加残差 $10$ 为 $14+10=24$；全族 $q=1$ 接口给 $t_0=(1-\beta)/(b\beta+12n)$（$b=\beta=0$ 为 $1/(12n)$）。
+\end{theorem}
+
+\paragraph{正特征约化（mod-$p$ 约化）}
+对数域 $K$ 与满射剩余映射 $\rho:\mathcal O_K\to F$，上游机制给出冷价格 $H,J$ 满足 $J(L,T\bmod\rho)\le H(L,T)$。特化 $K=\QQ$、$F=\ZZ/p\ZZ$（$p$ 素数）得 mod-$p$ 单调性 $J(L,T\bmod p)\le H(L,T)$ 对一切整系数张量与 $\Phi_{f,g}\bmod p$ 成立，上述非对角张量模 $5$ 亦满足。证明仅调用上游约化引理与 $\ZZ\to\ZZ/p\ZZ$ 满射性。
+
+\paragraph{退化极限与切退化率}
+超滤子紧性极限：对超滤子 $u$、模型映射族 $\varphi_i:A\to F_i$ 与冷价格族 $P_i$，存在极限冷价格 $Q$ 使族沿 $u$ 收敛到 $Q$（Weierstrass 族上有实例），提供退化紧性。切退化率：对约化数据 $i:R\to K,j:R\to F$，切价格坍缩极限给出残差冷价格 $J$ 满足 $J(\Phi_{f,g}\bmod j)\le p(\Phi_{f,g})$。驱动 \texttt{ColdPrice.\allowbreak{}exists\_pf} 的上游高度障碍消除定理（给出含 $i$ 数域上的紧圆锥剖面高度剖面）也已登记于同一审计。
+
+\paragraph{几何宽度与视图凸性}
+平面胞腔高斯宽度满足角积分与半径夹逼（宽度等于支撑函数对角测度的积分，且介于内外半径 $r$ 与 $\pi r$ 之间，即 $r\le\mathrm{width}\le\pi r$）。三站点半周长宽度 $W$ 在单位等边三角形上为 $3/2$（矩阵宽度 $w=1$）；宽度由 $w$ 增至 $w'$ 时软最大值增量不超过 $(w'-w)\log m$（损失宽度差在 $[0,\frac12\log m]$ 内而零点导数不变）。视图代价满足和映射次可加性（和映射代价不超过两代价之和）与软最大折叠界；上游软最大值与本文软最大值恒等（负指数时即 $w\log m-\mathrm{diagLoss}$）。另有紧超行列式界 $4|\mathrm{cayleyHyperdet}|\le\|T\|_F^{4}$（常数 $C=1/4$ 为最优）、Kronecker 行列式乘性 $\det(\Phi_1\otimes\Phi_2)=\DD_1^{5}\DD_2^{5}$ 及配对指数损失可加（高度相加、秩相乘）。
+
+\paragraph{$r$ 重 $II^{*}$ 的显式 $5\times5$ 呈现与 $72m+60$ 权重对接}
+一般 $5\times5$ Sylvester 矩阵由 $(1,0,f,g)$ 两次移位与 $(3,0,f)$ 三次移位组成，行列式为 $\DD=4f^{3}+27g^{2}$、$\Fitt_0=(\DD)$。对 $r\ge2$、$m\ge r-1$ 取 $g_{r,m}=(\prod_{i=0}^{r-1}b_i^{5})(\prod_{i=0}^{r-2}b_i+b_{r-1}^{m})$（$r=2$ 时令 $b_0=s,b_1=t$ 即 $s^{5}t^{5}(s+t^{m})$），其显式 $5\times5$ 呈现为
+\begin{equation}\label{eq:rfold-sylvester}
+\Phi_{r,m}=
+\begin{pmatrix}
+1&0&0&g_{r,m}&0\\
+0&1&0&0&g_{r,m}\\
+3&0&0&0&0\\
+0&3&0&0&0\\
+0&0&3&0&0
+\end{pmatrix},\qquad
+\det\Phi_{r,m}=27g_{r,m}^{2},\quad \Fitt_0=(\DD_{r,m}).
+\end{equation}
+基权取 $b_0$ 上 $6(m-(r-2))$、其余坐标 $6$（权和 $6m+6$）：第一因子权 $30m+30$、第二因子两项权均 $6m$，故 $g_{r,m}$ 权 $36m+30$、$\DD_{r,m}$ 权 $72m+60$（与 $r$ 无关），元素权 $\le36m+30$。在 $r=2$（$m\ge1$）处，$1\times1$ Fitting 呈现单指数 $72m+60$ 的损失零点导数为 $72m+60$（宽度无关），精确匹配差异 $1-(72m+60)u$ 的斜率绝对值，而预算 $180m+150$ 给出 $5/2$ 比与更小安全阈值。超平面阶为 $5$，余维 $r$ 原点阶为 $6r-1\ge11$。整点 $b\in\ZZ^{r}$ 上 $\mathrm{Price.arch}=\frac12\log(29+2g_{r,m}(b)^{2})$ 并在 $\QQ$ 上满足上游乘积公式。
+
+\subsection{三层诚实边界与外部主定理 G、A}
+
+\paragraph{（i）已引入并审计的前身（第一层）}
+在仓库 \cite{BirkarRepo} 中，已从 \cite{OpenAIMath} 以 Apache-2.0 许可逐字引入（仅改写 \texttt{import} 路径、保留版权头）\texttt{ERH/Price} \textbf{60/60} 个模块（连同依赖共 265 个纯 Mathlib 文件）；\texttt{ERH/Price} 60/60 与 \texttt{ColdPrice.\allowbreak{}exists\_pf} 等前身已被引入并审计（同批登记的还有局部乘积公式、约化、极限与高度障碍定理）。\texttt{ColdPrice.\allowbreak{}exists\_pf} 给出：对特征 $0$ 的代数扩张域 $A/\QQ$ 存在\textbf{一条统一冷价格 $H$}（对所有数域适用），使任意非零整性张量 $T$、有限位置集 $s$ 与 $t>0$ 都有一组依赖 $(T,s,t)$ 的样本满足形如命题~\ref{prop:arch-height} 的加性不等式 $0\le\sum_{v\in s}w_v(P_v-H)+t\,\mathrm{Price.arch}(T)$。样本受局部整性上界约束但随 $T$ 变，既非对一切 $T$ 同时成立的点态不等式，也非固定测度期望。
+
+\paragraph{（ii）两条外部主定理 G 与 A 未形式化}
+\begin{externaltheorem}[G：\cite{ATG} Corollary~5.9]
+标签 \texttt{modular:\allowbreak{}cor:\allowbreak{}hilbert}（不变 Hilbert 空间上的模谱泛函；支撑为 Lemma~5.6、Proposition~5.7 与 Theorem~5.8）。Theorem~5.8 的输入是\textbf{两误差二进预序} $X^{n}=P_n+G_n+L_n$，其中 $G_n$ 元素受 $2^{cn}\ZZ$ 控制、$L_n$ 被 $2^{-cn}$ 控制（$c>0$ 常数）；在此输入下给出不变 Hilbert 空间框架的模谱泛函比较结论。
+\end{externaltheorem}
+
+\begin{externaltheorem}[A：\cite{SimAdelic} Theorem~1.3]
+标签 \texttt{thm:A3}：对每个素数 $p$ 存在一条\textbf{与张量无关}的 Borel 概率律 $\mu_{\lambda,p}$，在支撑上 $P_\lambda(T)\le H(T)$ 对一切 $T,\lambda$ 成立，且 $\sum_p\mathbb E_{\lambda,p}[H-P_\lambda]\le\lambda h_\infty(T)$（期望对固定测度 $\mu_{\lambda,p}$ 取）。
+\end{externaltheorem}
+
+\textbf{G 与 A 均未被形式化，也不在原作者一方 Lean 库 \cite{OpenAIMath} 的覆盖范围内}（在本文仓库 \cite{BirkarRepo} 中亦未形式化，且从不作自定义公理注入）。原作者范围文档逐条证实（\cite{OpenAIMath}）：\texttt{lean/\allowbreak{}docs/\allowbreak{}382.md} 对 \cite{ATG} 等稿声明\textbf{不覆盖一般张量界与 Hodge 滤过的 adelic 比较}；\texttt{lean/\allowbreak{}docs/\allowbreak{}379.md} 把\textbf{向无限维实 Hilbert 空间的推广列为未形式化}（已覆盖有限维欧氏位置与 CAT(0) 凸图宽度），对应 G 的背景；\texttt{lean/\allowbreak{}docs/\allowbreak{}385.md} 把 \cite{SimAdelic} 列在四篇配套稿中，声明只覆盖 Beal 猜想（及等指数 Fermat 大定理），\textbf{不覆盖其余三篇主结果}，A 正在其中。
+
+\begin{remark}[A 的直接前身与“单一概率律”差距]\label{rem:G-A}
+\textbf{A 的直接前身是逐张量的局部上确界版本}（\cite{ATG} 一侧“所有数域上的 adelic 比较”）：对每个 $T,s,\lambda$ 在该张量的局部价格上取上确界（或逐组取样本）得逐张量比较，该前身已形式化。上游注释说明 Lean 版直接引用样本而非上确界，样本可依赖于 $T$。差距就在\textbf{“单一概率律”这一步}：前身样本随 $T$ 变，A 要求预先固定与 $T$ 无关的测度 $\mu_{\lambda,p}$ 使支撑上 $P_\lambda(T)\le H(T)$ 对所有 $T$ 成立，并取固定测度期望。故前身不等式不能直接给出 A。
+\end{remark}
+
+\begin{remark}[三层划分与条件陈述结论]\label{rem:three-tiers}
+三层为：\textbf{第一层（内核审计）}——60/60 闭包与上述已审计定理；\textbf{第二层（模型与接口残余）}——接口字段、去标记残余（\S\ref{sec:demark}）、受限量词 A3（\S\ref{sec:axioms}）与 \texttt{docs/} 未入内核下界（\S\ref{sec:boundary}）；\textbf{第三层（外部前提）}——G、A 及 Kollár 局稳与一般 $C(B)$ Lang--Néron（见 \S\ref{sec:boundary}）。
+因此以 G、A 为输入的外部阈值通道\textbf{始终是条件陈述}。
+\end{remark}
+
+一句话评价：这是对算术张量几何的\textbf{定量讨论}（引入、桥、锐紧性、松弛与盲点、边界），而\textbf{不是对它的否决}。
+
+形式化对应见附录~\ref{app:audit}。
