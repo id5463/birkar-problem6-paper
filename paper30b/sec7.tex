@@ -1,0 +1,66 @@
+% =====================================================================
+%  § 边界、逆向与冻结支线（label: sec:boundary）
+% =====================================================================
+\section{边界、逆向与冻结支线}
+\label{sec:boundary}
+
+判别式在 \textcircled{1}=\textcircled{2} 上给出恒等，在公理与阈值上受极小性和有界性制约；本节划定标量逆向覆盖（含全部 10 类光滑 del Pezzo 模型层）与仍开放的边界、A3 与 \texttt{slc} 缺口、$1/3444$ 与冻结支线。
+
+\subsection{标量判别式与 Lang--Néron 型逆向}
+
+对非零 $\Delta_0$ 考察 $4f^{3}+27g^{2}=\Delta_0$（模块 \texttt{Weierstrass\allowbreak{}ScalarDiscFamily} 等，对照见附录~\ref{app:audit}）。
+
+\begin{theorem}[$I_0^{*}$ 无限族与 Kummer 稳定子]\label{thm:scalar-i0star}
+(1) $4u^{3}+27v^{2}=1$（或 $c$）时 $\DD(uh^{2},vh^{3})=h^{6}$（或 $ch^{6}$）；$h\ne0$ 时 $j=6912u^{3}$，$h$ 单根处阶 $(2,3,6)$ 呈 $I_0^{*}$ 特征，$(0,1/3)$ 给 $\DD=3h^{6}$。
+(2) 加权标度相等（$h\ne0$）蕴含 $u_1^{3}=u_2^{3}$。取 $u_n=n$、$v_n^{2}=(1-4n^{3})/27$ 在 $\mathbb C$ 上得无穷多共享 $h^{6}$ 的两两不同构模型；$\Delta_0=\lambda h^{6}$ 在 $\mathbb C[\mathbf{x}]$ 上亦然。
+(3) \textbf{Kummer 稳定子}：群中 $\zeta^{2}=\zeta^{3}=1\Rightarrow\zeta=1$（逆权同理），故 $(u,v)\mapsto(\zeta^{-2}u,\zeta^{-3}v)$ 的非平凡稳定子平凡（$K/\mathbb C$-迹几何未在此形式化）。
+\end{theorem}
+
+\begin{proof}[证明要点]
+(1) 展开即得。(2) 由 $u_1=\lambda^{4}u_2$ 与 $\lambda^{12}=1$ 得 $u_1^{3}=u_2^{3}$；代入序列与吸收六次根得族。(3) $\zeta=\zeta^{3}(\zeta^{2})^{-1}=1$。
+\end{proof}
+
+\begin{theorem}[坐标环与射影底的标量逆向]\label{thm:scalar-converse}
+模块 \texttt{ScalarDiscConverse} 不用黑箱证明（记 $\mathcal N(\Delta_0)$ 为“一切常数 $\lambda$、多项式 $h$ 有 $\Delta_0\ne\lambda h^{6}$”）：
+(1) \textbf{导数逆向}：$\ker D=k$（特征 $0$）的导子逐系数延拓后，若 $4f^{3}+27g^{2}=\Delta_0\in k[\mathbf{x}]\setminus\{0\}$ 且 $\partial_D f$ 或 $\partial_D g$ 非零，则 $\Delta_0=\lambda h^{6}$（$\lambda\in k^{\times}$，齐次时 $h$ 齐次）。
+(2) \textbf{有限性}：代数闭特征 $0$ 域上 $\mathcal N(\Delta_0)$ 给任意有界度纤维（未取商前）与齐次纤维有限。
+(3) \textbf{$\mathbb C$ 上 $\iff$}：$\deg\Delta_0\le3df,2dg$ 时，有界度纤维有限 $\iff\mathcal N(\Delta_0)$；$12n$ 次齐次 $\Delta_0$ 的次数 $4n,6n$ 齐次纤维有限 $\iff$ 无 $2n$ 次齐次 $h$ 使 $\Delta_0=\lambda h^{6}$。特例 $\PP^{1}$（次数 $(8,12,24)$）与 $\PP^{2}$（$(12,18,36)$）。
+\end{theorem}
+
+\begin{proof}[证明要点]
+(1) 求导得 $12f^{2}D(f)+54gD(g)=0$，用常系数因子刚性与齐次性归纳。(2) 维数 $>0$ 时由 Noether 正规化、lying-over 与本原元延拓造核为 $k$ 的导子与 (1) 矛盾，故 Artinian 谱有限。(3) $\Delta_0=\lambda h^{6}$ 时无穷族落入盒内（$6\deg h\le3df,2dg$）与有限矛盾；反向由 (2) 给。
+\end{proof}
+
+\begin{proposition}[del Pezzo 模型层推广]\label{prop:scalar-delpezzo}
+新模块 \texttt{ScalarDisc\allowbreak{}ConverseDelPezzo} 在\textbf{多项式／线性系模型层}证明：
+(i) \textbf{$\PP^{1}\times\PP^{1}$}：变量为两组 $\mathrm{Fin}\,2$ 坐标，取两组 $0$–$1$ 坐标权；双权齐次即 \texttt{IsBihomogeneous}。$L=\OO(a,b)$ 的 $n$ 次幂下取 $(\Delta_0,f,g,h)$ 双次数 $((12na,12nb),(4na,4nb),(6na,6nb),(2na,2nb))$：加权力齐次非零因子仍加权力齐次，且非零 $\Delta_0=\lambda h^{6}$（$\lambda\ne0$）的 $h$ 自动为 $(2na,2nb)$ 双齐次。故代数闭特征 $0$ 域上双齐次非六次幂蕴含双齐次纤维有限（未取商前）；在 $\mathbb C$ 上精确 iff 为“纤维有限 $\iff$ 无双齐次 $h$ 使 $\Delta_0=\lambda h^{6}$”。反典范 $L=\OO(2,2)$（由 $\OO(a,b)\cdot\OO(c,d)=ad+bc$ 得自交 $L^{2}=8=K_B^{2}$）对应 $f,g,\Delta_0,h$ 双次数 $(8n,8n),(12n,12n),(24n,24n),(4n,4n)$ 的有限性与 iff；$n=1$ 为字面 CY3 双次数 $(8,8),(12,12),(24,24),(4,4)$ 的 iff。
+(ii) \textbf{$\mathrm{Bl}_r\PP^{2}$}（$1\le r\le8$，$L=-K_B$，$L^{2}=9-r$）：对中心代表 $pts$，$\mathrm{Bl}(pts,l)$（\texttt{BlSection}）为 $3l$ 次齐次平面形式且各中心消失阶 $\ge l$（平移后 $<l$ 次系数全零）；子模 \texttt{blSectionSubmodule} 到 $3l$ 次齐次子模的包含映射 \texttt{blPullbackLinearMap} 单射且在代表形式上为恒等。由 \texttt{MvPower\allowbreak{}Series} 初形得：$\lambda h^{6}$ 在中心阶 $\ge6m$ 蕴含 $h$ 阶 $\ge m$，故 $\mathrm{Bl}(12j)$ 的六次根自动属于 $\mathrm{Bl}(2j)$。故对任意 $r,j$ 无额外次数条件：代数闭特征 $0$ 域上无 $\mathrm{Bl}(2j)$ 六次根分解蕴含 $f\in\mathrm{Bl}(4j),g\in\mathrm{Bl}(6j)$ 纤维有限；在 $\mathbb C$ 上 iff 为“纤维有限 $\iff$ 无 $h\in\mathrm{Bl}(2j)$ 使 $\Delta_0=\lambda h^{6}$”。$j=1$ 给字面 CY3：$f$ 次数 $12$ 阶 $\ge4$、$g$ 次数 $18$ 阶 $\ge6$、$\Delta_0$ 次数 $36$ 阶 $\ge12$、$h$ 次数 $6$ 阶 $\ge2$。若族成员 $F$ 满足 $\mathrm{anticanonicalDeg}(F)=9-r$ 且 $r\ge1$，则 $1\le r\le8$（另有打包 $1\le r\le8$ 与 iff 的合取）。
+\end{proposition}
+
+\begin{proof}[证明要点]
+(i) 加权分量极值比较给因子齐次性与六次根双齐次；由总次数 $\le d_1+d_2$ 嵌入 $\mathbb A^{4}$ 用定理~\ref{thm:scalar-converse}(2)，反向注入 $I_0^{*}$ 族并证单射。(ii) 代入 $a=b=2$ 化简双次数。(iii) 重数下传由平移后形式幂级数初形阶与无零因子性证明；正向把 $f,g$ 看作 $\PP^{2}$ 齐次式用定理~\ref{thm:scalar-converse} 齐次有限性（参数 $3j$），反向用阶的幂与数乘公式验证 $(u_mh'^{2},v_mh'^{3})$ 满足次数与重数而全落入纤维，与有限矛盾。$r\ge1$ 上界来自族反典范度数表（$P^{2}$ 对应 $r=0$ 已由定理~\ref{thm:scalar-converse} 覆盖），合起来在模型层覆盖全部 $10$ 类光滑 del Pezzo。
+\end{proof}
+
+延期记录 \texttt{docs/FutureWork.md} 已将延期项 A 标为在\textbf{多项式／线性系模型层完成}，但下列开放事项仍\textbf{未形式化、未主张}：(1) \textbf{方案层实现}——把 $\PP^{1}\times\PP^{1}$ 与 $\mathrm{Bl}_r\PP^{2}$ 作为概形实现、线丛 $\OO(a,b)$ 与 $L=-K_B$ 作为层实现，并把 \texttt{blPullbackLinearMap} 等同于概形吹起的真实拉回（连通纤维、例外除子外截面层相等等只是直观依据）；(2) \textbf{层上同调等同}——把 \texttt{IsBihomogeneous} 与 \texttt{BlSection} 同方案层的 \texttt{CategoryTheory.\allowbreak{}Sheaf.H} 等同（未重证）；(3) \textbf{一般 $C(B)$ Lang--Néron}——任意复函数域的一般 $C(B)$ Lang--Néron 与 $K/\mathbb C$-迹理论未形式化（此处借加权 UFD 或平面拉回避开黑箱；上游函数域 BSD 仅限有限常数域）；(4) \textbf{Torelli 与模空间}——模底自同构下的几何有限 Torelli、粗模空间存在性及模底自同构拟有限性均未主张形式化。
+
+准有限性与重构核对（已审计）：$\PP^{2}$ 齐次维数 $91,190,703$ 使源维数 $91+190=281<703$ 只排除线性满射（存在非单射线性映射），不证非线性拟有限；$I(k_B,\sigma)=1$ 时 $b=I(A,\sigma)-I(\sigma,\sigma)$ 仅参数级单射。$f=0$ 时 $\Delta=27g^{2}$ 在整环 $27\ne0$ 下纤维至多 $\pm g$ 两元（模 $8$ 环三根示条件必要），有限非单射；极化解耦时重构必败。
+
+\subsection{量词、族层稳定性与数值边界}
+
+\textbf{A3 量词边界。}一般源类 A3 为\textbf{受限量词}（定理~\ref{thm:axioms}，因 klt 对特殊化不封闭且 $(4,6)$ 极小性可失效）。字面量词只在基变换封闭的开子基成立：\texttt{minOpens46}（无特征 Hasse 导数定义，Zariski 开且拉回封闭）、与之实例重合的 $D(f)\cup D(g)\subseteq\Spec\ZZ[1/6][f,g]$ 及 $D(\Delta)$；\texttt{minOpens46} 介于 $D(\Delta)$ 与 $D(f)\cup D(g)$ 间，非一般 klt 全体。
+
+\textbf{族层 \texttt{slc} 未接。}$I_0\cup I_1$ 上已证：$\DD=0$ 且 $f\ne0\vee g\ne0$ 时令 $x_0=-3g/(2f)$ 得 $(x-x_0)^{2}(x+2x_0)$ 分解与 $f=-3x_0^{2},g=2x_0^{3}$，切锥非退化（行列式 $-12x_0\ne0$），唯一奇点、光滑补集与沿 $\sigma$ 差异 $1-t>0$（$0\le t<1$）。但方案层完整 \texttt{slc}（半正规、$S_2$、$G_1$ 与正规化差异公式）未作概形定理建立；Kollár 判据（\cite{KollarModuli} Def.--Thm.~4.7）\textbf{未形式化、未接入}，一般 MMP 开性亦未接入。
+
+\textbf{$1/3444$ 与一般 $f\ne0$ 界。}$1/3444$ 只是 $f=0$ 模型例（初形 $v^{7}+t^{41}$，权给 $L=1722$、$A=1$、$w(\DD)=3444$）。其精确下界的 $162{,}392$ 节点穷举属 \texttt{docs/} 脚本记录，\textbf{未形式化且搁置}；一般 $f\ne0$ 打破它\textbf{未排除}。general $f\ne0$ 下界只有未形式化的正性与 prose 粗估计，内核正阈值只在 $m\le8\Rightarrow1/636$ 恢复；上界无 $1/60$ 常数且映射非单射（$(1,1)$ 与 $(-17,27)$ 同给 $\DD=31$）。
+
+\subsection{冻结支线、第三方来源与接口回溯}
+
+\textbf{冻结支线。}$d=1$ flex 模块（Hessian--flex 除子、约化商环、flex 点支集、$\Psi_3$ 与 $D_L$）属 Birkar \S6.31--6.33 特例（\cite{Birkar2026}），\textbf{冻结、不再作为新规则}；代码留库受门禁，退役清单见附录~\ref{app:audit} (c)。
+
+第三方来源一句说明：\texttt{Vendor/} 共 \textbf{301} 文件（含 \texttt{Vendor/OAI/} 的 $296$ 个——含 \texttt{ERH/Price} 60/60 闭包 $265$ 个与代数几何 $31$ 个，源自 \cite{OpenAIMath}——及根下 $5$ 个移植）与 \texttt{Ports/} 的 \textbf{3} 文件（\texttt{Adjunction}、\texttt{Kodaira} 由 \texttt{AxiomMath/MMP} 改编，\texttt{Intersection} 含 \texttt{formal-papers} 等来源）均依 Apache-2.0 使用并保留上游版权。
+
+\texttt{AdelicBoundsAndThresholds} 作为外部接口回溯，把同时比较数据对齐到 \cite{SimAdelic} Theorem~1.3 有限位置集输出并在该假设下证阈值界（Theorem~1.3 未形式化）。
+
+\texttt{CurveFamilyAndTensorExamples} 作为外部接口回溯，用曲线矩阵与整数/张量算例（如精确 $2=qH$）验证接口可满足性与坏位置锐性。
+
+\texttt{BirkarProblem6Synthesis} 作为外部接口回溯，组装 Sylvester、函数域比较、射流与规则核心核对端到端接口。形式化对应见附录~\ref{app:audit}。
