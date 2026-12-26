@@ -1,0 +1,113 @@
+% =====================================================================
+%  §几何侧面：真概形模型、结构恒等式与体积（label: sec:geometry）
+% =====================================================================
+
+\section{几何侧面：真概形模型、结构恒等式与体积}
+\label{sec:geometry}
+
+本节服务于判别式的几何侧面，即把 $\pi^*\DD\subset X$ 与 $D_c=\sigma+c\,\pi^*\DD$ 放到显式粘合的真概形和线束上。我们在 $\PP^2_k$ 上建成射影丛 $P$ 与闭子概形 $X_{f,g}$，证明零截面、满射与三重除子恒等式，并说明典范、推前、体积结论各自的成立与形式化范围。
+
+模型依靠一条统一的仿射粘合原则：给定仿射概形族 $\Spec R_p$、主开局部化间的转移环同态与三重交上链条件，得到粘合概形；再给定与转移同态相容的理想族 $I_p\triangleleft R_p$，商环概形粘合成一个闭子概形，其自然映射是范畴意义的\textbf{闭浸入}，局部限制与商环谱映射交换。底有两种实现：三张标准多项式卡粘合的 $B_{\mathrm{glue}}$ 与分次射影构造的标准 $\PP^2_k$，两者之间已有对任意交换环 $k$ 成立的同构 $\beta\colon B_{\mathrm{glue}}\xrightarrow{\sim}\PP^2_k$（各卡像为标准坐标主开）。下文经 $\beta$ 统一写 $B=\PP^2_k$。记 $\varpi\colon P\to B$ 为射影丛投影，$\pi\colon X_{f,g}\to B$ 为椭圆纤维化；$F\gg G$ 指图示复合 $G\circ F$，故 $\sigma\gg\pi=\mathrm{id}$ 即 $\pi\circ\sigma=\mathrm{id}$。
+
+\begin{definition}[九卡射影丛与相对 Weierstrass 闭子概形]\label{def:scheme-model}
+设 $k$ 为交换环，$m\in\ZZ_{\ge0}$。在底三卡与纤维 $\PP^2$ 三坐标卡的九个组合卡（各为 $\Spec k[s,t,a,b]$）上，按纤维坐标的加权标度 $(X_j,Y_j,Z_j)=(u_{ij}^{2m}X_i,u_{ij}^{3m}Y_i,Z_i)$（$u_{ij}$ 为底坐标比值，在重叠环中可逆）粘合射影丛概形 $P:=\PP_{\PP^2_k}(\OO\oplus\OO(2m)\oplus\OO(3m))$，并配有投影 $\varpi\colon P\to B_{\mathrm{glue}}$ 与 $\varpi_{\PP^2}\colon P\to\PP^2_k$。九卡转移相容与三重交条件对任意交换环 $k$ 成立；在 $Y\neq0$ 卡（记 $(i,1)$）上局部坐标为 $a=x/y$、$b=z/y$，换卡幂律对应底单位的 $m$ 次与 $3m$ 次幂倍。
+
+取满足下述齐次次数条件的多项式 $f,g\in k[x_0,x_1,x_2]$：
+\begin{equation}\label{eq:fg-hom}
+f\ \text{为}\ 4m\ \text{次齐次},\qquad g\ \text{为}\ 6m\ \text{次齐次}.
+\end{equation}
+在底卡 $i$ 去齐次化得 $f_i,g_i$，第 $(i,\alpha)$ 卡方程 $W_{i,\alpha}$（在 $(i,1)$ 卡为 $b-a^3-f_iab^2-g_ib^3$）在换卡拉回下相差一个重叠环中的\textbf{显式单位因子}（特定单位幂乘积），故主理想族在局部化与商下相容。商环粘合给出闭子概形 $X_{f,g}\subset P$、闭浸入 $\iota\colon X_{f,g}\hookrightarrow P$ 与复合态射 $\pi\colon X_{f,g}\to B_{\mathrm{glue}}$、$\pi_{\PP^2}\colon X_{f,g}\to\PP^2_k$。当 $m=3$ 时 $P=\PP_{\PP^2_k}(\OO\oplus\OO(6)\oplus\OO(9))$，$\deg f=12,\deg g=18$，$\DD=4f^3+27g^2$ 为 $36$ 次（线束 $L^{12}=\OO(36)$，$L=\OO(3)$）。
+\end{definition}
+
+\begin{theorem}[真截面、满射与纤维性质]\label{thm:model-scheme}
+在定义~\ref{def:scheme-model} 的设定下：（一）$\iota$ 是闭浸入；零截面 $\sigma\colon B_{\mathrm{glue}}\to X_{f,g}$ 与 $\sigma_{\PP^2}\colon\PP^2_k\to X_{f,g}$ 由 $[0:1:0]$（卡上 $a=b=0$）给出，满足 $\sigma\gg\pi=\mathrm{id}$（亦 $\sigma_{\PP^2}\gg\pi_{\PP^2}=\mathrm{id}$，即 $\pi\circ\sigma=\mathrm{id}$）。（二）$\pi$ 与 $\pi_{\PP^2}$ 在底层拓扑空间上\textbf{满射}，且 $\pi_{\PP^2}$ 把零截面点集映满全底并在其上为单射。（三）$k$ 为域时，局部坐标 $(s_0,t_0)$ 的底 $k$-点 $b$ 上方各卡 $k$-点给出非零 $(x_0,y_0,z_0)$ 满足
+\begin{equation}\label{eq:fiber-eq}
+y_0^2z_0=x_0^3+f_i(s_0,t_0)x_0z_0^2+g_i(s_0,t_0)z_0^3,
+\end{equation}
+且 $[0:1:0]$ 点等于 $\sigma(b)$（对任意交换环 $k$ 成立）；$k$ 为代数闭域时，纤维中有点异于 $\sigma(b)$ 且纤维逆像点集\textbf{无限}（任意特征，无需 $\DD\neq0$）。
+\end{theorem}
+
+\begin{proof}[证明要点]
+闭浸入性来自商环粘合。零截面的卡上环映射把 $a,b$ 送到 $0$、保持底坐标；因 $W_{i,1}$ 在 $(0,0)$ 取值恒为 $0$，它通过商环诱导环同态并跨卡相容，由粘合泛性质拼成 $\sigma$，复合后各卡为恒等故 $\sigma\gg\pi=\mathrm{id}$。对底点 $p$ 取 $\sigma(p)$ 得满射；截面像中两点在 $\pi$ 下相等则用左逆 $\pi\circ\sigma=\mathrm{id}$ 得 $b_1=b_2$，故满像且单射。纤维方程由商环求值展开，三张卡分别取 $(1,a_0,b_0)$ 等非零代表。代数闭域上在 $z=1$ 卡对每个 $x_0$ 取 $y_0^2=x_0^3+f_bx_0+g_b$ 的根（特征 $2$ 亦有根），得到 $z=1$ 上无穷多个互异点，代数闭域无限且这些点异于 $z=0$ 上的 $\sigma(b)$。
+\end{proof}
+
+\textbf{模型假设边界。}构造只输入次数条件~\eqref{eq:fg-hom}，不假设 $\DD\neq0$、光滑、klt 或极小，故 $X_{f,g}$ 未必属于 $\mathfrak F_{\mathrm{ell}}$。模块证出了闭浸入 $\iota$，未把 $\pi\colon X_{f,g}\to\PP^2_k$ 的整体平坦或真态射性另立定理（原生分次射影曲线模型在 $\Spec R$ 上的真态射性已另行证出）。去标记残余数据结构已填入真概形 $\pi,\sigma$ 与底典范幂 $H^0$ 消失，而把 $X_{f,g}$ 的 Néron--Severi 配对、$R^0\pi_*\OO_X(r\sigma)\cong\OO_B$ 与第二纤维化包含关系留作输入字段，下文不视为已解除。
+
+\subsection{结构恒等式}
+
+在 $y\neq0$ 光滑无穷远卡上取 $u=x/y,v=z/y$，方程化为 $v=u^3+fuv^2+gv^3$，截面为 $(u,v)=(0,0)$（截面理想 $(u,v)$，单取 $u=0$ 还含其他点）；记 $h:=1-fuv-gv^2$。
+
+\begin{proposition}[Weierstrass 结构恒等式]\label{prop:structural}
+设 $\pi\colon X\to B$ 如定义~\ref{def:ws}（整体线束等式设 $X$ 光滑射影连通，$L=\omega_B^{-1}$）。则：
+（一）$\omega_{X/B}\cong\pi^*L$，从而
+\begin{equation}\label{eq:omega-formula}
+\omega_X\cong\pi^*(\omega_B\otimes L)\cong\OO_X,\qquad K_X\equiv0
+\end{equation}
+（$K_X$ 数值类为 $0$）。且在光滑无穷远开卡上相对典范层平凡：$\omega_{X/B}\cong\OO_X$（结构层模），Picard 类为 $0$。
+（二）$3\sigma\sim\OO_{P_B}(1)|_X$（$P_B=\PP(\OO_B\oplus L^2\oplus L^3)$，$3\sigma$ 为除子三倍而非非约化截面），并在 $y\neq0$ 卡上满足
+\begin{equation}\label{eq:vh-identity}
+v\bigl(1-fuv-gv^2\bigr)=u^3,\qquad \operatorname{div}(v)=3\operatorname{div}(u)=3\sigma .
+\end{equation}
+$h$ 在截面上限制为 $1$（$D(h)$ 含该卡整条零截面）；在 $D(h)$ 上截面理想 $(u,v)=(u)$，截面理想层即 $(u)$，底为域时 $u$ 在该局部化环中为非零因子。
+（三）伴随给出
+\begin{equation}\label{eq:normal-adj}
+\OO_\sigma(\sigma)\cong N_{\sigma/X}\cong\omega_\sigma\cong\omega_B
+\end{equation}
+（在 $\sigma\cong B$ 上），即 $\sigma|_\sigma=K_B=-L$。在仿射底 $\Spec R$（$R$ Noether）的无穷远开卡上，法束与 $\omega_{B/B}=\bigwedge^0\Omega_{B/B}$ 及单位模同构，Picard 类为 $0$（此仿射模型 $L$ 与 $\omega_B$ 平凡）。推论：$D_c|_\sigma\equiv(12c-1)(-K_B)$ 与 $\pi_*([\sigma]^j)=K_B^{j-1}$（$1\le j\le d$，余维 $j-1$ 循环类）。
+\end{proposition}
+
+\begin{proof}[证明要点]
+（一）光滑 Weierstrass 模型的相对微分由 $dx/(2y)$ 型基元张成，跨卡因子给出 $\omega_{X/B}\cong\pi^*L$，与 $\pi^*\omega_B$ 张量并用 $L=\omega_B^{-1}$ 得~\eqref{eq:omega-formula}（极小 Gorenstein 模型按数值类）。形式化中，无穷远光滑开卡的 $\Omega^1$ 由标准光滑基自由生成，$\bigwedge^1\Omega$ 同构于结构层模且 Picard 类为 $0$，对任意交换环 $R$、任意曲线参数 $W$ 无条件成立（仅用开卡相对维数 $1$ 光滑性，不声称判别轨迹处光滑）。
+（二）方程除以 $y^3$ 移项即得 $vh=u^3$（任意交换环 $R,f,g$ 已证）。在 $D(h)$ 中 $h$ 为单位，截面赋值延拓且核为 $(u,v)$；由 $v=u^3h^{-1}\in(u)$ 得 $(u,v)=(u)$，从而 $\langle v\rangle=\langle u\rangle^3$ 与理想层等式 $I_v=I_u^3=I_\sigma^3$（任意交换环已证；九卡模型上对任意交换环 $k$ 与任意 $f,g$ 亦证，含 $h_j=h_i$ 不变性），即~\eqref{eq:vh-identity}。$u$ 的非零因子性对任意域 $k$、任意 $f,g$（含特征 $2,3$ 奇异纤维）已证。卡外 $z=0$ 使方程化为 $x^3=0$，零点集中于 $\sigma$，局部除子 $v$ 的重数为 $3$，故得 $3\sigma\sim\OO_{P_B}(1)|_X$。
+（三）移植的典范伴随在局部 Noether 环境给出 $i^*(\omega_{P/S}\otimes\OO_P(\sigma))\cong\omega_{\sigma/S}$（理想局部秩一、相对光滑曲线闭浸入）；当 $i^*\omega_{P/S}\cong\OO_\sigma$ 时一般接口消去平凡因子给出 $i^*\OO_P(\sigma)\cong\omega_{\sigma/S}$ 及加法 Picard 类形式。用于无穷远截面（局部 Noether 由 $R$ Noether 保证）即得法束同构 $\omega_{B/B}$、单位模同构与 Picard 类 $0$。由 $\sigma|_\sigma=-L$ 与 $L^{12}$ 得 $D_c|_\sigma$ 类；$\pi_*([\sigma]^j)$ 由 $\pi\circ i=\mathrm{id}_B$ 与投影公式得 $K_B^{j-1}$。
+\end{proof}
+
+\textbf{覆盖边界与记号核对。}全局 $\Pic$ 中的 $3[\sigma]=[\OO_X(1)]$ 与跨第二张卡粘合 $\omega_{X/B}$ 仍是自然语言步骤（扭转线束接口主要针对标准射影空间）；故对九卡模型上任意次数合格的 $(f,g)$，整体 $\omega_X\cong\OO_X$ 需光滑或相应极小 Gorenstein 条件，对退化 $\DD$ 不自动成立。法束层同构与 Picard 类 $0$ 在仿射开卡上（$R$ Noether）证出；九卡模型已证坐标转移律，由此读出法束类 $L^{-1}=\OO(-m)$（$m=3$ 即 $\omega_{\PP^2}$）属经典转移律解读，未另包装成线束同构定理。最后，正确关系是 $3\sigma\sim\OO_{P_B}(1)|_X$ 而非 $3\sigma\sim\pi^*L$：$\pi^*L$ 与纤维 $F$ 交数为 $0$ 而 $3\sigma$ 为 $3$，联系是 $3\sigma|_\sigma\sim L^{-3}$ 与判别线束 $L^{12}$。
+
+\subsection{推前分解与全局截面}
+
+本小节 $\varpi\colon P\to B$ 为射影丛投影（文献中亦记 $\pi_*$），$L=\OO(m)$（$m=3$ 时即 $\omega_{\PP^2}^{-1}$）。
+
+\begin{proposition}[推前分解与 $B=\PP^2$ 上的 $H^0$]\label{prop:pushforward}
+设 $k$ 为交换环，$m\in\ZZ_{\ge0}$，$P$ 如定义~\ref{def:scheme-model}。则：
+（一）经典相对射影丛推前给出线束同构（自然语言）
+\begin{equation}\label{eq:push-decomp}
+\varpi_*\OO_P(1)\cong\OO_B\oplus L^{-2}\oplus L^{-3}\cong\OO\oplus\OO(-2m)\oplus\OO(-3m),
+\end{equation}
+且对 $n\in\ZZ$ 有扭转版 $\varpi_*(\OO_P(1)\otimes\varpi^*L^n)\cong L^n\oplus L^{n-2}\oplus L^{n-3}$（指数 $-2,-3$ 为负，源于对偶直和）。
+（二）整体截面对应在九卡模型上已无条件证为 $k$-线性同构。记 $C_e$（$e\in\ZZ$）为 Čech 扭转截面模：三张标准底卡的多项式三元组 $(s_0,s_1,s_2)$（$s_i\in k[s,t]$）在重叠局部化环中满足 $s_j=u_{ij}^e s_i$（负幂取局部化逆元幂）；把 $\OO_P(1)\otimes\varpi^*\OO(d)$ 的整体截面实现为九卡上次数 $1$ 的纤维线性型（形如 $\alpha(X/Z)+\beta(Y/Z)+\gamma$）且转移相容的 $k$-模，则对任意 $d\in\ZZ$ 有
+\begin{equation}\label{eq:linear-forms-eq}
+\Gamma_{\mathrm{Čech}}\bigl(P,\OO_P(1)\otimes\varpi^*\OO(d)\bigr)\simeq_k C_d\times C_{d-2m}\times C_{d-3m},
+\end{equation}
+其中 $z$ 项系数 $\gamma$、$x$ 项 $\alpha$、$y$ 项 $\beta$ 依次对应三个分量；$d=0$ 给出 $C_0\times C_{-2m}\times C_{-3m}$。
+（三）当 $k$ 为域且 $m>0$ 时（含 $m=3$），$C_{-2m}$ 与 $C_{-3m}$ 为零模，$C_0\cong k$，故在九卡线性型模型中 $H^0(P,\OO_P(1))\simeq k$（维数 $1$）。此外，对域 $k$ 与 $n\in\ZZ_{\ge0}$，$C_n$ 与 $\PP^2_k$ 上扭转层 $\OO(n)$ 的真实 Zariski 层上同调 $H^0$ 同构。
+\end{proposition}
+
+\begin{proof}[证明要点]
+（一）三个局部线性坐标对偶给出 $\OO,L^{-2},L^{-3}$；扭转版由投影公式立得。（二）卡上线性型系数由 $(0,0),(1,0),(0,1)$ 三点取值唯一确定。比较第 $j$ 卡形式转移到第 $i$ 卡后的三个系数，利用重叠单位幂消去，得到 $\gamma,\alpha,\beta$ 分别对应次数 $d,d-2m,d-3m$ 的转移律；重组给出逆映射，系数唯一性保证正反复合为恒等。（三）对负整数 $e<0$，在域 $k$ 上清分母后比较分子单项式次数，转移方程迫使所有单项式次数小于零（清分母次数界引理需域假设），故 $C_e$ 为零模；于是 $-2m,-3m<0$ 时分量消失，$C_0$ 各卡为同一常数多项式而同构于 $k$。$n\ge0$ 时 $C_n$ 先等同于 $n$ 次齐次多项式模，再经标准扭转层多项式等价接到真实 Zariski $H^0$。须说明：等价左端在形式化中是显式九卡线性型结构而非范畴里的推前层对象，故 $\varpi_*\OO_P(1)$ 的层态射同构包装未单独证出，但整体与扭转整体截面计算已在该模型上闭合。
+\end{proof}
+
+\begin{remark}[一般维数与一般推前的遗留问题]\label{rem:pushforward-general}
+一般维数的一般 Fano 底 $B$（$\dim B=d-1\ge2$、非 $\PP^2$，或 $L$ 非具体坐标比幂）上，~\eqref{eq:push-decomp} 作为层同构的证明仍需一般相对射影丛推前机制，留作公开问题；$X_{f,g}$ 上的推前（尤其 $R^0\pi_*\OO_X(r\sigma)\cong\OO_B$ 及相应的 $h^0$ 归纳）也未闭合，正对应残余结构中的字段。作为对照，把~\eqref{eq:push-decomp} 按投影公式扭转后得到直和 $L^{36c}\oplus L^{36c-2}\oplus L^{36c-3}$（先对整数指数写出，一般有理斜率乘以公分母），三个指数全正等价于其中最小者满足 $36c-3>0$，即 $c>1/12$：因 $36c-3>0$ 时自动有 $36c-2>1$ 与 $36c>3$。这与命题~\ref{prop:ample} 证明中 $\varpi_*\mathcal N$ 的最小指数 $36p-3k$ 条件（$c=p/k$ 时除以 $k$）完全吻合，也与命题~\ref{prop:volume} 取体积的窗口一致。但丰盈的严格论证只用闭子概形限制与射影丛推前判据，并不依赖~\eqref{eq:push-decomp} 作为层同构已形式化；该对照只是把同一数值阈值用底上直和线束重新读一遍。
+\end{remark}
+
+\textbf{底上的上同调与相交输入。}在标准 $\PP^2_k$（$k$ 域）上由真实 Zariski 层上同调 $H^0$ 计算：$h^0(\omega_{\PP^2}^{\otimes0})=1$、$h^0(\omega_{\PP^2}^{\otimes(m+1)})=0$（经 $\omega_{\PP^2}\cong\OO(-3)$ 与负扭转消失证出，非组合定义），且正幂 $H^0$ 为子单例；$h^0(\OO(t))=\binom{t+2}{2}$（故 $91,190,703$）。在任意交换环上 $\PP^n_R$ 中，$d>0$ 的 $\OO(d)$ 在内在仿射非消失开意义下丰盈，且 $\omega\otimes\OO(d)$ 对 $q\neq0$ 的 $H^q$ 子单例（Kodaira 型消失移植，均已证）。相交侧，欧拉特征构造的 $\PP^2$ 配对给出 $(-K_{\PP^2})\cdot C=3\deg C\ge3$（$C$ 非零有效类），抽象双线性接口证明由 $\sigma\cdot F=1$、拉回反典范相交 $0$ 推出 $A\cdot F=1$；但 $X_{f,g}$ 自身的真实 NS 配对仍属残余输入。
+
+\subsection{体积、丰盈与极化的几何落点}
+
+\begin{proposition}[几何侧面的类、体积与极化对应]\label{prop:volume-geometry}
+设 $\pi\colon X\to B$ 如定义~\ref{def:ws}，$c\in\QQ_{>0}$。则：
+（一）$[D_c]\equiv[\sigma]+12c\,\pi^*(-K_B)$，$D_c|_\sigma\equiv(12c-1)(-K_B)$，$D_c\cdot F_{\mathrm{ell}}=1$，且 $(1,b)$-极化 $A=\sigma+b\,\pi^*(-K_B)$ 有 $A\cdot F_{\mathrm{ell}}=1$。
+（二）当 $c>1/12$ 时，由命题~\ref{prop:ample} 与命题~\ref{prop:volume}，
+\begin{equation}\label{eq:geom-vol}
+\vol(D_c)=D_c^{\,d}=\bigl((12c)^d-(12c-1)^d\bigr)(-K_B)^{d-1};
+\end{equation}
+在 $d=3,B=\PP^2$ 上为 $9-324c+3888c^2$，$c=1/4$ 得 $171$，$c=1/6$ 得 $63$（例~\ref{ex:vol}）。$c\le1/12$ 时自交式仍成立，但不代表体积或丰盈。
+（三）$b=12c$ 时 $D_c\sim_{\QQ}\sigma+b\,\pi^*(-K_B)$：故 $c=1/4\iff b=3$（$\PP^2$ 上自交 $171$），$c=1/6\iff b=2$（$63$），$c=1/12\iff b=1$。整数 $b\ge2$ 自动满足 $c=b/12\ge1/6>1/12$，与去标记定理~\ref{thm:demark} 的极化参数一致。
+\end{proposition}
+
+\begin{proof}[证明要点]
+（一）即命题~\ref{prop:structural} 与命题~\ref{prop:ample} 的类计算，$A\cdot F=\sigma\cdot F+b\,\pi^*(-K_B)\cdot F=1$ 由配对线性性给出（该双线性接口已形式化；$X_{f,g}$ 的真实 NS 配对未建）。（二）$c>1/12$ 丰盈时体积等于自交数，代入命题~\ref{prop:volume} 即得。形式化证出的是代数等式 $9v_{3,c}=9-324c+3888c^2$、$9v_{3,1/4}=171$、$9v_{3,1/6}=63$ 及系数恒正等；对 $\mathbb C$ 上显式 $f=x_0^{12}+x_1^{12}+x_2^{12},g=x_0^{18}+x_1^{18}+x_2^{18}$ 还证出 $12,18,36$ 次齐次性、$\DD$ 在 $(1,0,0)$ 取值 $31$、$f,g$ 在每个非零向量处的偏导数不全为零以及 $9v_{3,1/6}=63$，而几何交数 $\int_XD_c^d$ 的识别属经典相交论。（三）由 $\div\DD$ 线束 $L^{12}$ 清分母得 $\pi^*\div\DD\sim_{\QQ}12\pi^*(-K_B)$，代入 $b=12c$ 即得各对应及 $b\ge2\Rightarrow c\ge1/6>1/12$。
+\end{proof}
+
+形式化对应见附录 A。
