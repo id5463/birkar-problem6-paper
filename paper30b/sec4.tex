@@ -1,0 +1,126 @@
+% =====================================================================
+%  代数侧面：判别式、射流与余核
+% =====================================================================
+\section{代数侧面：判别式、射流与余核}
+\label{sec:algebra}
+
+判别式的代数侧面是矩阵呈现、行列式、结式与 Fitting 理想：在椭圆曲线层它等于几何侧面的判别除子（(1)=(2)），而在 $d\ge2$ 类上射流与余核机制失效。本节给出除法多项式判别式、三个典范张量的坍缩、射流/余核零规则定理与可核对算例。
+
+\subsection{除法多项式的判别式}
+
+对短曲线 $y^2=x^3+ax+b$（以 $(a,b)$ 记参数，对应全文的 $(f,g)$），判别式取短形式 $\DD=4a^3+27b^2$（Mathlib 的一般曲线判别式为 $W.\DD=-16\DD$，已由 Lean 证出）；$\operatorname{disc}_x$ 指标准多项式判别式，满足 $\operatorname{Res}_x(f,f')=\operatorname{lc}(f)\operatorname{disc}_x(f)$（次数为正时）。除法多项式 $\psi_3=3x^4+6ax^2+12bx-a^2$，奇数 $n\ge3$ 时 $\deg\psi_n=(n^2-1)/2$（$n=3,5,7,9$ 为 $4,12,24,40$），首项系数为 $n$（$\deg\psi_5=12$、$\operatorname{lc}\psi_5=5$ 已在 Lean 证出）。
+
+\begin{theorem}[除法多项式的判别式]\label{thm:psi}
+对奇数 $n\ge3$，令 $e_n=\dfrac{(n^2-1)(n^2-3)}{24}$（正整数），则
+\[
+\operatorname{disc}_x(\psi_n)=(-1)^{\frac{n-1}{2}}\,16^{e_n}\,n^{(n^2-3)/2}\,\DD^{e_n},
+\qquad \operatorname{Res}(\psi_n,\partial_x\psi_n)=n\,\operatorname{disc}_x\psi_n .
+\]
+其中 $n=3$ 为 $-6912\DD^2=-2^8\cdot3^3\DD^2$，$n=5$ 为 $2^{88}5^{11}\DD^{22}$，$n=7$ 为 $-2^{368}7^{23}\DD^{92}$（在 $a=0,b=1,\DD=27$ 处三式特化为 $-6912\cdot27^2=-5038848$、$2^{88}5^{11}27^{22}$、$-2^{368}7^{23}27^{92}$），$n=9$ 对应 $e_9=260$（$\DD$ 幂 $260$）。\textbf{验证与形式化边界}：$n=3$ 的式子是 Lean 定理；$n=5$ 闭式只在 CAS 上验证、未形式化；$n=7$ 闭式同为 CAS 符号验证、未形式化；$n=9$ 是 $60$ 组整数点验证。结式恒等式对 $n=3$ 是 Lean 定理，对 $n=5$ 属 CAS 验证，一般 $n$ 是 $\operatorname{lc}(\psi_n)=n$ 下的经典关系（Lean 中 $\operatorname{lc}=n$ 只对 $n=3,5$ 证出）。
+\end{theorem}
+
+\begin{proof}[证明要点]
+$e_n\in\ZZ_{>0}$：奇数 $n$ 有 $8\mid n^2-1$、$2\mid n^2-3$，且 $3\mid n^2-1$（$3\nmid n$）或 $3\mid n^2-3$（$3\mid n$），故 $24\mid(n^2-1)(n^2-3)$。对 $n=3$，Lean 用三步伪欧几里得次结式链（精确恒等式加次数界，在 $\ZZ[a,b]$ 上应用结式递推并消去常数幂）得 $\operatorname{Res}(\psi_3,\partial\psi_3)=-20736\,\DD^2$；再由 $\operatorname{Res}=\operatorname{lc}\cdot\operatorname{discr}$ 在整环上左消去 $3$ 得 $\operatorname{disc}_x\psi_3=-6912\,\DD^2$ 与 $\operatorname{Res}=3\operatorname{disc}$。经求值环同态推广到一切整数 $(a,b)$，含 $(0,1)$ 处 $-5038848$ 与 $(0,5)$ 处 $-3149280000$，均为 Lean 定理。对 $n=5$，$\psi_5=32(x^3+ax+b)^2B_4-\psi_3^3$（$B_4=x^6+5ax^4+20bx^3-5a^2x^2-4abx-8b^2-a^3$）首项为 $(32-27)x^{12}=5x^{12}$，次数与首项系数已形式化；但 $11$ 步次结式链中间系数达 $a^{100}$ 与 $40$ 位整数，超出单模块心跳预算，故闭式未形式化。$n=7$ 为 CAS 符号展开；$n=9$ 是在 $60$ 组整数点上逐点比较精确判别式与 $16^{260}9^{39}\DD^{260}$ 的数值核验。
+\end{proof}
+
+\begin{remark}[旧稿系数订正]\label{rem:psi-old}
+旧稿漏掉 $16^{e_n}$ 写成 $\pm n^{(n^2-3)/2}$，并把 $n=3,5$ 误写为 $-27\DD^2$、$5^{11}\DD^{22}$；正确因子是 $16^{e_n}n^{(n^2-3)/2}$。在 $\QQ[a,b]$ 上 $2,n$ 为单位，不影响主理想 $(\DD^{e_n})$ 与支集 $\{\DD=0\}$；在 $\ZZ[a,b]$ 上整数因子非单位，须同时可逆化 $2$ 与 $n$。结式因子为 $16^{e_n}n^{(n^2-1)/2}$（多一个 $n$），不可混淆。
+\end{remark}
+
+此外有一条任意交换环上无需分母的 Bézout 恒等式（Lean 定理）：
+\[
+\begin{gathered}
+(9x^3+21ax+27b)(x^3+ax+b)-(3x^2+4a)\psi_3(x)=\DD,\\
+\partial_x\psi_3=12(x^3+ax+b).
+\end{gathered}
+\]
+展开最高项 $9x^6-9x^6$ 与常数 $27b^2+4a^3$ 即证。由此立得（Lean 已证）：$\DD\ne0$ 时 $\psi_3$ 与 $x^3+ax+b$ 无公共根，曲线拐点处必有 $y\ne0$（不与 $2$-挠点重合）；若域中再有 $12\ne0$，以 $\DD^{-1}12^{-1}$ 缩放并代入 $P=\frac1{12}\psi_3'$ 即配出 $u\psi_3+v\psi_3'=1$，故 $\psi_3$ 与其导数互素、可分离且平方自由。
+
+\subsection{三个“显然的”典范张量槽}
+
+三个自然槽为 $\psi_3$ 系数行、截面坐标的乘法/求值呈现、判别式的 Sylvester 呈现。$\Fitt_0$ 指呈现矩阵全部最大阶子式生成的理想。对 $x^3+fx+g$ 与 $3x^2+f$，$5\times5$ Sylvester 矩阵为
+\[
+\Phi=\Phi_{f,g}=
+\begin{pmatrix}
+1 & 0 & f & g & 0\\
+0 & 1 & 0 & f & g\\
+3 & 0 & f & 0 & 0\\
+0 & 3 & 0 & f & 0\\
+0 & 0 & 3 & 0 & f
+\end{pmatrix}.
+\]
+
+\begin{proposition}[三个典范张量槽]\label{prop:three-tensors}
+在椭圆曲线层：
+\begin{itemize}\itemsep1pt
+\item $\psi_3$ 系数行 $1\times4$ 矩阵 $[3,6a,12b,-a^2]$ 的 $\Fitt_0=(3,6a,12b,-a^2)=(3,a^2)$，在 $\ZZ[a]$（及 $\ZZ[a,b]$）中是非主理想（且非零、非单位，$1\notin(3,a^2)$）；在 $\QQ[a,b]$ 中为 $(1)$。
+\item 乘法/求值呈现：$d=3$ 时 $6\times6$ 行列式为 $1$（$\Fitt_0=(1)$）；$d=2$ 的 $4\times3$ 矩阵有一个 $3\times3$ 子式为 $1$（转置 $3\times4$ 矩阵的前三列单位阵），$\Fitt_0=(1)$；均为单位理想，不产生除子。
+\item Sylvester 呈现：$5\times5$ 行列式 $\det\Phi=\DD$，$\Fitt_0(\coker\Phi)=(\DD)$，退化支撑为 $\{\DD=0\}$。
+\end{itemize}
+统一说法：在椭圆曲线层三者全都掉回 $\DD$（或同支集的 $\DD$ 幂）或单位理想（非主系数行不给主除子），没有一个给出偏离 $\{\DD=0\}$ 的新主除子。
+\end{proposition}
+
+\begin{proof}[证明要点]
+$6a,12b\in(3)$ 给出 $(3,6a,12b,-a^2)=(3,a^2)$。在 $\ZZ[X]$ 中若 $1=3u+X^2v$ 则 $X=0$ 处给 $3\mid1$，故 $1\notin(3,X^2)$；若 $(3,X^2)=(g)$ 则 $g\mid3$ 给 $\deg g=0$、$g=C(c)$，由 $X^2=C(c)h$ 比较 $X^2$ 系数得 $c=\pm1$，$g$ 为单位，矛盾（$\ZZ[a,b]$ 同理；Lean 非主性定理在 $\ZZ[a]$ 上）。乘法呈现因原文只给形状未逐元写矩阵，Lean 以显式单位上三角模型承载：$d=3$ 取对角全 $1$ 的 $6\times6$ 单位上三角矩阵，$\det=1$ 故 $\Fitt_0=(1)$；$d=2$ 取前三列单位阵、末列 $(a,b,ab)$ 的 $3\times4$ 矩阵，子式 $1$ 使 $\Fitt_0=(1)$（明确为模型选择）。方阵 $\Fitt_0=(\det\Phi)$，按第一列展开得 $\det\Phi=(-2f^3)+3(2f^3+9g^2)=\DD$。
+\end{proof}
+
+Lean 还证明了 $\Fitt_0$ 的基变换交换性、方阵 $(\det)$ 公式与双侧可逆/单位缩放不变性，以及尺度变换 $(u^4f,u^6g)$ 下 $\DD\mapsto u^{12}\DD$ 的主理想不变（$u$ 为单位时）。但非方余核不自动给除子：在 $\QQ[X_0,X_1]$ 上 $[X_0,X_1]$ 的 $\Fitt_0=(X_0,X_1)$ 不含于任何真主理想，除子部分为零；基变换 $X_1\mapsto0$ 后却变为真主理想 $(X)$。这两条反例也是 Lean 定理，说明 $\Fitt_0$ 的除子部分不与任意基变换交换，呼应 A3 的受限性；方阵 Sylvester 则避开此障碍给出 $(\DD)$（定理~\ref{thm:spine-one}）。
+
+曲线层射流 Wronskian 本身非零，与下文对照。对截面 $\{1,x,y\}$（$\mathcal L=\OO_E(3O)$），行乘 $2$ 的 2-射流行列式满足 $\det M_2=24xy^2-18x^4-12fx^2-2f^2=2\psi_3(x)+24x(y^2-(x^3+fx+g))$，在曲线上为 $2\psi_3(x)$：$2$ 为单位时与 $\psi_3$ 同主理想，$2,3$ 可逆时在 $\Spec k$ 上定义同一拐点相对有效 Cartier 除子（Lean 定理）。切线残式 $-(X-x)^2(X-r)$ 满足 $4y^2(r-x)+\psi_3(x)=0$，故 $y\ne0,12\ne0$ 时拐点切触阶 $3$、非拐点 $2$，直线可除阶序列 $0,1,3$ 或 $0,1,2$（已形式化）。在 $y^2=x^3+1$ 上 $(0,1)$ 给 $0$、$(2,3)$ 给 $144$。非零源于 $h^0(\mathcal L)=3$ 等于 2-射流秩 $3$；$d\ge2$ 时反转。
+
+\subsection{射流与余核机制在 $d\ge2$ 类上的零规则}
+
+下述定理给出 \cite{Birkar2026} 两类机制（\S4.4 余核、\S6.10--\S6.11 射流）在源类上的行为，正是定理~\ref{thm:axioms} 引用的结论。
+
+\begin{theorem}[jet/cokernel 的零规则]\label{thm:jet-coker-zero}
+设 $d\ge2$，$X$ 为 $(1,b)$-极化（$b\ge2$）的 Weierstrass 椭圆 Calabi--Yau，$A=\sigma+b\,\pi^*(-K_B)$，$F$ 任一椭圆纤维。则 $A\cdot F=1$，故对 $m\ge1$ 有 $h^0(F,mA|_F)=m<m+1$（$m$ 阶射流沿纤维方向秩 $m+1$），故 $m$-射流评估 $\Phi\colon H^0(mA)\otimes\OO_X\to J_m(mA)$（$H^0(mA)=H^0(X,mA)$）沿纤维不满射，余核沿纤维正秩，$\Fitt_0(\coker\Phi)=(0)$（零理想，不是除子），Wronskian 在纤维上恒消失。即 \cite{Birkar2026} 的射流与余核机制在源类上恒给出零规则；对照 $D_c$（$c>1/12$）是有效丰盈除子，故 $D_c$ 不是其机制的特例。
+\end{theorem}
+
+\begin{proof}[证明要点]
+由 $\sigma\cdot F=1$ 与投影公式 $\pi^*(-K_B)\cdot F=0$ 得 $A\cdot F=1$。亏格 $1$ 曲线上 $\deg(mA|_F)=m$，Riemann--Roch 给 $\chi=m$，而 $h^1(F,mA|_F)=h^0(F,\omega_F\otimes(mA|_F)^{-1})=0$（$\omega_F\cong\OO_F$，次数 $-m<0$），故 $h^0=m$。沿纤维方向射流由秩 $1$ 的逐层 $\operatorname{Sym}^\ell\Omega^1\otimes L$ 组成，秩为 $r_{1,m}=\binom{1+m}{1}=m+1$。相对射流与纤维限制相容（底拉回函数沿纤维方向为常数），故 $\Phi|_F$ 分解经过 $H^0(F,mA|_F)\otimes\OO_F$（秩 $m$ 平凡源）到沿纤维秩 $m+1$ 的目标：局部矩阵为 $(m+1)$ 行 $m$ 列，任取 $m+1$ 列必有两列相同，全部 $(m+1)$ 阶子式在局部环中即为零，故生成零理想 $(0)$（非空生成元的 $(1)$）；分式域上秩 $\le m$ 使余核沿纤维正秩（一般点维数 $\ge1$）。对任意局部呈现，最大子式在分式域 $k(X)$ 中也为零（像同样落在 $m$ 维基变换的子空间内），由整环局部化单射在 $\OO_{X,x}$ 中也为零，故 $\Fitt_0(\coker\Phi)=(0)$；Wronskian 作为 $(m+1)$ 阶外幂行列式截面同理恒消失。零理想不定义 Cartier 除子，故给零规则。而 $D_c$ 对一切 $c>0$ 有效（数值类 $\sigma+12c\pi^*(-K_B)$），丰盈 $\iff c>1/12\iff36c-3>0$（直和指数 $36c,36c-2,36c-3$ 全正，$D_c|_\sigma\equiv(12c-1)(-K_B)$），此时体积系数正，故 $c>1/12$ 时有效丰盈。
+\end{proof}
+
+\begin{remark}[形式化边界]\label{rem:jet-formal-boundary}
+Lean 已无条件证明其代数部件：主部秩与行列式公式（$r_{d,m},c_{d,m}$ 与 $\det P^m(L)=r_{d,m}L+c_{d,m}K$、$r_{1,m}=m+1$ 及 Wronskian 次数公式 $(m+1)(n+m(g-1))$）；\cite{Birkar2026} \S6.10 蛇引理余核等价与长度相等；$\Fitt_0$ 函子性质、非方反例与 PID Smith 对角化；$A\cdot F=1$ 相交包公式、Aglib Riemann--Roch 次数桥及曲线 2-射流结果。未在概形层完成的是：高维真概形 $X$ 上层 $J_m(mA)$ 的构造与秩；一般椭圆曲线上 Serre 对偶给 $h^1=0$（移植的 Serre 对偶在 $\PP^n$ 上）；整体层 $\Fitt_0=(0)$ 与 Wronskian 截面消失。故 $h^0=m$ 与射流秩由经典 Riemann--Roch 与维数计数证出。
+\end{remark}
+
+\subsection{算例 $y^2=x^3+5$ 与幂次对齐}
+
+\begin{example}[$y^2=x^3+5$]\label{ex:x3p5}
+取 $(f,g)=(0,5)$，则
+\[
+\begin{gathered}
+\DD=675=3^3\cdot5^2,\qquad \det\Phi_{0,5}=675\ (\text{即 }5\times5\text{ Sylvester 行列式}),\\
+\operatorname{SNF}=\operatorname{diag}(1,1,3,15,15).
+\end{gathered}
+\]
+$\Fitt_0$ 在 $\ZZ$ 上为 $(675)$、在 $\QQ$ 上为 $(1)$（矩阵元素生成理想为 $(1)$）。Smith 因子满足 $1\mid1\mid3\mid15\mid15$，有显式幺模整数矩阵 $U,V$（显式右逆证出 $\det U,\det V=\pm1$）使 $U\Phi V=\operatorname{diag}(1,1,3,15,15)$，乘积 $675$ 交叉一致（以上均 Lean 定理）。赋值向量为
+\[
+v_3\text{ 向量 }(0,0,1,1,1),\ \text{和 }3;\qquad v_5\text{ 向量 }(0,0,0,1,1),\ \text{和 }2
+\]
+（$v_3(675)=3$、$v_5(675)=2$）。由 $\|\Phi_{f,g}\|_F^2=29+5f^2+2g^2$ 得 $\|\Phi\|_F^2=79$ 与
+\[
+h_\infty=\tfrac12\log79\approx2.1847239 .
+\]
+取价格损失 $\mathrm{diagLoss}(w,a,\lambda)=w\log q-w\log\sum_{j=1}^q e^{-\lambda a_j/w}$（本例 $w=1,q=5$ 为分量数，$a^{(p)}_j=v_p(d_j)\log p$），记 $\mathrm{loss}_p(\lambda)=\mathrm{diagLoss}(1,a^{(p)},\lambda)$，则两位置损失有闭式 $\log5-\log(2+3\cdot3^{-\lambda})$ 与 $\log5-\log(3+2\cdot5^{-\lambda})$，总损失在 $\lambda=0.5,1,2$ 处与 $\lambda h_\infty$ 对照为：
+\[
+\begin{array}{c|ccc}
+\lambda & 0.5 & 1 & 2\\\hline
+\text{损失} & 0.54237132208 & 0.89648810458 & 1.24664836750\\
+\lambda h_\infty & 1.0923619 & 2.1847239 & 4.3694478
+\end{array}
+\]
+由 $\partial_\lambda\mathrm{diagLoss}|_{\lambda=0}=(\sum_j a_j)/q$ 得损失导数 $\frac{3\log3+2\log5}{5}=\frac15\log675\approx1.30294253817$；锐化高度为 $\frac12\log(79/5)\approx1.38000497$（满足 $\frac15\log675<\frac12\log(79/5)<\frac12\log79$）。Jensen 上界给 $\mathrm{loss}_3+\mathrm{loss}_5\le\frac{\lambda}{5}\log675$；$\mathrm{diagLoss}$ 同时比较不等式 $\sum_{p\in S}\mathrm{loss}_p(\lambda)\le\lambda h_{\mathrm{sh}}$（$h_{\mathrm{sh}}=\log\|\Phi\|_F-\frac12\log5$）对一切 $\DD\ne0,\lambda>0$ 已由 Lean 证出。
+
+\textbf{$h_\infty$ 与锐化高度不可混用。}$h_\infty=\frac12\log79$ 与锐化高度 $\frac12\log(79/5)$ 相差 $\frac12\log q=\frac12\log5\approx0.8047189562$：前者是阿基米德范数高度（有限形式乘积公式 $\sum_v(P_v-H)+t h_\infty\ge0$ 中的高度，无 $-\frac12\log q$ 扣项），后者才是 $\mathrm{diagLoss}$ 同时比较不等式中的归一化高度。上表把 $\lambda h_\infty$ 与损失并列虽满足宽松不等号，但它不是同时比较定理的右端；把 $h_{\mathrm{sh}}$ 代入范数高度接口也会丢掉 $\frac12\log5$。故二者不可混用。
+\end{example}
+
+\begin{remark}[算例的形式化口径]\label{rem:x3p5-formal-status}
+例~\ref{ex:x3p5} 中整数因子分解、行列式、$\Fitt_0$、显式 $U,V$ 与 SNF、赋值向量与和、范数平方与 $h_\infty=\frac12\log79$、坏素位置集 $s=\{\mathfrak p_3,\mathfrak p_5\}$ 上的乘积公式不等式及 $\mathrm{diagLoss}$ 的导数/Jensen 公式均为 Lean 定理；各十进制小数是超越表达式的数值近似。外部 \cite{ATG} Corollary~5.9 与 \cite{SimAdelic} Theorem~1.3 未形式化（见 \cite{OpenAIMath} 与 \S\ref{sec:arithmetic}），只进入定理~\ref{thm:spine-ineq} 的条件通道，本节结论不依赖它们。
+\end{remark}
+
+\begin{remark}[$\operatorname{disc}_x$ 的幂与 $\DD$ 的幂对齐]\label{rem:delta-power-spine}
+在 $\QQ[a,b]$（或可逆化 $2,n$）上，$\operatorname{disc}_x(\psi_n)$ 是 $\DD^{e_n}$ 的非零常数倍，故对任意赋值 $v$ 与加权阶 $w$ 有 $v(\operatorname{disc}_x\psi_n)=e_n v(\DD)$、$w(\operatorname{disc}_x\psi_n)=e_n w(\DD)$，除子为 $e_n\operatorname{div}(\DD)$：幂次（$2,22,92,260$）放大而支集始终是 $\{\DD=0\}$。Sylvester 余核则给出一次幂 $\det\Phi=\DD$、$\Fitt_0=(\DD)$，且 $v_p(\det\Phi)=\sum_j v_p(d_j)$、$w(\det\Phi)=w(\DD)$：阈值分母 $w(\DD)$ 与行列式阶是同一个数，正是 (1) 与 (2) “同一个数”在曲线层的体现（定理~\ref{thm:spine-one}，同时提示取 $\psi_n$ 判别式会把边界倍率放大 $e_n$ 倍）。相对地算术侧面只给单向界（定理~\ref{thm:spine-ineq}）：碰撞族上 $180m+150=(5/2)(72m+60)$，给出 $1/(180m+150)=\frac25\cdot\frac1{72m+60}<\frac1{72m+60}$ 的 $5/2$ 松弛而非恒等（比值恒等式亦已形式化）。
+\end{remark}
+
+各代数结论与算例在 Lean 中的模块对应见附录~\ref{app:audit}。形式化对应见附录 A。
