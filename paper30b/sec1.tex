@@ -1,0 +1,103 @@
+% =====================================================================
+%  §设定与规则（sec:setup, sec:axioms）
+% =====================================================================
+
+\section{设定：Weierstrass 椭圆 Calabi--Yau 与判别式}
+\label{sec:setup}
+
+本节服务于判别式几何侧面的规则化定位：把 $\DD=4f^3+27g^2$ 固定为底上线束 $L^{12}$ 的截面、把拉回 $\pi^*\DD$ 固定为总空间上的除子，给出源类、丰盈阈值与体积归一化，并严格区分椭圆纤维化的几何底 $B$ 与参数基 $S$。
+
+\begin{definition}[最短 Weierstrass 数据与源类]\label{def:ws}
+设 $B$ 为特征 $0$ 域上维数 $d-1$（$d\ge2$）的光滑射影 Fano 簇，$L:=\omega_B^{-1}\cong\OO_B(-K_B)$ 丰盈。取 $f\in H^0(B,L^4)$、$g\in H^0(B,L^6)$（$(f,g)\neq(0,0)$）与 $\DD:=4f^3+27g^2\in H^0(B,L^{12})$，要求 $\DD\not\equiv0$。记 $P_B:=\PP(\OO_B\oplus L^2\oplus L^3)$（坐标 $[x:y:z]$），$X\subset P_B$ 为 $y^2z=x^3+fxz^2+gz^3$ 截出的闭子概形，$\pi\colon X\to B$ 为投影，$\sigma\subset X$ 为零截面 $[0:1:0]$（局部 $x=z=0$，有效 Cartier 除子）。称 $X$ 为\textbf{最短 Weierstrass 椭圆 Calabi--Yau $d$-重}，若 $X$ 为 klt 且短数据 $(4,6)$-\textbf{极小}：每个高度 $1$ 素点 $P\subset B$ 处 $\neg(\ord_P f\ge4\ \text{且}\ \ord_P g\ge6)$。这类带标记模型（边界 $B_{\mathrm{bdry}}=0$）组成源类 $\mathfrak F_{\mathrm{ell}}$。对整数 $b\ge2$，满足 $A\sim_{\QQ}\sigma+b\,\pi^*(-K_B)$ 的极化子类记为 $(1,b)$-极化类 $\mathfrak F_{\mathrm{ell}}^{b}$（$B=\PP^2$ 上 $b\ge2$ 足够；一般 del Pezzo 底若只用 $(-K_B)\cdot C\ge1$ 则取 $b\ge3$）。
+\end{definition}
+
+在 $z\neq0$ 卡上方程化为局部 $y^2=x^3+fx+g$（见 \cite{KatzMazur}）。$B=\PP^2$（$d=3$）时 $L=\OO(3)$，$f,g,\DD$ 次数为 $12,18,36$，参数与目标维数为 $91+190=281$ 与 $703$。零截面在每条纤维上光滑：$W=z-fxz^2-gz^3-x^3$ 在 $(0,0)$ 处 $W=0,\partial_zW=1\neq0$（任意交换环已证）。源类须要求全空间 klt，因余维 $1$ 极小不排除高余维非 klt 中心（\S\ref{sec:threshold}）。纤维 $F$ 有 $\sigma\cdot F=1,\pi^*(-K_B)\cdot F=0$，故 $A\cdot F=1$。分清 $\pi^*\DD$ 两读法：线束类为 $[\pi^*\div\DD]=12\pi^*(-K_B)$；有效除子沿底素除子 $P$ 的重数由 $\ord_P\DD$ 定（$II^*$ 处为 $10$），算体积用前者，谈边界用后者。
+
+\begin{proposition}[丰盈判据]\label{prop:ample}
+设 $\pi\colon X\to B$ 如定义~\ref{def:ws}（$\dim B\ge1$，$X$ 射影），$c\in\QQ_{>0}$。则 $D_c=\sigma+c\,\pi^*\div\DD$ 为 $\QQ$-Cartier 除子，$D_c|_\sigma\equiv(12c-1)(-K_B)$、$D_c\cdot F=1$，且 $D_c$ 丰盈当且仅当 $c>1/12$（等价于 $36c-3>0$）；写 $c=p/k$（$k,p\in\ZZ_{>0}$）时等价于 $k<12p$。
+\end{proposition}
+
+\begin{proof}[证明要点]
+由 $\OO_X(\sigma)|_\sigma\cong\omega_B=L^{-1}$（命题~\ref{prop:structural}）与 $L^{12}$ 限制得 $D_c|_\sigma\equiv(12c-1)(-K_B)$；必要性由丰盈限制到 $\sigma\cong B$（$\dim B\ge1$）立得 $12c-1>0$。充分性设 $c=p/k>1/12$：由 $3\sigma\sim\OO_{P_B}(1)|_X$，$3kD_c$ 对应 $\mathcal N:=\OO_{P_B}(k)\otimes\varpi^*L^{36p}$（$\varpi\colon P_B\to B$）限制到 $X$ 的线束。它相对 $\varpi$ 丰盈、高阶直像消失（$k>0$），推前 $\varpi_*\mathcal N=\bigoplus_{b+j\le k}L^{36p-2b-3j}$ 的最小指数 $36p-3k=3k(12c-1)>0$，故推前为丰盈向量束；按射影丛推前判据（\cite{Stacks}）$\mathcal N$ 在 $P_B$ 丰盈，限制即得 $3kD_c$ 丰盈。$k<12p$ 由 $k>0$ 立得。形式化证出的是有理不等式与缩放判据，非概形丰盈谓词。
+\end{proof}
+
+\begin{proposition}[体积公式]\label{prop:volume}
+在定义~\ref{def:ws} 下，任意 $c\in\QQ_{>0}$ 有 $\pi_*(D_c^d)=((12c)^d-(12c-1)^d)L^{d-1}$；当 $c>1/12$ 时
+\begin{equation}\label{eq:vol-Dc}
+\vol(D_c)=D_c^{\,d}=\bigl((12c)^d-(12c-1)^d\bigr)\,(-K_B)^{d-1},
+\end{equation}
+其中 $(-K_B)^{d-1}$ 指顶维交数 $\int_B L^{d-1}$（$d=2,B=\PP^1$ 时为 $\deg L=2$ 而非 $\int K_{\PP^1}=-2$）。
+\end{proposition}
+
+\begin{proof}[证明要点]
+由 $H=\pi^*L$ 满足 $H^d=0$ 与 $[\sigma]|_\sigma=-L$，投影公式给出 $\pi_*([\sigma]^{d-k}H^k)$ 为 $(-1)^{d-1-k}L^{d-1}$。二项和恒等式 $\sum_{k<d}\binom{d}{k}(12c)^k(-1)^{d-1-k}=(12c)^d-(12c-1)^d$ 及 $c>1/12$ 时系数正性已在形式化中证出，几何识别属经典相交论。丰盈时体积等于自交数得~\eqref{eq:vol-Dc}。因 $K_X\equiv0$，体积多项式为 $\sigma'(t)=t^d\vol(D_c)$，故须固定交数 $(-K_B)^{d-1}$ 才与个别族无关。
+\end{proof}
+
+\begin{example}[$d=3,B=\PP^2$ 与 del Pezzo 取值]\label{ex:vol}
+此时 $(-K_B)^2=9$：
+\begin{equation}\label{eq:D3-expand}
+D_c^3=9\bigl((12c)^3-(12c-1)^3\bigr)=9(432c^2-36c+1)=9-324c+3888c^2 .
+\end{equation}
+$c=1/4$ 得 $(27-8)\cdot9=171$，$c=1/6$ 得 $(8-1)\cdot9=63$。但 $432c^2-36c+1=432(c-\frac1{24})^2+\frac14$ 对一切实数 $c$ 为正（$c=1/12$ 时 $D_c^3=9$ 仍正），$d=2$ 系数正也只等价于 $k<24$：体积系数为正不刻画丰盈。$10$ 个光滑 del Pezzo 族按 $K_B^2=[9,8,8,7,6,5,4,3,2,1]$（$8$ 含 $\PP^1\times\PP^1$ 与一点吹起两族）在 $c=1/4$ 的体积依次为 $171,152,152,133,114,95,76,57,38,19$（各为 $19K_B^2$），其有理等式与数值包字段已形式化（几何分类仅作背景）。
+\end{example}
+
+\textbf{参数基 $S$ 与几何底 $B$ 的区分。}在 \cite{Birkar2026} 中，参数基 $S$（约化、局部 Noether、特征 $0$）上的族几何纤维 $X_{\bar s}$ 是维数 $d$ 的 CY，而 $B$ 是 $X_s$ 内部椭圆纤维化 $\pi_s\colon X_s\to B_s$（纤维维数 $1$）的底。$\pi^*\DD$ 含整条椭圆纤维只说明它不相对 $\pi\colon X\to B$ 为相对除子，不碍其相对 $S$ 合法（$\DD_s\not\equiv0$ 平坦族上相对 $S$ 余维 $1$ 且无竖直族分量）；基变换一律指 $T\to S$。同名去冲突：$\sigma'$ 是体积多项式（非零截面 $\sigma$），边界写 $B_{\mathrm{bdry}}$（非底 $B$）。形式化对应见附录 A。
+
+\section{规则与三条公理}
+\label{sec:axioms}
+
+本节服务于规则的合法性：给出截面--判别式规则、整数组装与 A1、A2、A3，并划清受限与字面量词的界限，区分已形式化部分与外部定理依赖。
+
+按 \cite{Birkar2026} \S3.1，取对基变换封闭的子函子 $\mathfrak F\subseteq\mathfrak F_{\mathrm{slc}}(d,\Phi_c,\Gamma,\sigma_{\mathrm{vol}})$（约化局部 Noether 特征 $0$ 基，$\Phi_c=c\ZZ_{\ge0}$，$\sigma_{\mathrm{vol}}$ 为体积多项式参数），固定与族无关的 $\Xi'=(d,\Phi_{c'},\Gamma',\sigma')$（$c'>0,c/c'\in\ZZ_{\ge0}$，$\Gamma'\subset\QQ_{>0}$ 有限，$\sigma'\in\QQ[t]$）与 $\mathfrak S_{\Xi'}=\mathfrak S_{\mathrm{slc}}(d,\Phi_{c'},\Gamma',\sigma')$。\textbf{函子除子规则} $\mathfrak R$ 给每族 $(X,B_{\mathrm{bdry}}),A\to S\in\mathfrak F(S)$ 赋 $X$ 上有效相对除子 $D_{\mathfrak R}=c'N_{\mathfrak R}\ge0$：（A1）$N_{\mathfrak R}$ 为相对 Mumford 除子且族属于 $\mathfrak S_{\Xi'}(S)$；（A2）族同构保持所赋除子；（A3）对每个 $T\to S$ 有 $D_{\mathfrak R}(X_T)=(D_{\mathfrak R}(X))_T$（divisorial pullback）。它给出自然变换与粗模空间态射（已形式化）。
+
+\begin{definition}[截面--判别式规则与整数版]\label{def:rule}
+令 $D_c(X):=\sigma+c\,\pi^*\div\DD$（简写 $\sigma+c\,\pi^*\DD$），$D_{k,p}:=k\sigma+p\,\pi^*\div\DD$（$k,p\in\ZZ_{\ge0}$）。当 $k\ge1,c=p/k$ 时取 $c'=1/k$，则 $D_c=c'D_{k,p}=\frac1kD_{k,p}$ 且 $c/c'=p\in\ZZ_{\ge0}$；整除子对象只放 $D_{k,p}$，$1/k$ 外置。
+\end{definition}
+
+有效性：$\sigma$ 与 $\pi^*\div\DD$（线束 $L^{12}$）均有效 Cartier，局部和由正则元乘积生成，故 $D_{k,p}$ 有效 Cartier、$D_c$ 有效 $\QQ$-Cartier。形式化已无条件证出零截面秩一与相对有效 Cartier（输入已消去）、万能 $Z(\DD)$ 在 $\Spec\ZZ$ 上的相对有效 Cartier，以及沿系数点 $(f_R,g_R)$ 拉回理想为 $(4f_R^3+27g_R^2)$。模型环境为曲线或高维仿射拉回，目标谓词只编码除子同构。
+
+\begin{lemma}[同一环境上的整数组装]\label{lem:assembly}
+设 $q\colon X\to S$ 任意（不假设 $X/S$ 平坦），$i_1,i_2$ 为同一环境 $X$ 上各自相对 $q$ 有效 Cartier 的闭浸入。则对任意 $k,p\in\ZZ_{\ge0}$，$I_1^kI_2^p$ 的闭子概形相对 $q$ 仍有效 Cartier；$k\sigma+p\,\pi^*\div\DD$ 由此在同一环境实现，无需外部环境或和式的平坦性输入。
+\end{lemma}
+
+\begin{proof}[证明要点]
+正则元乘积幂保持局部秩一（$0$ 次幂对应空子概形）。仿射局部对 $(a),J$（$a$ 正则）有正合列 $0\to A/J\xrightarrow{\cdot a}A/(aJ)\to A/(a)\to0$；两端对底环 $R$ 平坦且 $\mathrm{Tor}_1^R(A/(a),-)=0$，基变换后仍正合且中间项平坦，粘合即得和式平坦（平坦字段由内证出而非外加）。已证为无外部平坦参数的和、幂定理及共同环境实例。
+\end{proof}
+
+\begin{theorem}[A1：目标归属的数值与网格部分]\label{thm:A1}
+设 $k,p\in\ZZ_{>0}$，$c=p/k$，$c'=1/k$。则（一）$[D_c]\equiv[\sigma]+12c\,\pi^*(-K_B)=[\sigma]+12c\,\pi^*L$，且 $c'>0,c/c'=p\in\ZZ_{\ge0}$。（二）$B_{\mathrm{bdry}}=0$ 时 $D_c$ 系数在 $\Phi_{1/k}=\{n/k:n\in\ZZ_{\ge0}\}$ 内：$0,1,cm$（$m\in\ZZ_{\ge0}$）属于它，$\Phi_c\subseteq\Phi_{1/k}$，$m'+b'(n'c)$ 亦属之。（三）$c>1/12\iff36c-3>0\iff k<12p$；$c=1/k$ 时化为 $k<12$ 而非 $k<36$，此时体积系数 $v_{d,c}=(12c)^d-(12c-1)^d$ 为正，配合固定正交数 $L_{\mathrm{pow}}$ 给出有限正体积集 $\Gamma'=\{v_{d,c}L_{\mathrm{pow}}\}$ 与 $d$ 次多项式 $\sigma'=v_{d,c}L_{\mathrm{pow}}t^d$。
+\end{theorem}
+
+\begin{proof}[证明要点]
+（一）由 $\OO_B(\div\DD)\cong L^{12}$ 得。（二）取指标 $0,k,pm,np,m'k+b'n'p$（$k>0$）。（三）交叉相乘得 $k<12p$；$12/k-1>0$ 时正数幂严格递增，乘正数 $L_{\mathrm{pow}}$ 后首项非零故次数 $d$。这些有理式与网格、数值包字段均已无条件形式化。
+\end{proof}
+
+完整 A1 还须相对 Mumford 除子（\cite{KollarModuli}）、纤维 slc 与族局部稳定（小 $t$ klt 窗口 $0<t<\min(1,\delta_3/c)$，\S\ref{sec:threshold}），后者依赖 \cite[Definition--Theorem~4.7]{KollarModuli}（未形式化）；$\Phi_{c'}$ 原文约束边界系数。
+
+\begin{theorem}[A2：同构不变性]\label{thm:A2}
+设 $2,3$ 可逆（特征 $0$ 满足），$u$ 为单位。设同构 $\varphi$ 与底、$\pi,\sigma$ 及极化相容，局部为 $x\mapsto u^2x+r$、$y\mapsto u^3y+u^2sx+t$（源坐标 $(x,y)$ 映为目标坐标 $(x',y')$）。若保持短式形状到 $y'^2=x'^3+f'x'+g'$，则 $r=s=t=0$，且 $f\mapsto u^4f$、$g\mapsto u^6g$、$\DD\mapsto u^{12}\DD$（目标系数 $f'=u^4f$ 等），从而 $\varphi^*D_c(X')=D_c(X)$（整数版同理）。
+\end{theorem}
+
+\begin{proof}[证明要点]
+在 $A=R[x,y]/(y^2-x^3-fx-g)$ 中化简 $F=y'^2-x'^3-f'x'-g'$：余式中 $x^2,xy,y$ 系数（不含 $f',g'$）为 $u^4(s^2-3r),2u^5s,2u^3t$。由 $1,x,x^2,y,xy$ 无关及 $u,2,3$ 可逆，$F\equiv0$ 先迫使 $r=s=t=0$，此时 $x$ 与常数项方程化为 $u^6f-u^2f'=0$、$u^6g-g'=0$，得 $f'=u^4f,g'=u^6g$ 与 $\DD'=u^{12}\DD$。因 $u^{12}$ 为单位，$\div(\DD')=\div(\DD)$。特征 $3$ 下 $x\mapsto x+r$、特征 $2$ 下 $y\mapsto y+t$ 表明 $2,3$ 可逆不可省。标度恒等式与主理想不变已形式化；无标记 A2 依赖去标记（\S\ref{sec:demark}）。
+\end{proof}
+
+\begin{theorem}[A3：受限量词版本]\label{thm:A3}
+设 $\mathcal X\to S$ 为 $\mathfrak F_{\mathrm{ell}}$ 上平坦带标记族。对 $g\colon T\to S$（$T$ 约化局部 Noether），\textbf{仅当} $\mathcal X_T=\mathcal X\times_S T\in\mathfrak F_{\mathrm{ell}}$ 时，$D_c(\mathcal X_T)=(D_c(\mathcal X))_T=g_{\mathcal X}^*D_c(\mathcal X)$（右端 divisorial pullback；整数版同式）。
+\end{theorem}
+
+\begin{proof}[证明要点]
+截面与纤维积、判别式与环映射、理想拉回与求和均交换，得等式。形式化中仿射形式类模型对一切环映射给严格等式，概形与共同环境规则给典范除子同构及自然变换（非 $\operatorname{MCl}$ 等式）。它弱于字面的对每个 $T\to S$：$\mathfrak F_{\mathrm{ell}}$ 不是拉回封闭子函子。
+\end{proof}
+
+\begin{remark}[字面量词为何不可行及何处恢复]\label{rem:restricted}
+原因有二。（i）\textbf{klt 对特殊化不封闭}：klt/slc 在平坦族中是开轨迹（\cite{KollarModuli}），特殊化使拉回族退出源类；Cartier 理想拉回公式常仍成立，失效的是字面 A3 的源定义域。（ii）\textbf{余维 $2$ 的 $(4,6)$ 失效}：取 $f=0,g_m=s^5t^5(s+t^m)$（$m\ge1$）于 $\Spec\QQ[s,t]$，$\DD_m=27g_m^2$。沿 $s=0,t=0,s+t^m=0$ 三条余维 $1$ 分支 $\ord g_m$ 为 $5,5,1$、$\ord\DD_m$ 为 $10,10,2$，且无非单位 $p$ 使 $p^6\mid g_m$（高度 $1$ 素理想全极小）；但在高度 $2$ 的原点理想 $\mathfrak m=(s,t)$ 处 $g_m\in\mathfrak m^{11}\setminus\mathfrak m^{12}$，全一元权下 $\ord f=\infty\ge4,\ord g_m=11\ge6$，极小性失效（$\ord\DD_m=22$）。一般 $r\ge2,m\ge r-1$ 的 $r$ 重 $II^*$ 族 $g_{r,m}=(\prod_{i=1}^rb_i^5)(\prod_{i=1}^{r-1}b_i+b_r^m)$ 在坐标超平面阶为 $5$，在原点 $\ord g=6r-1\ge11,\ord f=\infty$（均已形式化，Lean 中以带顶赋值 $\top$ 记无穷阶）。故余维 $1$ 判据挡不住闭中心退化，字面 A3 在一般 $\mathfrak F_{\mathrm{ell}}$ 上失效。
+
+恢复须限制到基变换封闭的开子函子。由无特征限制的多变元 Hasse 导数与射影投影真性把非极小闭轨迹投为底上闭集，其补集给出 Zariski 开的 \texttt{minOpens46}（前像相容、基变换封闭、非空已证）。它与输入 klt 开集及 $D(\DD)$ 交成 $U$ 后，任意 $T\to S$ 拉回点仍在 $U$ 与极小开轨迹内且判别式为单位，即该 klt 极小开子基上字面 A3 闭包成立；限制规则在 $U$ 内对一切 $T\to S$ 满足模型内基变换（除子同构）与自然变换。在 $\Spec\ZZ[1/6][f,g]$ 上，$I_0\cup I_1$ 轨迹 $D(f)\cup D(g)$ 等于 $(fs^4+t^4,gs^6+t^6)$ 的上述极小开轨迹（已证），且限制规则给出自然变换与基变换；纤维仅 $I_0$（差异 $\top$）或节点 $I_1$（差异 $0$），$\sigma$ 光滑远离节点，而 $0\le t<1$ 时 $1-t>0$、$0<t<\min(1,1/c)$ 时 $1-tc>0$（$c>1/12$ 非空，$1\le k<12$ 网格上 $\min=1$）等逐纤维 slc 判据已证。未闭合：高维 klt 开性、\cite[Definition--Theorem~4.7]{KollarModuli} 与 $\operatorname{MCl}$ 等式。
+\end{remark}
+
+\begin{remark}[与射流／余核机制的关系]\label{rem:jet-coker}
+与 \cite{Birkar2026} 的余核机制（\S4.4）虽在曲线层同源（$\Fitt_0(\coker\Phi)=(\DD)$，定理~\ref{thm:spine-one}），但在 $d\ge2$、$(1,b)$-极化（$b\ge2$）类上因 $A\cdot F=1$ 的沿纤维秩障碍使射流与余核机制恒给零规则（定理~\ref{thm:jet-coker-zero}），故 $D_c$ 非其特例。
+\end{remark}
+
+形式化对应见附录 A。
