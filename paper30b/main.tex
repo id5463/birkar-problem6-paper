@@ -1,0 +1,74 @@
+% =====================================================================
+%  paper30b —— Weierstrass 椭圆 Calabi--Yau 上的截面--判别式除子规则
+%  主线版重写稿（三面孔 + 四条主线定理 + 55 个结果型模块进正文）
+%  编译：cd paper30b; xelatex main.tex （两遍）
+% =====================================================================
+\documentclass[11pt]{ctexart}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\usepackage{microtype}
+
+\hypersetup{
+  unicode=true,
+  pdftitle={判别式的三个侧面：Weierstrass 椭圆 Calabi-Yau 上的截面-判别式除子规则、阈值与算术张量界},
+  pdfauthor={2026}
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{proposition}[theorem]{命题}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{定义}
+\newtheorem{example}[theorem]{例}
+\newtheorem{problem}[theorem]{问题}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注记}
+\newtheorem*{externaltheorem}{外部事实}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Fitt}{Fitt}
+\DeclareMathOperator{\lct}{lct}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\mult}{mult}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\coker}{coker}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\NS}{NS}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\sO}{\sigma}
+\newcommand{\DD}{\Delta}
+
+\begin{document}
+\setlength{\emergencystretch}{2.5em}
+
+\title{判别式的三个侧面\\
+\large Weierstrass 椭圆 Calabi--Yau 上的截面--判别式除子规则、阈值与算术张量界}
+\author{工作稿}
+\date{2026 年 12 月}
+
+\maketitle
+
+\input{sec0}
+
+\input{sec1}
+\input{sec2}
+\input{sec3}
+\input{sec4}
+\input{sec5}
+\input{sec6}
+\input{sec7}
+\input{appendixA}
+
+\input{refs}
+
+\end{document}
