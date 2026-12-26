@@ -1,0 +1,166 @@
+% =====================================================================
+%  几何侧面的取值：阈值、碰撞与反例
+% =====================================================================
+\section{几何侧面的取值：阈值、碰撞与反例}
+\label{sec:threshold}
+
+在判别式 $\DD=4f^3+27g^2$ 的三个侧面中，几何侧面是拉回判别除子 $\pi^*\DD\subset X$ 以及配对 $(X,t\,\pi^*\DD)$ 与规则 $D_c=\sigma+c\,\pi^*\DD$。本节给出它在极小 Kodaira 纤维与余维 $2$ 碰撞中心上的精确阈值，并计算 del Pezzo 底上的体积，标出小参数窗口与一致阈值的天花板。
+
+\subsection{加权赋值与阈值公式}
+
+设局部坐标上的正整数权为 $w=(w_1,\dots,w_n)$，$E_w$ 为相应加权吹起的例外除子。对非零多项式 $r$，记 $w(r)$ 为各非零单项加权次数的最小值（零元阶为 $\infty$，形式化中取 $\mathbb N\cup\{\infty\}$ 值），满足 $w(rs)=w(r)+w(s)$ 与 $w(r+s)\ge\min(w(r),w(s))$。设 $X$ 局部由光滑环境中方程 $F=0$ 给出，且模型处 $K_X\sim0$、边界 $B_{\mathrm{bdry}}=0$（见 \S\ref{sec:setup}），记
+\[
+A(w)=\sum_i w_i-w(F),\qquad w(\DD)=\text{判别式拉回后的加权阶}.
+\]
+这里 $A(w)$ 是 Reid 对数差异（等于 $1+a(E_w,X)$，原始 $K$-差异 $a(E_w,X)=A(w)-1$）：原始约定下 klt/lc 为 $a>-1$/$a\ge-1$，等价于下述对数差异 $>0$/$\ge0$。由定理~\ref{thm:spine-one}，$w(\DD)=w(\det\Phi)$，几何阈值分母与代数行列式的阶是同一个数。
+
+\begin{proposition}[加权阈值公式]\label{prop:weighted-threshold}
+设 $w(\DD)>0$，则 $(X,t\,\pi^*\DD)$ 沿 $E_w$ 的对数差异为 $A(w)-t\,w(\DD)$；沿此赋值 klt 当且仅当 $t<A(w)/w(\DD)$，lc 当且仅当 $t\le A(w)/w(\DD)$，阈值即 $A(w)/w(\DD)$。一般 $\lct(X,\pi^*\DD)$ 是所有权比值的取下确界，单个权给出上界。对 $D_c$ 判别式系数换成 $tc$，零截面在相交中心另给 $t<1$。
+\end{proposition}
+
+\begin{proof}[证明要点]
+加权吹起卡上 Jacobian 权为 $\sum_i w_i$，严格变换方程提出 $s^{w(F)}$ 后相对差异为 $\sum_i w_i-w(F)=A(w)$；边界贡献 $t\,w(\DD)$，故差异为 $A(w)-t\,w(\DD)$，零点在 $A(w)/w(\DD)$。换 $t$ 为 $tc$ 得 $D_c$ 判别式部分，$\sigma$ 光滑横截给出 $t<1$。
+\end{proof}
+
+\subsection{十个 Kodaira 纤维类的精确阈值}
+
+设 $(f,g)$ 在底参数 $\tau$ 处满足 $(4,6)$ 极小性 $\neg(4\le\ord_\tau f\ \text{且}\ 6\le\ord_\tau g)$。记 $\operatorname{ord}_F\DD=\ord_\tau\DD(\tau)$，纤维 lct（$\lct(F)$，形式化表中的纤维 lct 数值字段）为参数除子 $\div(\pi^*\tau)$ 在局部模型上的阈值。因 $\pi^*\DD$ 局部主等价于 $(\pi^*\tau)^{\operatorname{ord}_F\DD}$，由主除子整数倍的缩放律，纤维方向的 $\delta$-lct 为 $\lct(F)/\operatorname{ord}_F\DD$（表~\ref{tab:kodaira}）。
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{@{}llccc@{}}
+\toprule
+纤维类型 & 奇异性 & $\operatorname{ord}_F\DD$ & 纤维 lct（$\lct(F)$） & $\delta$-lct \\
+\midrule
+$I_0$ & 光滑 & $0$ & $1$ & 不参与（不奇异） \\
+$I_n$（$n\ge1$） & 奇异 & $n$ & $1$ & $1/n$ \\
+$II$ & 奇异 & $2$ & $5/6$ & $5/12$ \\
+$III$ & 奇异 & $3$ & $3/4$ & $1/4$ \\
+$IV$ & 奇异 & $4$ & $2/3$ & $1/6$ \\
+$I_0^*$ & 奇异 & $6$ & $1/2$ & $1/12$ \\
+$I_n^*$（$n\ge1$） & 奇异 & $n+6$ & $1/2$ & $\dfrac{1/2}{n+6}$ \\
+$IV^*$ & 奇异 & $8$ & $1/3$ & $1/24$ \\
+$III^*$ & 奇异 & $9$ & $1/4$ & $1/36$ \\
+$II^*$ & 奇异 & $10$ & $1/6$ & $1/60$ \\
+\bottomrule
+\end{tabular}
+\caption{十个 Kodaira 纤维类的判别式阶、纤维 lct 与 $\delta$-lct（极小 Weierstrass 模型）。}
+\label{tab:kodaira}
+\end{table}
+
+\begin{theorem}[十个 Kodaira 类的精确阈值]\label{thm:B-kodaira}
+表~\ref{tab:kodaira} 精确成立：(i) 九个奇异类的 $\operatorname{ord}_F\DD$、纤维 lct 与 $\delta$-lct 如表所示，差异多项式 $\lct(F)-t\cdot\operatorname{ord}_F\DD$ 在 $t=\delta\text{-}\lct$ 处为零；(ii) $n\le24$ 的 $I_n$（$n\ge1$）与 $n\le18$ 的 $I_n^*$（$n\ge1$）（连同其余七个固定奇异类，即一切 $\operatorname{ord}_F\DD\le24$ 的奇异类）恒有 $\delta\text{-}\lct\ge1/60$，等号在 $II^*$ 取到（且在此范围内仅由 $II^*$ 取得）；(iii) $I_0$ 的 $\operatorname{ord}\DD=0$、lct 为 $1$ 且不奇异，差异多项式恒为 $1$，是光滑纤维不参与比值。
+\end{theorem}
+
+\begin{proof}[证明要点]
+$II$ 尖点 $y^2-x^3$ 三次点吹起的拉回重数为 $2,3,6$，差异 $2-2s,3-3s,5-6s$ 加严格变换 $1-s$ 后全正 $\iff s<5/6$；$III$ 在 $A_1$ 解消卡上切结 $u(v^2-u)$ 两次吹起差异 $2-2s,3-4s$ 给 lct $3/4$；$IV$ 在 $A_2$ 卡上三重点一次吹起差异 $2-3s$ 给 lct $2/3$。$I_n$ 为约化法交叉链纤维（$I_1$ 结点一次吹起差异 $2-2s$），lct 为 $1$。带星号型由准齐次权给出：$I_0^*$ 权 $(2,3,2)$、方程次数 $6$，差异 $1-2s$ 给 lct $1/2$；$IV^*,III^*,II^*$ 取权 $(4,6,3),(6,9,4),(10,15,6)$（次数 $12,18,30$），差异 $1-3s,1-4s,1-6s$ 给 lct $1/3,1/4,1/6$。除以 $\operatorname{ord}_F\DD$（$I_0^*$ 为 $6$、$I_n^*$ 为 $n+6$、其余为 $8,9,10$）即得表中 $\delta$-lct。下界：七个固定奇异类值 $5/12,1/4,1/6,1/12,1/24,1/36,1/60$ 均 $\ge1/60$；$1\le n\le24$ 时 $1/n\ge1/24>1/60$，$1\le n\le18$ 时 $(1/2)/(n+6)\ge1/48>1/60$。$II^*$ 为 $(1/6)/10=1/60$；$I_n$ 等号需 $n=60>24$，$I_n^*$ 等号需 $n+6=30>24$，故 $\operatorname{ord}_F\DD\le24$ 内等号仅由 $II^*$ 取得。
+\end{proof}
+
+\begin{remark}[形式化强度说明]\label{rem:kodaira-formal-scope}
+Lean 对十类各证一条已审计声明：给出 $\operatorname{ord}\DD$、纤维 lct、$\delta$-lct、差异多项式零点与 $1/60$ 下界（$I_n,I_n^*$ 以 $n\le24,n\le18$ 为假设）；对 $I_0$ 只证 $\operatorname{ord}\DD=0$、lct 为 $1$、不奇异。吹起公式支撑上述 lct 值来源，但纤维 lct 作为字段直接定义，全局几何 lct 下确界等同（如一般 $I_n^*$）属经典 Kodaira 输入而未在 Lean 重证。
+\end{remark}
+
+\subsection{余维 $2$ 的 $(4,6)$ 碰撞：精确上界与反例}
+
+在 $B=\PP^2$ 的卡 $\mathbb A^2_{s,t}=\Spec\QQ[s,t]$ 上取一族
+\[
+\begin{gathered}
+f=0,\qquad g_m=s^5t^5(s+t^m)\quad(m\ge1),\\
+\DD_m=27g_m^2=27s^{10}t^{10}(s+t^m)^2 .
+\end{gathered}
+\]
+其 $g$ 总次数为 $\deg g_m=10+m$，总空间局部方程为 $F_m=y^2-x^3-g_m$。
+
+\begin{proposition}[余维 $2$ 失效且无余维 $1$ 见证]\label{prop:codim2}
+设 $m\ge1$，$R=\QQ[s,t]$，$\mathfrak m=(s,t)$。则 $\mathfrak m$ 素（极大）、Krull 高为 $2$；每个高度 $1$ 素理想 $P$ 处都有 $\neg(0\in P^4\ \text{且}\ g_m\in P^6)$（即 $g_m\notin P^6$，等价于无非单位 $p$ 使 $p^6\mid g_m$），沿 $s=0,t=0,s+t^m=0$ 三个分支 $\ord g_m=5,5,1$（均 $<6$）而 $\DD_m$ 的阶为 $10,10,2$（均 $<12$，且一切不可约 $p$ 满足 $v_p(\DD_m)\le10$）。在原点 $\mathfrak m$ 处
+\[
+\ord f=\infty\ (0\in\mathfrak m^4),\qquad \ord g_m=11,\qquad g_m\in\mathfrak m^{11},\quad g_m\notin\mathfrak m^{12},
+\]
+即 $0\in\mathfrak m^4$ 与 $g_m\in\mathfrak m^6$ 同时成立，$(4,6)$ 判据失效。
+\end{proposition}
+
+\begin{proof}[证明要点]
+$\mathfrak m$ 为求值核故极大；链 $(0)\subsetneq(s)\subsetneq(s,t)$ 与两生成元给出高 $=2$。$R$ 为 UFD，$s,t,s+t^m$ 为两两不相伴素元；高度 $1$ 素理想 $P=(x)$ 由素元生成，若 $x^6\mid s^5t^5(s+t^m)$，则 $x$ 相伴于三者之一，消去五次幂后由素性推出两分支整除，与不相伴矛盾。分支 $\ord g_m=5,5,1$ 平方乘单位 $27$ 得阶 $10,10,2$，其余不可约 $p$ 阶为 $0$。注意 $(4,6)$ 约束的是 $g$ 的阶（$<6$）而非 $\DD$ 的阶；非极小缩放使 $\ord\DD$ 下降 $12$，故 $v_p(\DD)\le10<12$ 与 $\ord g\le5<6$ 相容。原点处 $g_m\in\mathfrak m^{11}\subset\mathfrak m^6$；经 $\varphi:s\mapsto t,t\mapsto t$ 得 $\varphi(g_m)=t^{11}+t^{10+m}$（$m=1$ 时为 $2t^{11}$），$t^{11}$ 系数非零故不被 $t^{12}$ 整除，$g_m\notin\mathfrak m^{12}$。
+\end{proof}
+
+\begin{proposition}[碰撞中心的加权吹起与阈值]\label{prop:codim2-lct}
+取 $(x,y,s,t)$ 的权 $w=(2(6m+5),3(6m+5),6m,6)$（底权 $(w_s,w_t)=(6m,6)$）。则对 $m\ge1$：
+\[
+\sum_i w_i=36m+31,\quad w(F_m)=6(6m+5),\quad w(\DD_m)=72m+60,\quad A(w)=1
+\]
+（原始 $K$-差异 $a(E_w,X_m)=0$）。判别式系数 $u$ 在 $E_w$ 处的对数差异为 $1-(72m+60)u$（配对 $(X,t\pi^*\DD)$ 取 $u=t$ 即 $1-(72m+60)t$，$t\,D_c$ 判别式部分取 $u=tc$），沿此赋值 klt $\iff u<1/(72m+60)$（对 $t$ 即 $t<1/(72m+60)$），lc $\iff u\le1/(72m+60)$。切片 $s=t^m$ 上
+\[
+g_m|_{s=t^m}=2t^{6m+5},\qquad \DD_m|_{s=t^m}=108\,t^{12m+10}
+\]
+（切片 $t$-阶 $12m+10$，其 Sylvester 行列式亦为 $108t^{12m+10}$），且 $72m+60=6(12m+10)$。
+\end{proposition}
+
+\begin{proof}[证明要点]
+权和 $=5(6m+5)+(6m+6)=36m+31$；$F_m$ 三项权均为 $6(6m+5)=36m+30$（$w(g_m)=5w_s+5w_t+\min(w_s,mw_t)=36m+30$），故 $w(F_m)=6(6m+5)$、$A(w)=(36m+31)-(36m+30)=1$，$w(\DD_m)=2w(g_m)=72m+60$。解 $1-(72m+60)u$ 的线性不等式得 klt/lc 等价。切片代入 $s=t^m$ 得 $t^{5m}t^5(2t^m)=2t^{6m+5}$ 与 $27\cdot4t^{12m+10}=108t^{12m+10}$。
+\end{proof}
+
+\begin{theorem}[天花板与无一致阈值]\label{thm:codim2}
+记 $a_{\log,m}(u)=1-(72m+60)u$。对 $m\ge1$：(i) 若一切 $0<u<\delta_3$ 都满足 $a_{\log,m}(u)>0$，则 $\delta_3\le1/(72m+60)$；反之亦然。(ii) $m$ 无界时 $1/(72m+60)\to0$：对任意 $\varepsilon>0$ 存在 $m\ge1$ 使 $1/(72m+60)<\varepsilon$，且不存在 $\delta_3>0$ 对所有 $m\ge1$ 与 $0<u<\delta_3$ 都给出正差异；无界族上不存在与 $m$ 无关的一致阈值。(iii) 若 $\delta_3\le1/(72m+60)$，则对一切 $c>0$ 与 $0<t<\min(1,\delta_3/c)$ 有 $a_{\log,m}(tc)>0$、$t<1$、$tc<\delta_3$；$0<t\le\min(1,\delta_3/c)$ 给出非负差异。
+\end{theorem}
+
+\begin{proof}[证明要点]
+(i) 若 $\delta_3>1/(72m+60)$，取 $u_0=1/(72m+60)<\delta_3$ 得差异 $0$ 矛盾；反向由 $u<\delta_3\le1/(72m+60)$ 即得。(ii) 取 $k>1/\varepsilon,m=k+1$ 则 $1/(72m+60)<\varepsilon$；若存在统一 $\delta_3>0$，取 $\varepsilon=\delta_3$ 便有 $u_0\in(0,\delta_3)$ 而差异为零。(iii) $c>0$、$t<\delta_3/c$ 给 $tc<\delta_3\le1/(72m+60)$，用 (i) 及 $t<1$ 即得。
+\end{proof}
+
+\begin{remark}[解析旁证与余维 $1$ 盲点的分离]\label{rem:analytic-codim2}
+在 $\mathbb C^4$ 原点邻域上，密度 $\|F_m\|^{-2}\|\DD_m\|^{-2t}$（$t\ge0$）可积蕴含 $t<1/(72m+60)$（加权可积性判据已形式化），而底判别式 $27g_m^2$ 的底平面原点解析阈值一致 $\le1/11$（权 $(1,1)$ 给 $2/22$）：坍缩在总空间余维 $2$ 赋值而非底函数本身。沿余维 $1$ 分支 $v_p(\DD_m)\le10$ 对一切 $m$ 成立，而系数 $u=1/12$ 时余维 $1$ 给出 $u\,v_p(\DD_m)\le5/6<1$、$m=1$ 的余维 $2$ 差异却为 $-10$。因 $g_m$ 在原点非极小，该族是非极小碰撞反例，不是极小源类内部的反例。
+\end{remark}
+
+\begin{theorem}[有界次数恢复 $1/636$]\label{thm:B-bounded}
+限制次数 $m\le8$（$B=\PP^2$ 上即 $\deg g=10+m\le18$，可齐次化为 $L^6=\OO(18)$ 截面）。取 $\delta_3=1/636=1/(72\cdot8+60)$，则对一切 $m\le8$、$c>0$ 与 $0<t<\min(1,(1/636)/c)$，在 $E_w$ 处 $1-(72m+60)tc>0$（且 $t<1$、$tc<1/636$）。并且 $1/636$ 是 $m\le8$ 上最佳的一致保护常数。
+\end{theorem}
+
+\begin{proof}[证明要点]
+$m\le8$ 给 $72m+60\le636$ 与 $1/636\le1/(72m+60)$，代入定理~\ref{thm:codim2}(iii)。最佳性因 $m=8$ 被允许且天花板为 $1/636$。
+\end{proof}
+
+\subsection{$t$ 窗口内的小参数控制与一致 $\delta_3$ 的来源}
+
+\begin{theorem}[小 $t$ 窗口内的逐纤维 klt 差异]\label{thm:B-smallt}
+设 $c>0$，$\delta_3>0$ 满足 $\delta_3\le1/(72m+60)$（并在所考察余维 $1$ 纤维上满足 $\delta_3\le(\delta\text{-}\lct)_k$）。若 $0<t<\min(1,\delta_3/c)$，则 $(X,t\,D_c)$ 在余维 $2$ 中心的 $E_w$ 上判别式对数差异为正：$1-(72m+60)tc>0$，且 $t<1$、$tc<\delta_3$；在所考察的余维 $1$ 极小 Kodaira 纤维上 $tc<(\delta\text{-}\lct)_k$，纤维差异 $\lct(F_k)-tc\,\operatorname{ord}_{F_k}\DD>0$。非严格窗口给出相应 $\ge0$ 差异。
+\end{theorem}
+
+\begin{proof}[证明要点]
+由 $t<\min(1,\delta_3/c)$ 与 $c>0$ 得 $t<1$、$tc<\delta_3$。$D_c$ 在 $E_w$ 处判别式系数为 $tc$，由 $tc<\delta_3\le1/(72m+60)$ 得 $(72m+60)tc<1$。纤维处乘 $\operatorname{ord}_{F_k}\DD>0$ 移项即得。
+\end{proof}
+
+在最小 K3 曲面（$\sum_v\operatorname{ord}_{F_v}\DD=24$）上 Lean 还证了窗口定理：对 $c>1/12$ 与 $0\le t<\min(1,1/(60c))$，每根奇异极小纤维满足 $tc<(\delta\text{-}\lct)_k$、$t<1$ 与 $tc\,\operatorname{ord}_F\DD<1$。它在 $c=1/6$ 时端点 $t=1/10$ 锐：在 $II^*$ 处差异 $1-60tc=0$（lc 非 klt）而 $tc\cdot24=2/5<1$；显式模型 $f=-3\tau^4,g=\tau^5(\tau^2+2)$（$\DD=27\tau^{10}(\tau^4+4)$，两条 $II^*$ 加四条 $I_1$）使其非空（均已审计）。
+
+\begin{remark}[一致 $\delta_3>0$ 的标准来源]\label{rem:delta3-source}
+在有界族上，正的一致 $\delta_3$ 的标准来源是参数空间有界且 $\lct$ 在平坦族上构造性、下半连续，使下确界在闭集上取到；闭集上各点 $\lct>0$ 即给正下确界（参见 \cite{KollarModuli}）。这一条本文只作引用并注明本文未形式化它。Lean 证明的是逐中心、逐纤维的显式差异不等式；一般族 klt 开性、Kollár 局部稳定性判据（\cite{KollarModuli} Def–Thm~4.7）与族层 slc 提升均未接入，故上述窗口是逐赋值差异结论而非全族 slc 定理。
+\end{remark}
+
+\subsection{del Pezzo 底的一般性与体积}
+
+设 $d=3$、$B$ 为光滑 del Pezzo 曲面。对不可约曲线 $C\subset B$ 有 $(-K_B)\cdot C\ge1$，最佳一致下界 $m_0$ 在 $\PP^2$ 为 $3$（仅 $\PP^2$ 有 $3$），在 $\PP^1\times\PP^1$ 为 $2$，在 $\operatorname{Bl}_r\PP^2$（$1\le r\le8$）为 $1$（$(-1)$-曲线）。由 nef 性与 $1=A\cdot F'\ge(b-1)m_0$，$b\ge3$ 时 $1\ge b-1\ge2$ 仍给矛盾，去标记链仍成立（详见 \ref{sec:demark}）。$m_0=1$ 时 $b=2$ 不矛盾（三元组 $(1,0,1)$ 满足链式前提而 $2\le(b-1)m_0$ 失效，Lean 定理）；$m_0\ge2$ 时 $b=2$ 即可。故 $\PP^2,\PP^1\times\PP^1$ 临界 $b$ 为 $2$，其余八类 $\operatorname{Bl}_r\PP^2$ 为 $3$（Lean 对十类枚举整数参数证出精确充要式，几何分类与曲线相交下界未作为几何定理形式化）。
+
+当 $c>1/12$ 时 $D_c$ 丰盈（$\iff36c-3>0$，相对直和指数 $36c,36c-2,36c-3$ 全正），体积公式为
+\[
+\vol(D_c)=D_c^d=\bigl((12c)^d-(12c-1)^d\bigr)(-K_B)^{d-1},
+\]
+在 $d\ge1$、$c>1/12$ 下体积系数严格正（Lean 定理）。$c=1/4$ 时体积系数为 $3^3-2^3=19$，故 $\vol(D_{1/4})=19K_B^2$。
+
+\begin{example}[十个光滑 del Pezzo 底的体积]\label{ex:delpezzo-vol}
+十个光滑 del Pezzo 底有 $K_B^2\in\{1,\dots,9\}$，其中 $K_B^2=8$ 有两族（$\PP^1\times\PP^1$ 与 $\operatorname{Bl}_1\PP^2$）。按顺序 $\PP^2,\PP^1\times\PP^1,\operatorname{Bl}_1\PP^2,\operatorname{Bl}_2\PP^2,\dots,\operatorname{Bl}_8\PP^2$（$K_B^2=9,8,8,7,6,5,4,3,2,1$），$c=1/4$ 时的体积依次为
+\[
+171,\ 152,\ 152,\ 133,\ 114,\ 95,\ 76,\ 57,\ 38,\ 19
+\]
+（即 $19K_B^2$；$\PP^2$ 上 $D_{1/4}^3=171$）。Lean 无条件证明了这十个体积等式、对应目标体积多项式 $\sigma'(t)=19K_B^2t^3$（系数依次为 171, 152, 152, 133, 114, 95, 76, 57, 38, 19，各乘 $t^3$）及数据包字段对齐，并证明 $171t^3\ne152t^3$：固定单一目标多项式须先固定 $K_B^2$。
+\end{example}
+
+\textbf{维数 $d\ge4$ 与非 $(1,b)$ 极化。}$d\ge4$ 时纤维仍 $1$ 维，$A\cdot F=1$、体积公式与 $c>1/12$ 判据不变（如 $B=\PP^3$ 在 $c=1/4$ 时体积 $4160$，$\sigma'=4160t^4$ 已形式化）；假设包下去标记骨架仍成立，但高维 Fano 底上几何假设的实例化仍开放。非 $(1,b)$ 极化越出链的适用范围：Lean 在抽象整数/格模型上证出三组无条件反例——非 $(1,b)$ 形状下 $h^0(1,1)=2$ 使线性系唯一性失效且 $\sigma'\ne\sigma$；$A=\sigma+2k_B=\sigma'+3k_{B'}$（$b=2\ne b'=3$）时两个纤维化无因子分解；$r\ge3$ 阶挠使第二成员条件在 $m=r$ 成立却在 $m<r$ 失败。可见固定 $(1,b)$ 约定不可省。
+
+\subsection{备注：体积系数为正不刻画丰盈}
+
+三维体积系数配方为
+\[
+432c^2-36c+1=432\Bigl(c-\frac1{24}\Bigr)^2+\frac14,
+\]
+平方非负、常数项 $1/4>0$，故对一切实数 $c$ 严格为正（最小值 $1/4$ 在 $c=1/24$）。故“体积系数为正”不刻画丰盈：$c\le1/12$（乃至 $c\le0$）时它仍为正，而刻画丰盈的仍是 $c>1/12$。原因在于 $(12c)^d-(12c-1)^d$ 是形式自交多项式系数而非移动体积，$D_c|_\sigma$ 的反典范倍数 $12c-1$ 仅在 $c>1/12$ 时为正。$d=2$ 时亦如此：系数 $48c-2$ 在 $c>1/24$ 已正（$c=1/k$ 网格上 $24/k-1>0\iff k<24$），宽于丰盈范围 $k<12$。Lean 已证有理数 $c$ 上的上述正性与 $c>1/12$ 时的体积系数正性，配方恒等式给出实数结论。
+
+各定理与计算在 Lean 中的模块对应见附录~\ref{app:audit}。形式化对应见附录 A。
