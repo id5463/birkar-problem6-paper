@@ -1,0 +1,218 @@
+% =====================================================================
+%  附录 A：审计表（label: app:audit）
+% =====================================================================
+\appendix
+\section{审计表：自写模块的角色、退役清单与第三方来源}
+\label{app:audit}
+
+\subsection{环境与门禁}
+
+环境为 Lean~4 \cite{Lean4} \texttt{v4.\allowbreak{}34.\allowbreak{}1}、Mathlib \cite{Mathlib} \texttt{d13f23b7}、Aglib \cite{Aglib} \texttt{4f65be4e}。仓库 \cite{BirkarRepo} 在 最终合并提交 \texttt{0a87ab00}（PR~\#27--\#82，最终门禁运行 \texttt{51954289899}）；仓库共 \textbf{398} 个 \texttt{.\allowbreak{}lean} 文件（自写 $94+$ \texttt{Ports/\allowbreak{}} $3+$ \texttt{Vendor/\allowbreak{}} $301$）。\texttt{gate.\allowbreak{}sh} 先剥注释字符串扫 \texttt{Birkar\allowbreak{}Problem6/\allowbreak{}} 下 $396$ 个加根 \texttt{Birkar\allowbreak{}Problem6.\allowbreak{}lean} 共 \textbf{397} 个文件（不含 \texttt{Audit.\allowbreak{}lean} 故 $397\ne398$）禁 \texttt{sorry}、\texttt{admit}、\texttt{axiom}、\texttt{implemented\_\allowbreak{}by}、\texttt{extern}，再跑 \texttt{Audit.\allowbreak{}lean} 核对行数等于指令数且只许 \texttt{propext}、\texttt{Classical.\allowbreak{}choice}、\texttt{Quot.\allowbreak{}sound}。两条门禁输出为：
+{\footnotesize\emergencystretch=3em\relax\noindent\texttt{OK: Scanned 397 Lean files; zero sorry/\allowbreak{}admit/\allowbreak{}axiom/\allowbreak{}implemented\_\allowbreak{}by/\allowbreak{}extern in code.\allowbreak{}}
+
+\texttt{OK: Audited 1785 declarations (53 axiom-free, 1732 using only subsets of ['Classical.\allowbreak{}choice', 'Quot.\allowbreak{}sound', 'propext']).\allowbreak{}}\par}
+前缀核对：\texttt{Birkar\allowbreak{}Problem6.\allowbreak{}*} $1704$ 条（StringTheory $864$、Rules $363$、TensorGeometry $187$、Ports $117$、UsageB $91$、Core $66$、Vendor $11$、Problem6Instance $5$），\texttt{OAI.\allowbreak{}*} $79$ 条，Aglib 核对 $2$ 条，共 $1704+79+2=1785$（$53+1732=1785$）。注意 \texttt{\#print axioms} 不查显式假设参数，零自定义公理不等于无条件定理。
+
+\subsection{自写模块角色表}
+
+下表为一张逻辑总表（按 $92$ 个已入表的自写文件各占一行数据，恰 \textbf{92} 行；不含 \texttt{Ports/\allowbreak{}} 与 \texttt{Vendor/\allowbreak{}}）；其后又有两个自写结果型模块加入（列于表后附注），故自写文件共 $94$ 个，按目录排印并在换页处分段重复表头以便跨页。角色为：\textbf{结果型}（进正文，标 \S 节号）、\textbf{脚手架}（接口、消去链、辅助或管理，不占结果席位，标“—”）、\textbf{退役}（v1、冻结或非主线，标“—”，冻结归入退役）。个别脚手架/退役在 \S\ref{sec:boundary} 有一句回溯，仍不占结果席位。
+
+{\scriptsize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.88}
+\emergencystretch=2em
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（Core/） & 角色 & 正文与依据 \\ \hline
+\texttt{Divisor\allowbreak{}Rule} & 结果型 & \S\ref{sec:axioms}；规则契约与重构判据 \\
+\texttt{Functorial\allowbreak{}Divisor\allowbreak{}Rule\allowbreak{}Poly} & 脚手架 & —；多宇宙伪函子接口包装 \\
+\texttt{Numerical\allowbreak{}Data} & 结果型 & \S\ref{sec:axioms}；数值网格与目标体积多项式 \\
+\texttt{Weierstrass\allowbreak{}Price\allowbreak{}Example} & 结果型 & \S\ref{sec:algebra}、\S\ref{sec:arithmetic}；算例 $y^2=x^3+5$ 的 SNF 算术 \\
+\texttt{Weierstrass\allowbreak{}Section\allowbreak{}Discriminant\allowbreak{}Rule} & 结果型 & \S\ref{sec:axioms}；仿射规则实现 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（Rules/） & 角色 & 正文与依据 \\ \hline
+\texttt{Cartier\allowbreak{}Divisor\allowbreak{}Rule\allowbreak{}Instance} & 脚手架 & —；Cartier 规则实例包装 \\
+\texttt{Cartier\allowbreak{}Divisor\allowbreak{}Sum} & 脚手架 & —；主除子求和辅助步 \\
+\texttt{Cartier\allowbreak{}Zero\allowbreak{}Divisor\allowbreak{}Sum} & 结果型 & \S\ref{sec:axioms}；无平坦性相对除子和 \\
+\texttt{Cartier\allowbreak{}Zero\allowbreak{}Rule} & 脚手架 & —；零点规则基础包装 \\
+\texttt{Cokernel\allowbreak{}And\allowbreak{}Minors} & 结果型 & \S\ref{sec:algebra}；$\Fitt_0$ 不变性与方阵恒等 \\
+\texttt{Function\allowbreak{}Field\allowbreak{}Height} & 结果型 & \S\ref{sec:arithmetic}；$k[t]$ 闭点比较与 SNF \\
+\texttt{Principal\allowbreak{}Parts\allowbreak{}And\allowbreak{}Forms} & 结果型 & \S\ref{sec:algebra}；射流秩 $r,c$ 与行列式 \\
+\texttt{Rule\allowbreak{}Comparison\allowbreak{}And\allowbreak{}Higher\allowbreak{}Diag} & 脚手架 & —；高阶对角与插值比较辅助 \\
+\texttt{Smith\allowbreak{}Normal\allowbreak{}Form} & 结果型 & \S\ref{sec:algebra}；内生 Smith 因子存在性 \\
+\texttt{Weierstrass\allowbreak{}Common\allowbreak{}Ambient\allowbreak{}Rule} & 结果型 & \S\ref{sec:axioms}；同环境 $k\sigma+m\pi^*\DD$ 组装 \\
+\texttt{Weierstrass\allowbreak{}Discriminant\allowbreak{}Rule\allowbreak{}Scheme} & 脚手架 & —；通用底规则包装 \\
+\texttt{Weierstrass\allowbreak{}Family\allowbreak{}Slc\allowbreak{}And\allowbreak{}Literal\allowbreak{}A3} & 结果型 & \S\ref{sec:axioms}、\S\ref{sec:boundary}；\texttt{min\allowbreak{}Opens46} 字面 A3 与节点 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（Rules/） & 角色 & 正文与依据 \\ \hline
+\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}Section\allowbreak{}Cartier} & 脚手架 & —；卡上相对 Cartier 消去步 \\
+\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}Section\allowbreak{}Chart\allowbreak{}Input} & 脚手架 & —；卡上输入归约步 \\
+\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}Section\allowbreak{}Divisor} & 结果型 & \S\ref{sec:axioms}；零截面闭浸入与 Cartier 性 \\
+\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}Section\allowbreak{}Pullback} & 脚手架 & —；截面理想卡上拉回 \\
+\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}Section\allowbreak{}Rank\allowbreak{}One} & 脚手架 & —；理想模局部秩一拼合 \\
+\texttt{Weierstrass\allowbreak{}Infinity\allowbreak{}Section\allowbreak{}Rule} & 脚手架 & —；中间零截面规则 \\
+\texttt{Weierstrass\allowbreak{}Open\allowbreak{}Subfunctor\allowbreak{}A3} & 结果型 & \S\ref{sec:axioms}、\S\ref{sec:boundary}；开子函子基变换与标度 \\
+\texttt{Weierstrass\allowbreak{}Section\allowbreak{}Discriminant\allowbreak{}Rule\allowbreak{}Full} & 结果型 & \S\ref{sec:axioms}；完整 $k\sigma+p\pi^*\DD$ 规则 \\
+\texttt{Weierstrass\allowbreak{}Section\allowbreak{}Discriminant\allowbreak{}Rule\allowbreak{}Scheme} & 脚手架 & —；带权零截面分量 \\
+\texttt{Weierstrass\allowbreak{}Section\allowbreak{}Rule\allowbreak{}Of\allowbreak{}Std} & 结果型 & \S\ref{sec:axioms}；消去 Cartier 输入的规则 \\
+\texttt{Weierstrass\allowbreak{}Unconditional} & 结果型 & \S\ref{sec:axioms}；两 Aglib 输入无条件消去 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（StringTheory/） & 角色 & 正文与依据 \\ \hline
+\texttt{Blowup\allowbreak{}Log\allowbreak{}Discrepancy} & 结果型 & \S\ref{sec:threshold}；吹起 lct 与 $II^*$ 的 $1/60$ \\
+\texttt{Bridgeland\allowbreak{}And\allowbreak{}Fourier\allowbreak{}Mukai} & 退役 & —；退役：Bridgeland/FM 探索 \\
+\texttt{Cy3\allowbreak{}Codim\allowbreak{}Two\allowbreak{}Collision} & 结果型 & \S\ref{sec:threshold}、\S\ref{sec:arithmetic}；$72m+60$、$1/636$ 与 $(10,10,2)$ \\
+\texttt{Cy3\allowbreak{}Lct\allowbreak{}Sharp} & 结果型 & \S\ref{sec:threshold}；$1/132$ 全环面权锐性 \\
+\texttt{Cy3\allowbreak{}Singular\allowbreak{}Locus} & 脚手架 & —；辅助：Fermat CY3 奇点轨迹 \\
+\texttt{Cy3\allowbreak{}Weighted\allowbreak{}Blowup\allowbreak{}Lct} & 结果型 & \S\ref{sec:threshold}；加权阶与吹起卡拉回差异 \\
+\texttt{Polarized\allowbreak{}Flex\allowbreak{}Level} & 退役 & —；退役（flex）：无原点 $D_L$ \\
+\texttt{Relative\allowbreak{}Pic\allowbreak{}Level\allowbreak{}Bridge} & 退役 & —；退役（flex）：Pic 水平桥 \\
+\texttt{Scalar\allowbreak{}Disc\allowbreak{}Converse} & 结果型 & \S\ref{sec:boundary}；导数逆向与双向有限界 \\
+\texttt{Weierstrass7\allowbreak{}Brane} & 结果型 & \S\ref{sec:algebra}、\S\ref{sec:geometry}、\S\ref{sec:axioms}；Sylvester $\DD$、$\Fitt_0$ 与体积 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（StringTheory/） & 角色 & 正文与依据 \\ \hline
+\texttt{Weierstrass\allowbreak{}Bridge} & 结果型 & \S\ref{sec:arithmetic}、\S\ref{sec:algebra}；Sylvester 的 $\ZZ$ 比较桥 \\
+\texttt{Weierstrass\allowbreak{}Coefficient\allowbreak{}Divisor} & 结果型 & \S\ref{sec:algebra}；系数除子余核与标度归类 \\
+\texttt{Weierstrass\allowbreak{}Demarking} & 退役 & —；退役：25 条件 v1 包 \\
+\texttt{Weierstrass\allowbreak{}Demarking\allowbreak{}Core} & 结果型 & \S\ref{sec:demark}；22 核心、派生与极小证书 \\
+\texttt{Weierstrass\allowbreak{}Demarking\allowbreak{}Discharge} & 退役 & —；退役：v1 组合 $h^0$ 模型 \\
+\texttt{Weierstrass\allowbreak{}Demarking\allowbreak{}Discharge2} & 结果型 & \S\ref{sec:demark}；真层上同调与 22 全证模型 \\
+\texttt{Weierstrass\allowbreak{}Demarking\allowbreak{}Gen} & 结果型 & \S\ref{sec:boundary}、\S\ref{sec:demark}；del Pezzo 推广与边界反例 \\
+\texttt{Weierstrass\allowbreak{}Division\allowbreak{}Poly} & 结果型 & \S\ref{sec:algebra}；$\psi_3,\psi_5$ 判别式闭式 \\
+\texttt{Weierstrass\allowbreak{}Fermat\allowbreak{}All\allowbreak{}Dim} & 退役 & —；退役：全维 Fermat 探索 \\
+\texttt{Weierstrass\allowbreak{}Flex} & 退役 & —；冻结：$d=1$ flex 与 $3$-除法 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（StringTheory/） & 角色 & 正文与依据 \\ \hline
+\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Point\allowbreak{}Set} & 退役 & —；冻结：8 个 flex 点集 \\
+\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Projective} & 退役 & —；冻结：射影 flex 秩 9 除子 \\
+\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Projective\allowbreak{}Reduced} & 退役 & —；冻结：射影 flex 商约化 \\
+\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Reduced\allowbreak{}Quotient} & 退役 & —；冻结：仿射 flex 商约化 \\
+\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Support\allowbreak{}Points} & 退役 & —；冻结：8 个支集极大理想 \\
+\texttt{Weierstrass\allowbreak{}Higher\allowbreak{}Dim} & 结果型 & \S\ref{sec:threshold}；高维拉回与 $1/132$ 见证 \\
+\texttt{Weierstrass\allowbreak{}Higher\allowbreak{}Dim\allowbreak{}Tangent} & 结果型 & \S\ref{sec:threshold}、\S\ref{sec:arithmetic}；$g_{r,m}$ 与基权向量 \\
+\texttt{Weierstrass\allowbreak{}Jet\allowbreak{}Cartier\allowbreak{}Bridge} & 脚手架 & —；辅助：$d=1$ 射流与 flex 对照 \\
+\texttt{Weierstrass\allowbreak{}Jet\allowbreak{}Wronskian} & 结果型 & \S\ref{sec:algebra}；2-射流 Wronskian $=2\Psi_3$ \\
+\texttt{Weierstrass\allowbreak{}Line\allowbreak{}Contact} & 脚手架 & —；直线限制消失阶辅助 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（StringTheory/） & 角色 & 正文与依据 \\ \hline
+\texttt{Weierstrass\allowbreak{}Numerical\allowbreak{}Alignment} & 结果型 & \S\ref{sec:axioms}、\S\ref{sec:threshold}；数值对齐与十 del Pezzo 体积 \\
+\texttt{Weierstrass\allowbreak{}Projective} & 结果型 & \S\ref{sec:geometry}；$\mathrm{Proj}$ 射影三次概形 \\
+\texttt{Weierstrass\allowbreak{}Psi\allowbreak{}Separable} & 结果型 & \S\ref{sec:algebra}；$\Psi_3$ Bézout 可分性 \\
+\texttt{Weierstrass\allowbreak{}Quasi\allowbreak{}Finite} & 结果型 & \S\ref{sec:boundary}；$281<703$、$b$ 恢复与碰撞 \\
+\texttt{Weierstrass\allowbreak{}Reconstructibility} & 结果型 & \S\ref{sec:boundary}；$f=0$ 二对一与解耦反例 \\
+\texttt{Weierstrass\allowbreak{}Relative\allowbreak{}Structure} & 结果型 & \S\ref{sec:geometry}；相对伴随与 $3\sigma$ 恒等式 \\
+\texttt{Weierstrass\allowbreak{}Scalar\allowbreak{}Disc\allowbreak{}Family} & 结果型 & \S\ref{sec:boundary}；$I_0^*$ 族与 Kummer 引理 \\
+\texttt{Weierstrass\allowbreak{}Scheme\allowbreak{}Demarking\allowbreak{}Model} & 结果型 & \S\ref{sec:geometry}、\S\ref{sec:demark}；真 $X_{f,g}$ 与残余接口 \\
+\texttt{Weierstrass\allowbreak{}Tangent\allowbreak{}Contact} & 脚手架 & —；切线接触阶辅助 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（TensorGeometry/） & 角色 & 正文与依据 \\ \hline
+\texttt{ATGFive\allowbreak{}Gaps} & 结果型 & \S\ref{sec:arithmetic}；紧 $C=1/4$ 与 $H_0=22$ 盲区 \\
+\texttt{Codim2\allowbreak{}Weighted\allowbreak{}Price} & 结果型 & \S\ref{sec:arithmetic}；$r$ 重 $II^*$ 与 $72m+60$ 对接 \\
+\texttt{Cold\allowbreak{}Price\allowbreak{}Arch\allowbreak{}Bridge} & 结果型 & \S\ref{sec:arithmetic}；Price.arch 与极限、宽度凸性 \\
+\texttt{Cold\allowbreak{}Price\allowbreak{}Residue\allowbreak{}Bridge} & 结果型 & \S\ref{sec:arithmetic}；mod-$p$ 与剩余环约化 \\
+\texttt{Cold\allowbreak{}Price\allowbreak{}Weierstrass\allowbreak{}Bridge} & 结果型 & \S\ref{sec:arithmetic}；上游前身审计与 softmax 对齐 \\
+\texttt{Function\allowbreak{}Field\allowbreak{}KTPrice} & 结果型 & \S\ref{sec:arithmetic}；$k(t)$ 乘积公式与 $30n$ 比 \\
+\texttt{General\allowbreak{}HMTCBridge} & 结果型 & \S\ref{sec:arithmetic}；PriceInput 接口与 DVR 分歧 \\
+\texttt{HMTCSharpness} & 结果型 & \S\ref{sec:arithmetic}；锐紧 iff/最大性与 $2/5$ 松弛 \\
+\texttt{Matrix\allowbreak{}And\allowbreak{}Height\allowbreak{}Proof} & 结果型 & \S\ref{sec:arithmetic}；Frobenius 高度与矩阵比较 \\
+\texttt{Placed\allowbreak{}Tensor3\allowbreak{}D} & 结果型 & \S\ref{sec:arithmetic}；半周长宽度与等边 $3/2$ \\
+\texttt{Placed\allowbreak{}Tensor\allowbreak{}Price} & 结果型 & \S\ref{sec:arithmetic}；diagLoss 非负与导数演算 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（UsageB/） & 角色 & 正文与依据 \\ \hline
+\texttt{Adelic\allowbreak{}Bounds\allowbreak{}And\allowbreak{}Thresholds} & 结果型 & \S\ref{sec:arithmetic}；HMTC 重数/阈值与接口回溯 \\
+\texttt{Alpoge\allowbreak{}Verified\allowbreak{}Bridges} & 脚手架 & —；外部命题形状桥（非主线） \\
+\texttt{Birkar\allowbreak{}Problem6\allowbreak{}Synthesis} & 脚手架 & —；四层组装（接口回溯） \\
+\texttt{Curve\allowbreak{}Family\allowbreak{}And\allowbreak{}Tensor\allowbreak{}Examples} & 脚手架 & —；曲线矩阵算例（接口回溯） \\
+\texttt{Elliptic\allowbreak{}Pn\allowbreak{}Birkar\allowbreak{}Core} & 结果型 & \S\ref{sec:geometry}、\S\ref{sec:axioms}；$\PP^n$ 上 $D_c$ 数值与体积 \\
+\texttt{Examples\allowbreak{}And\allowbreak{}Smith\allowbreak{}Bridge} & 结果型 & \S\ref{sec:algebra}、\S\ref{sec:arithmetic}；Smith 因子与导数桥 \\
+\texttt{Open\allowbreak{}AISync2026} & 结果型 & \S\ref{sec:geometry}；体积递推与 K3 丰盈判据 \\
+\texttt{Open\allowbreak{}AISync\allowbreak{}Phase2} & 脚手架 & —；同步核对二（非主结果） \\
+\texttt{Unified\allowbreak{}Pipeline} & 脚手架 & —；数值变换复合律流程件 \\
+\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Usage\allowbreak{}B} & 退役 & —；退役（flex 延伸）：取值多项式 \\
+\hline
+\end{tabular}
+\par
+\noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
+\hline
+模块（根目录） & 角色 & 正文与依据 \\ \hline
+\texttt{Audit.\allowbreak{}lean} & 脚手架 & —；1785 条公理审计登记入口 \\
+\texttt{Birkar\allowbreak{}Problem6.\allowbreak{}lean} & 脚手架 & —；库根 import 聚合入口 \\
+\texttt{External\allowbreak{}Citations.\allowbreak{}lean} & 脚手架 & —；出处登记台账（非定理模块） \\
+\texttt{Problem6\allowbreak{}Instance.\allowbreak{}lean} & 结果型 & \S\ref{sec:axioms}；具体函子规则实例 \\
+\hline
+\end{tabular}
+}
+
+计数：目录数 $5+23+41+11+10+4=94$（\texttt{Core/\allowbreak{}}、\texttt{Rules/\allowbreak{}}、\texttt{String\allowbreak{}Theory/\allowbreak{}}、\texttt{Tensor\allowbreak{}Geometry/\allowbreak{}}、\texttt{Usage\allowbreak{}B/\allowbreak{}}、根目录）；角色为\textbf{结果型 $57$、脚手架 $24$、退役 $13$}（$57+24+13=94$）；表内 $92$ 行为结果型 $55$、脚手架 $24$、退役 $13$，表后附注两条新模块为结果型。
+
+表后附注（两个新加入的自写结果型模块）：\texttt{Scalar\allowbreak{}Disc\allowbreak{}Converse\allowbreak{}Del\allowbreak{}Pezzo}（终，标量判别式逆向扩到 $\PP^1\times\PP^1$ 与 $\mathrm{Bl}_r\PP^2$ 共十个光滑 del Pezzo 族，\S\ref{sec:boundary}）；\texttt{Weierstrass\allowbreak{}CY3\allowbreak{}Demarking\allowbreak{}Residual2}（终，真概形层残量包与零假设自纤维去标记，\S\ref{sec:demark}）。二者的声明均在 \(1785\) 条审计登记之内。
+
+\subsection{退役清单}
+
+退役指出正文主结果或被取代，\textbf{不删除、仍受门禁}。共 $13$ 个分三组：
+
+\begingroup\sloppy \textbf{flex 冻结及延伸（$9$ 个）：}\texttt{Weierstrass\allowbreak{}Flex}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Point\allowbreak{}Set}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Projective}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Projective\allowbreak{}Reduced}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Reduced\allowbreak{}Quotient}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Support\allowbreak{}Points}、\allowbreak{}\texttt{Polarized\allowbreak{}Flex\allowbreak{}Level}、\allowbreak{}\texttt{Relative\allowbreak{}Pic\allowbreak{}Level\allowbreak{}Bridge}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Flex\allowbreak{}Usage\allowbreak{}B}（前 $6$ 个为冻结 \texttt{d=1} flex，后 $3$ 个为极化/桥/取值延伸；见 \S\ref{sec:boundary}）。\par\endgroup
+
+\begingroup\sloppy \textbf{被取代 v1（$2$ 个）：}\texttt{Weierstrass\allowbreak{}Demarking}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Demarking\allowbreak{}Discharge}（$25$ 条件 v1 包与组合 $h^0$ 模型，被 \S\ref{sec:demark} 核心取代）。\textbf{非主线探索（$2$ 个）：}\texttt{Bridgeland\allowbreak{}And\allowbreak{}Fourier\allowbreak{}Mukai}、\allowbreak{}\texttt{Weierstrass\allowbreak{}Fermat\allowbreak{}All\allowbreak{}Dim}（早期见证不再作主结果）。合计 $9+2+2=13$。\par\endgroup
+
+\subsection{第三方来源与许可}
+
+许可（\texttt{LICENSE}、\texttt{NOTICE}）：原创为 \texttt{MITNC-1.\allowbreak{}0}，第三方保留原版权与 Apache-2.0（$304$ 个文件）。\texttt{Vendor/\allowbreak{}} \textbf{301} 个全为 Apache-2.0：其中 \texttt{Vendor/\allowbreak{}OAI/\allowbreak{}} \textbf{296} 个来自 \cite{OpenAIMath}（\texttt{25d68c07}，只改 \texttt{import}），含 \texttt{Number\allowbreak{}Theory/\allowbreak{}} $265$ 个纯 Mathlib 文件（含 \texttt{ERH/\allowbreak{}Price} \textbf{60/60} 及依赖）与 \texttt{Algebraic\allowbreak{}Geometry/\allowbreak{}} $31$ 个；\texttt{Vendor/\allowbreak{}} 根下 $5$ 个中前四（\texttt{Log\allowbreak{}Pairs}、\texttt{Affine\allowbreak{}Log\allowbreak{}Thresholds}、\texttt{Exterior\allowbreak{}Power\allowbreak{}Grading}、\texttt{Log\allowbreak{}Pairs\allowbreak{}Witness}）源自 \texttt{atlas-lean} 或其见证，\texttt{Open\allowbreak{}AI\allowbreak{}Local\allowbreak{}Multiplier} 移植自 \cite{OpenAIMath}，故 $296+5=301$。\texttt{Ports/\allowbreak{}} \textbf{3} 个也全为 Apache-2.0：\texttt{Adjunction}、\texttt{Kodaira} 由 \texttt{Axiom\allowbreak{}Math/\allowbreak{}MMP} 改编适配 \texttt{v4.\allowbreak{}34.\allowbreak{}1} 与 Aglib；\texttt{Intersection} 改编自 \texttt{formal-papers} 与 \cite{OpenAIMath}。Mathlib 与 Aglib 作外部依赖另计。
+
+\subsection{正文定理与 Lean 声明对照}
+
+下表与表后所列的\textbf{每一个代表声明，全部登记在 \texttt{Audit.\allowbreak{}lean} 的 \texttt{\#print axioms} 清单中}（在 $1785$ 条内），由 \texttt{gate.\allowbreak{}sh} 验证只含标准公理或无公理。表中只写末段短名，各唯一对应一条 \texttt{Birkar\allowbreak{}Problem6.\allowbreak{}*} 声明（已机器核对）。
+
+{\scriptsize\emergencystretch=2em\setlength{\tabcolsep}{4pt}
+\noindent\begin{tabular}{@{}p{4.5cm}p{7.1cm}@{}}
+\toprule
+正文定理 & 代表声明（省略命名空间前缀） \\
+\midrule
+\textcircled{1}=\textcircled{2} 与公理（定理~\ref{thm:spine-one}、\ref{thm:axioms}） & \texttt{det\_\allowbreak{}sylvester\allowbreak{}Cubic}、\texttt{weierstrass\allowbreak{}Section\allowbreak{}Discriminant\allowbreak{}Rule\allowbreak{}Full\allowbreak{}No\allowbreak{}Input\_\allowbreak{}to\allowbreak{}Nat\allowbreak{}Trans} \\
+阈值（定理~\ref{thm:threshold-table}） & \texttt{kodaira\_\allowbreak{}delta\_\allowbreak{}lct\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}sixtieth\_\allowbreak{}II\_\allowbreak{}star}、\texttt{codim\allowbreak{}Two\_\allowbreak{}no\_\allowbreak{}uniform\_\allowbreak{}lct\_\allowbreak{}lower\_\allowbreak{}bound} \\
+HMTC 桥与锐紧（定理~\ref{thm:B-hmtc}、\ref{thm:hmtc-sharp}） & \texttt{uniform\_\allowbreak{}family\_\allowbreak{}codim1\_\allowbreak{}klt\_\allowbreak{}threshold}、\texttt{hmtc\_\allowbreak{}threshold\_\allowbreak{}sharp\_\allowbreak{}iff} \\
+比较、高度与函数域（\S\ref{sec:arithmetic}） & \texttt{weierstrass\_\allowbreak{}snf\_\allowbreak{}simultaneous\_\allowbreak{}comparison}、\texttt{price\_\allowbreak{}arch\_\allowbreak{}sylvester\allowbreak{}Cubic} \\
+去标记（定理~\ref{thm:demark-abstract}、\ref{thm:C-model}） & \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}core}、\texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}of\_\allowbreak{}residual} \\
+标量逆向与族（定理~\ref{thm:scalar-i0star}、\ref{thm:scalar-converse}） & \texttt{kummer\_\allowbreak{}sixth\_\allowbreak{}root\_\allowbreak{}trivial}、\texttt{scalar\allowbreak{}Disc\_\allowbreak{}derivation\_\allowbreak{}converse} \\
+\bottomrule
+\end{tabular}
+}
+
+\begingroup\sloppy 上游 \cite{OpenAIMath} 入审声明（省略前缀 \texttt{OAI.\allowbreak{}Number\allowbreak{}Theory.\allowbreak{}Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}}）如：\texttt{Cold\allowbreak{}Price.\allowbreak{}exists\_\allowbreak{}pf}、\allowbreak{}\texttt{Price.\allowbreak{}local\allowbreak{}Product\allowbreak{}Formula}、\allowbreak{}\texttt{Price.\allowbreak{}Model.\allowbreak{}cold\_\allowbreak{}limit}。未形式化项——G（\cite{ATG} Corollary~5.9）、A（\cite{SimAdelic} Theorem~1.3）、Kollár Def.--Thm.~4.7（\cite{KollarModuli}）、一般 $C(B)$ Lang--Néron、方案层 \texttt{slc} 及 \texttt{docs/\allowbreak{}} 的 $10^{-1347.24}$、$1/3444$ 下界——不作公理进入证明项。\par\endgroup
+
+\subsection{为什么 94 个里只有约 57 个进正文}
+
+结果型恰 \textbf{57} 个，在正文共对应 $70$ 处节号（$45$ 个对 $1$ 节、$11$ 个跨 $2$ 节、$1$ 个跨 $3$ 节：$45+11+1=57$，$45\times1+11\times2+1\times3=70$），跨节因基础结果服务多条主线。
+
+其余 $37$ 个为脚手架 $24$ 与退役 $13$。\textbf{脚手架}含规则接口包装、中间消去链（终点已入结果型）、局部引理、同步与回溯接口件，以及根目录台账/聚合/审计入口（非定理模块）。\textbf{退役}因 \texttt{d=1} 属原文机制、v1 被取代或非主线退出。这是审计归属而非质量评判。
