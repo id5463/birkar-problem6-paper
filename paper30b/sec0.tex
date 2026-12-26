@@ -1,0 +1,82 @@
+% =====================================================================
+%  §0 引论：判别式的三个侧面
+% =====================================================================
+\section{引论：判别式的三个侧面}
+\label{sec:intro}
+
+\subsection{问题、类与规则}
+
+Birkar 在 \cite{Birkar2026} 中提出如下纲领性问题（其 Problem~(6)）：在许多变体构成的源类 $\mathfrak F$ 上，构造一族与源对象一一对应的有效除子（函子除子规则），使其满足目标归属、同构不变与基变换三条要求，并给出与源无关的正数 $\delta$，使对任意 $0<t<\delta$ 该除子连边界给出 klt 或 slc 对；文中并给出两类实现手段——余核（cokernel）机制（\cite{Birkar2026} 的 \S4.4）与射流（jet）评估机制（\S6.10--\S6.11），文末指出问题指向远超其射流构造的纲领。
+
+本文只取一个具体而自然的源类：**最短 Weierstrass 椭圆 Calabi--Yau $d$-重**（$d\ge2$）。设 $\pi\colon X\to B$：$B$ 为光滑射影 Fano，$L=\omega_B^{-1}$ 丰盈，$(f,g)\in H^0(B,L^4)\times H^0(B,L^6)$，判别式
+\begin{equation}\label{eq:Delta}
+\DD=4f^3+27g^2\in H^0(B,L^{12}),
+\end{equation}
+$X\subset\PP(\OO_B\oplus L^2\oplus L^3)$ 是 $y^2z=x^3+fxz^2+gz^3$ 所截的闭子簇，$\sigma\subset X$ 为零截面。本文研究规则
+\begin{equation}\label{eq:Dc}
+D_c=\sigma+c\,\pi^*\DD,\qquad c\in\QQ_{>0}.
+\end{equation}
+它的来源是 F-理论／弦论中两根几何标尺的交：$7$-膜判别式轨迹 $\{\DD=0\}$ 与零截面 $\sigma$。
+
+全文的主线只有一句：
+
+\begin{quote}
+\textbf{判别式 $\DD=4f^3+27g^2$ 是一个对象的三个侧面：几何侧面（$\pi^*\DD\subset X$）、代数侧面（Sylvester 矩阵的行列式与 Fitting 理想）、算术侧面（同一张整张量的价格损失与 Frobenius 高度）。前两个侧面是同一个数（恒等），第三个侧面只给出单向界；这条“一个恒等、一个单向界”的关系决定了规则的合法性、阈值的精确值、去标记的唯一性，以及两者口径差异的定量大小。}
+\end{quote}
+
+\subsection{三个侧面的对照}
+
+同一行是同一个量在三种语言下的写法；几何侧面与代数侧面恒等，算术侧面是单向不等式。
+
+\begin{table}[h]
+\centering\scriptsize
+\begin{tabular}{@{}p{1.25cm}p{2.95cm}p{2.95cm}p{3.0cm}@{}}
+\toprule
+侧面 & 对象 & 定量描述 & 与阈值的联系 \\
+\midrule
+几何侧面 (1) & $\pi^*\DD\subset X$，$D_c=\sigma+c\pi^*\DD$ & 沿权 $w$ 的加权阶 $w(\DD)$，差异 $A(w)=\sum_i w_i-w(F)$ & 阈值 $=\frac{A(w)}{w(\DD)}$（\textbf{精确}，\S\ref{sec:threshold}）\\
+\midrule
+代数侧面 (2) & Sylvester 矩阵 $\Phi$（$x^3+fx+g$ 与 $3x^2+f$），$\det\Phi=\DD$；$\mathrm{SNF}=(d_1,\dots,d_5)$ & $w(\DD)=w(\det\Phi)=\sum_j a_jw_j$；$v_p(\det\Phi)=\sum_j v_p(d_j)$；$\Fitt_0(\coker\Phi)=(\DD)$ & \textbf{恒等于 (1)} 的数（定理~\ref{thm:spine-one}）\\
+\midrule
+算术侧面 (3) & 整张量 $\Phi$，价格损失 $\mathrm{diagLoss}$，高度 $h$（\S\ref{sec:arithmetic}） & 同时比较 $\sum_p\mathrm{loss}_p(\lambda)\le\lambda h$ & 只给\textbf{单向}界 $t<\frac{1-\beta}{b\beta+qh}$：接口常数精确、实例松弛、且有盲点（定理~\ref{thm:spine-ineq}）\\
+\bottomrule
+\end{tabular}
+\caption{判别式的三个侧面的对照表。}
+\label{tab:dictionary}
+\end{table}
+
+\subsection{主线定理}
+
+\begin{theorem}[(1)=(2)：几何侧面就是代数侧面]\label{thm:spine-one}
+设 $\pi\colon X\to B$ 如 \S\ref{sec:setup}。则 $\det\Phi=\DD$，$\Fitt_0(\coker\Phi)=(\DD)$；对任一中心 $w$ 有 $w(\DD)=w(\det\Phi)=\sum_j a_jw_j$，逐素数有 $v_p(\DD)=\sum_j v_p(d_j)$（$\operatorname{diag}(d_j)$ 为 $\Phi$ 的 Smith 标准形）。因此几何侧面阈值公式的分子 $w(\DD)$ 与代数侧面的行列式阶是同一个数；在 \S\ref{sec:algebra} 的算例 $y^2=x^3+5$ 中 $\DD=675=\det\Phi$，$\operatorname{SNF}=\operatorname{diag}(1,1,3,15,15)$。
+\end{theorem}
+
+\begin{theorem}[(2)$\Rightarrow$(3)：算术侧面只给单向界，且不是恒等]\label{thm:spine-ineq}
+在同样的类上给定同时比较数据（$\mathrm{diagLoss}\,w\,a\,\lambda=w\log m-w\log\sum_j e^{-\lambda a_j/w}$，$h=\log\|T\|_F-\tfrac12\log q$，$\sum_p\mathrm{loss}_p(\lambda)\le\lambda h$），则对 $0\le t<\frac{1-\beta}{b\beta+qh}$ 小参数稳定性成立（\S\ref{sec:arithmetic}）。此界是单向的，并且在三重意义下可定量定位：抽象接口上 $\frac{1-\beta}{b\beta+qH_0}$ 是精确的（下确界与最大性，\S\ref{sec:arithmetic}）；实例上松弛量极大（$\ZZ$-模型给出 $10^{-1347}$ 量级，而几何精确值是 $1/60$）；跨中心有盲点（余维 $1$ 的 $H_0=22$ 对余维 $2$ 的 $\lct\to0$）。两条外部前提（\cite{ATG} Corollary~5.9、\cite{SimAdelic} Theorem~1.3）未被任何一方形式化；本通道条件于它们（\S\ref{sec:arithmetic} 的三层边界）。
+\end{theorem}
+
+\begin{theorem}[几何侧面的取值与反例]\label{thm:threshold-table}
+(i) 十个 Kodaira 纤维类的 $\delta\text{-}\lct$ 分别为 $5/12,1/4,1/6,1/12,\frac{1/2}{n+6},1/24,1/36,1/60$（$I_n$：$1/n$；表~\ref{tab:kodaira}）；(ii) 余维 $2$ 的 $(4,6)$ 碰撞中心给出精确上界 $\delta_3\le\frac{1}{72m+60}$；无界 $m$ 时 $\delta_3\le\frac{1}{72m+60}\to0$，即不存在与 $m$ 无关的一致阈值；有界次数 $m\le8$ 时一致阈值 $1/636$ 恢复；(iii) 沿 $s=0,t=0,s+t^m=0$ 的余维 $1$ 分支有 $\ord g_m=5,5,1<6$（相应地 $\ord\Delta=10,10,2<12$），$(4,6)$ 极小性判据处处不被违反；而在原点 $\ord g_m=11$、$\ord f=\infty$，$(4,6)$ 极小性判据失效。
+\end{theorem}
+
+\begin{theorem}[规则的公理与射流／余核的失效]\label{thm:axioms}
+对 $c>1/12$，$D_c$ 是有效除子并满足：A1 目标归属（数值类 $\sigma+12c\,\pi^*(-K_B)$）；A2 同构不变；A3 divisorial 基变换（\textbf{受限量词}：仅对使 $X_T$ 仍在源类中的 $T\to S$；字面量词只在 klt 开子基 \texttt{minOpens46} 上成立）。同一环境上的整数组装保证 $k\sigma+p\,\pi^*\DD$ 存在，无需平坦性假设。此外，对 $d\ge2$、$(1,b)$-极化（$b\ge2$）的 Weierstrass 椭圆 Calabi--Yau，$A\cdot F=1$ 迫使 $m$-射流评估态射沿纤维不满射，故 \cite{Birkar2026} 的射流与余核两类机制在源类上恒给出零规则（定理~\ref{thm:jet-coker-zero}）：就此而言 $D_c$ 不是其机制的特例。
+\end{theorem}
+
+\begin{theorem}[去标记：真概形层上的唯一性]\label{thm:demark}
+设 $X_{f,g}$ 为 \S\ref{sec:geometry} 的真概形层相对 Weierstrass 椭圆 Calabi--Yau 三重（$m=3$，$\deg f=12,\deg g=18$），$B=\PP^2_k$，$A=\sigma+b\,\pi^*(-K_B)$（$b\ge2$）。若同极化对上存在第二条极小椭圆纤维化 $\pi'\colon X_{f,g}\to B'$ 与截面 $\sigma'$，且核心假设清单（$22$ 条，其中 $3$ 条已被证为其余条件的推论，其真概形层残量由 \texttt{WeierstrassCY3DemarkingResidual} 精确记录）成立，则 $\sigma'=\sigma$ 且 $\pi'=\alpha\circ\pi$（$\alpha\colon B\to B'$ 为基的等价）。在具体模型上 $22$ 条全部被证出（无条件）。
+\end{theorem}
+
+\subsection{与已有工作的关系，以及本文的定位}
+
+第一，$D_c=\sigma+c\,\pi^*\DD$ 是一个自然的候选：Weierstrass 模型上任何熟知判别式的人都会先试“截面加判别式拉回”。本文不把这个定义本身当创新点。
+
+第二，与 \cite{Birkar2026} 的两类机制的关系要说清：判别式的余核呈现确实与 \S4.4 同源（$\det\Phi=\DD$、$\Fitt_0=(\DD)$），且只在曲线一层成立；到 $d\ge2$ 类，两类机制因 $A\cdot F=1$ 的次数障碍恒给零规则（\S\ref{sec:algebra} 的定理~\ref{thm:jet-coker-zero}）。这是本文“新规则”这一说法的精确依据。
+
+第三，算术张量几何值得被认真讨论，而不是被一笔否定：其作者一方用它推进了若干重大猜想的 Lean 形式化（例如 \cite{OpenAIMath} 中的 Riemann 假设、$abc$、Beal 与 BSD 秩等式），其高层预印本（\cite{ATG}、\cite{SimAdelic}）陈述了一般比较定理。本文在 \S\ref{sec:arithmetic} 把它在 Weierstrass 情形做成可核对的定量比较：引入并审计其 60/60 价格机制（含 \texttt{ColdPrice.exists\_pf} 等），把价格／高度／同时比较接到阈值（HMTC 桥），并证明其接口常数精确、实例松弛、跨中心盲点；同时如实记录其两条主定理未被形式化（其范围文档 \texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md}），因此这条比较始终是条件陈述（定理~\ref{thm:spine-ineq}）。这是对它的\textbf{定量讨论}，不是一般性否决。
+
+第四，本文的 A3 是受限量词版本，原因是 klt 对特殊化不封闭，以及 $(4,6)$ 极小性的失效（定理~\ref{thm:threshold-table}(iii)）。
+
+\subsection{结构安排}
+
+\S\ref{sec:setup} 设定与规则，\S\ref{sec:axioms} 三条公理；\S\ref{sec:geometry} 几何侧面（真概形模型与结构恒等式）；\S\ref{sec:threshold} 几何侧面的取值（阈值表、余维 $2$ 碰撞、del Pezzo 族）；\S\ref{sec:algebra} 代数侧面（$\psi_n$ 判别式、射流与余核、Smith 标准形、算例）；\S\ref{sec:arithmetic} 算术侧面（价格、高度、HMTC 桥、锐紧性与盲点、三层边界、松弛的定量）；\S\ref{sec:demark} 去标记；\S\ref{sec:boundary} 边界、逆向与冻结支线；附录~\ref{app:audit} 是审计表（自写模块的角色与退役清单，以及第三方引入的来源与许可）。正文的每条定理在仓库中都有已审计的 Lean 声明对应（附录~\ref{app:audit}）。
