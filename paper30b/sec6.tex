@@ -1,0 +1,121 @@
+% =====================================================================
+%  § 去标记：真概形层上的唯一性（label: sec:demark）
+% =====================================================================
+\section{去标记：真概形层上的唯一性}
+\label{sec:demark}
+
+判别式 $\DD$ 在前两节决定了规则 $D_c=\sigma+c\pi^*\DD$ 的阈值与合法性；本节回答其逆问题：只保留极化对 $(X,A)$ 而忘掉标记 $(\pi,\sigma)$ 后，标记能否唯一恢复（定理~\ref{thm:demark}）。依据是 $\pi^*\DD=12\,k_B$（$k_B=\pi^*(-K_B)$）与 $A\cdot F=1$ 的数值链；我们区分抽象条件定理、点集模型上的无条件定理与真概形上的残余条件定理。
+
+\subsection{假设清单：$21$ 数据、$25$ 条件与核心 $22$ 条}
+
+\begin{definition}[去标记输入]\label{def:demark-input}
+设 $X,B,B'$ 为类型，$N$ 为加法交换群（数值类群），$\mathrm{Div}$ 为有效除子幺半群。去标记输入由 $21$ 个数据字段与 $25$ 条命题条件组成。
+(i) \textbf{$21$ 个数据字段}（$4+1+7+4+5=21$）：
+\[
+\begin{gathered}
+\pi,\ \pi',\ \sigma,\ \sigma'\ ;\quad I\ ;\quad
+A,\ s_\sigma,\ s_{\sigma'},\ k_B,\ k_{B'},\ D_{1/12},\ b\ ;\\
+F',\ \deg C,\ \mathrm{IsCurveB},\ \mathrm{IsCurveX}\ ;\quad
+\mathrm{h0},\ \mathrm{h0}_\omega,\ \sigma_d,\ \mathrm{supp},\ \sim .
+\end{gathered}
+\]
+其中 $\sigma,\sigma'$ 为截面集合，$s_\sigma,s_{\sigma'}$ 为其数值类（配对中写 $\sigma,\sigma'$ 时即指其类）；$D_{1/12}$ 为类 $\sigma+k_B$（对应除子 $\sigma+\frac1{12}\pi^*\DD$）；$F'$ 为纤维类函数，$\mathrm{h0},\mathrm{h0}_\omega$ 为抽象 $h^0$ 函数（其值下文记作 $h^0$ 与 $h^0_\omega$），$\sim$ 为线性等价。
+(ii) \textbf{$25$ 条命题条件}（$9+8+8=25$）：
+\begin{enumerate}\itemsep1pt
+  \item \textbf{数值组（$9$ 条）}：$b\ge2$；$A=\sigma+bk_B$；$A=\sigma'+bk_{B'}$；$D_{1/12}=\sigma+k_B$；$\sigma'\cdot F'=1$；$k_{B'}\cdot F'=0$；$D_{1/12}\cdot F'\ge0$（nef）；$k_B\cdot F'=\deg C$（投影公式）；像 $C_{b'}:=\pi(\pi'^{-1}\{b'\})$ 为曲线时 $\deg C\ge3$。
+  \item \textbf{几何与截面组（$8$ 条）}：$\pi$ 满射；$\pi'$ 纤维不可约曲线；$\pi$ 纤维不可约曲线；不可约曲线包含反对称；像点二分（$C_{b'}$ 非曲线则为单点集）；$\sigma$ 是截面（$\pi(\sigma)=B$ 且单射）；$\sigma'$ 是截面（$\pi'(\sigma')=B'$ 且单射）；Fano 刚性（$\alpha\circ\pi=\pi'\Rightarrow\alpha$ 双射）。
+  \item \textbf{上同调与支集组（$8$ 条）}：$h^0(0)=1$；$h^0((r+1)\sigma_d)\le h^0(r\sigma_d)+h^0_\omega(r+1)$；$h^0_\omega(r+1)=0$；$h^0(D)\ge1$（$h^0>0$）；$h^0(U)=1$ 且 $V\sim U\Rightarrow V=U$（线性系唯一）；$m\ge1\Rightarrow\mathrm{supp}(m\sigma_d)=\mathrm{supp}(\sigma_d)$；$\mathrm{supp}(\sigma_d)=\sigma$；“第二成员”条件 \texttt{hsecond}（$\sigma'\ne\sigma\Rightarrow\forall m\ge1\,\exists E\sim m\sigma_d,\ \sigma'\subseteq\mathrm{supp}E$）。
+\end{enumerate}
+\end{definition}
+
+\begin{proposition}[三条由其余 $22$ 条推出的条件]\label{prop:derived-three}
+$25$ 条中的 $\pi$ 满射、Fano 刚性（$\alpha$ 双射）与 $\pi'$ 纤维不可约三条是其余 $22$ 条的推论。余下的 $22$ 条称为\textbf{核心清单}。
+\end{proposition}
+
+\begin{proof}[证明要点]
+由两截面条件立得 $\pi,\pi'$ 满射。由命题~\ref{prop:codim2-chain}（只用数值组）知 $C_{b'}$ 非曲线、故为单点，$\pi$ 在 $\pi'$ 纤维上常值，由 $\pi'$ 满射得 $\beta:B'\to B$ 使 $\beta\circ\pi'=\pi$。用上同调组前四条归纳得 $h^0(r\sigma_d)=1$；若 $\sigma'\ne\sigma$，\texttt{hsecond} 在 $m=1$ 处给 $E\sim\sigma_d$ 含 $\sigma'$，线性系唯一性与支集条件给 $\sigma'\subseteq\sigma$。对满足 $\alpha\circ\pi=\pi'$ 的 $\alpha$，由满射性逐点验算得 $\beta\circ\alpha=\mathrm{id}_B$、$\alpha\circ\beta=\mathrm{id}_{B'}$，故 $\alpha$ 双射（Fano 刚性得证）。再证 $\beta$ 单射：若 $\beta(b'_1)=\beta(b'_2)$，取 $x_i\in\sigma'$ 使 $\pi'(x_i)=b'_i$，则 $x_i\in\sigma$ 且 $\pi(x_i)=\beta(b'_i)$ 相等，由 $\pi$ 在 $\sigma$ 上单射得 $x_1=x_2$。于是 $\pi'^{-1}\{b'\}=\pi^{-1}\{\beta(b')\}$（由 $\beta(\pi'x)=\pi x$ 与 $\beta$ 单射双向等价），右端不可约曲线，左端亦然。
+\end{proof}
+
+\begin{remark}[极小性与九条数值条件]\label{rem:minimality}
+核心 $22$ 条彼此不可推：对每条 $P_i$（$1\le i\le22$）都有具体数据使其余 $21$ 条成立而 $P_i$ 失败，共 $22$ 个极小性证书（内核已证）。\texttt{hsecond} 的证书用两条不同截面构造；$22$ 条齐备时定理迫使 $\sigma'=\sigma$，使其前件永假而空虚真，与极小性（仅问其余 $21$ 条能否推出它）不矛盾。在结构化族上证出其中 $13$ 条（上同调支集 $8$ 条加几何集合性质 $5$ 条）后，只剩 $9$ 条数值条件（命题~\ref{prop:pointset-unconditional}）。
+\end{remark}
+
+\subsection{数值链、纤维相等与截面唯一性}
+
+\begin{proposition}[数值链：像不是曲线]\label{prop:codim2-chain}
+在数值组 $9$ 条与像点二分下，像 $C_{b'}=\pi(\pi'^{-1}\{b'\})$ 对任意 $b'$ 都不是底上曲线，故为单点集 $\{p\}$。
+\end{proposition}
+
+\begin{proof}[证明要点]
+反设 $C_{b'}$ 是曲线。由 $A=\sigma'+bk_{B'}$ 及截面、底拉回交数得 $A\cdot F'=1$。又由 $A=\sigma+bk_B$ 与 $D_{1/12}=\sigma+k_B$ 得分解 $A=D_{1/12}+(b-1)k_B$。用双线性、nef 性 $D_{1/12}\cdot F'\ge0$、投影公式 $k_B\cdot F'=\deg C$、$b\ge2$ 与度数界 $\deg C\ge3$（仅 $\PP^2$ 等，见注记~\ref{rem:dp-gen}）得
+\[
+1=A\cdot F'=D_{1/12}\cdot F'+(b-1)\deg C\ge0+(b-1)\cdot3\ge3 ,
+\]
+矛盾。故 $C_{b'}$ 非曲线，像点二分给出单点像。
+\end{proof}
+
+\begin{theorem}[核心清单下的去标记唯一性]\label{thm:demark-abstract}
+在 $21$ 个数据字段与 $22$ 条核心命题条件下，$\sigma'=\sigma$，且存在等价 $\alpha:B\simeq B'$ 使 $\pi'=\alpha\circ\pi$。
+\end{theorem}
+
+\begin{proof}[证明要点]
+由命题~\ref{prop:derived-three}，原 $25$ 条均已可用。分四步：
+(1) 由命题~\ref{prop:codim2-chain} 与像点二分得 $\pi(\pi'^{-1}\{b'\})=\{p\}$，故 $\pi'^{-1}\{b'\}\subseteq\pi^{-1}\{p\}$；两端均不可约曲线，包含反对称给出集合等式 $\pi'^{-1}\{b'\}=\pi^{-1}\{p\}$。于是 $\pi(x)=\pi(y)\Rightarrow\pi'(x)=\pi'(y)$。
+(2) 由 $\pi$ 满射与相容性定义 $\alpha:B\to B'$ 使 $\alpha\circ\pi=\pi'$；Fano 刚性给 $\alpha$ 双射（记为等价 $\alpha:B\simeq B'$）。同理有 $\beta:B'\to B$ 使 $\beta\circ\pi'=\pi$ 且 $\beta=\alpha^{-1}$。
+(3) 对 $r$ 归纳证 $h^0(r\sigma_d)=1$：$h^0(0)=1$；归纳步由长正合不等式与 Kodaira 消失得
+\[
+h^0((r+1)\sigma_d)\le h^0(r\sigma_d)+h^0_\omega(r+1)=1+0=1,
+\]
+再由 $h^0>0$ 夹逼得等号（源于除子短正合列与 Fano 底消失）。
+(4) 因 $\pi'=\alpha\circ\pi$ 且 $\alpha$ 双射，$\sigma'$ 也是 $\pi$ 的截面（像为 $B$，且在 $\sigma'$ 上 $\pi$ 单射）。若 $\sigma'\ne\sigma$，用 \texttt{hsecond} 在 $m=2$ 处取 $E\sim2\sigma_d$ 含 $\sigma'$；由 $h^0(2\sigma_d)=1$ 与线性系唯一得 $E=2\sigma_d$，支集条件给 $\sigma'\subseteq\sigma$。反向任取 $x\in\sigma$，由 $\pi(\sigma')=B$ 取 $y\in\sigma'$ 使 $\pi(y)=\pi(x)$，因 $y\in\sigma$ 且 $\pi$ 在 $\sigma$ 单射得 $x=y\in\sigma'$。故 $\sigma'=\sigma$，与假设矛盾，从而 $\sigma'=\sigma$ 且 $\pi'=\alpha\circ\pi$。
+\end{proof}
+
+\begin{remark}[del Pezzo 底与参数化边界]\label{rem:dp-gen}
+$\deg C\ge3$ 是 $\PP^2$（$-K_B=3H$）的特征；一般 del Pezzo 只有 $(-K_B)\cdot C\ge1$。记反典范最小曲线度数下界为 $m_0\ge1$，链给出 $1\ge(b-1)m_0$，故需 $(b-1)m_0\ge2$：$m_0=1$ 需 $b\ge3$，$m_0=2$（$\PP^1\times\PP^1$）时 $b\ge2$ 即可；$m_0=1,b=2$ 无矛盾。十类 del Pezzo 最小极化参数与扭安全量词推广（\texttt{hsecond} 弱化为存在某个 $m\ge1$）已作为参数化条件定理形式化，并有组合反例：$r$-扭模型（$r\sigma'\sim r\sigma$、$2\sigma'\not\sim2\sigma$）显示存在量词更弱；非 $(1,b)$（$A\cdot F=2$）与不同 $b$ 分解（$A=\sigma+2k_B=\sigma'+3k_{B'}$）反例显示假设不可去（概形实例未构造）。
+\end{remark}
+
+\subsection{真概形层模型 $X_{f,g}$（$m=3$）与残余字段}
+
+\begin{proposition}[真概形模型与已接上的字段]\label{prop:scheme-model-built}
+对域 $k$ 与次数 $4m,6m$（$m=3$ 为 $12,18$）的齐次 $f,g$，存在真概形射影丛 $P=\PP_{\PP^{2}_k}(\OO\oplus\OO(6)\oplus\OO(9))$（一般 $m$ 为 $\OO\oplus\OO(2m)\oplus\OO(3m)$）、真闭子概形 $X_{f,g}\subset P$、底概形 $B$（同构于 $\PP^{2}_k$ 标准方案）、真态射 $\pi:X_{f,g}\to B$ 与截面 $\sigma:B\to X_{f,g}$（$[0:1:0]$）使 $\pi\circ\sigma=\mathrm{id}_B$，且已证：闭浸入与截面条件；$\OO_P(1)$ 全局截面分解对应 $\OO\oplus L^{-2}\oplus L^{-3}$（$1$ 维）；闭 $k$ 点纤维方程、代数闭域上纤维无穷且含异于 $\sigma(b)$ 的点；局部非零因子截面理想与理想等式 $\mathrm{div}(v)=3\sigma$；$h^0_\omega$ 为真 Zariski 层上同调维数且 $h^0_\omega(r+1)=0$（Kodaira 消失）。建造不假设平滑性或 $\DD\not\equiv0$。
+接入核心清单后，已接上的字段为 $\pi$、$\sigma$、\texttt{hsec}（截面条件）、$h^0_\omega$ 与 $h^0_\omega$ 消失（$3$ 数据加 $2$ 命题条件）。
+\end{proposition}
+
+\begin{proof}[证明要点]
+底三卡与九张纤维卡 $\Spec k[s,t,a,b]$ 按单位 $u_{ij}$ 与加权标度粘合成真概形与 $\mathrm{Proj}$ 方案同构；卡上 Weierstrass 方程差单位给出闭浸入。逐卡验算 $\pi\circ\sigma=\mathrm{id}_B$ 与截面单射；Čech 计算负次数全局截面平凡给出 $\OO_P(1)$ 分解。闭点代入得纤维方程与无穷性；非零因子主理想幂等式给出 $\mathrm{div}(v)=3\sigma$；$h^0_\omega$ 与消失直接取自层上同调定理。
+\end{proof}
+
+\begin{theorem}[真概形模型上的条件去标记定理]\label{thm:C-model}
+设 $X_{f,g},\pi,\sigma$ 为命题~\ref{prop:scheme-model-built} 的真概形模型（$m=3$）。若残余接口 \texttt{WeierstrassCY3Demarking\allowbreak{}Residual} 有实例 $R$，则 $\sigma'=\sigma_{\mathrm{set}}$（真零截面像），且存在类型等价 $\alpha:B\simeq B'$ 使 $\pi'=\alpha\circ\pi$。这是条件定理。
+\end{theorem}
+
+\begin{proof}[证明要点]
+在 $X_{f,g}$ 底层类型上，模型给 $3$ 数据与 $2$ 命题条件，$R$ 给其余 $18$ 数据与 $20$ 命题条件，组成 $21+22$ 核心清单，代入定理~\ref{thm:demark-abstract} 即得。
+\end{proof}
+
+\begin{remark}[残余字段清单与诚实状态]\label{rem:residual}
+残余接口 \texttt{WeierstrassCY3Demarking\allowbreak{}Residual} 保留 $18$ 个数据参数（$\pi',\sigma'$、$I$、六个数值类与 $b$、纤维类与 $\deg C$、两谓词、$\mathrm{h0},\sigma_d,\mathrm{supp}$ 与线性等价：$2+1+7+2+2+4=18$）与 $20$ 条残余命题条件（四块，$6+9+3+2=20$）：
+\begin{enumerate}\itemsep1pt
+  \item \textbf{$R^{0}\pi_*\OO_X(m\sigma)=\OO_B$ 相关（$6$ 条）}：$h^0(0)=1$、长正合、$h^0>0$、线性系唯一及两条支集条件。直像 $\pi_*\OO_{X_{f,g}}(m\sigma)\cong\OO_B$（给 $h^0(X,m\sigma)=1$）未证，且除子短正合列长正合与截面伴随在当前 \texttt{v4.34.1}、Aglib 下未接入；局部 $\mathrm{div}(v)=3\sigma$ 不能替代它们。
+  \item \textbf{NS 相交配对与数值界（$9$ 条）}：数值组全部 $9$ 条，连同真 $\NS(X_{f,g})$ 相交配对 $I$（当前为参数配对）；跨版本借用受 \texttt{v4.34.1} 与外部 \texttt{v4.36.0} 差异限制。
+  \item \textbf{\texttt{hF} 曲线/反对称/像点（$3$ 条）}：$\pi$ 纤维不可约曲线、包含反对称、像点二分，连同曲线谓词；闭点方程与无穷性尚未提升为概形不可约性。
+  \item \textbf{第二纤维化与 \texttt{hsecond}（$2$ 条）}：第二截面条件与 \texttt{hsecond}，连同 $\pi',\sigma'$（及 $B'$）。
+\end{enumerate}
+\textbf{模型均为真概形与真态射，这些残留字段仍未证出。}要得真 $X_{f,g}$ 上的无条件定理必须证出以上全部残余字段；接口中的 $\alpha$ 是类型等价（双射），提升为概形同构还需态射层论证。
+
+\textbf{后续进展：}真概形层上的 $20$ 条残余命题中，已有 $11$ 条由定理 discharge（$hb$、$hA$、$hDnef\_def$、$hF\_curve$、$hcurve\_antisym$、$h0\_zero$、$hLES$、$h0\_pos$、$hlinSys\_unique$、$hsupp\_smul$、$hsupp\_{\sigma}d$），对一般 $(\pi',\sigma')$ 只剩 $9$ 条（$hA'$、$hsigF$、$hkBF'$、$hnef$、$hproj$、$hdeg$、$himage\_point$、$hsec'$、$hsecond$）；在对角自纤维化数据（$\pi'=\pi$、$\sigma'=\sigma$）上这 $9$ 条也全部证出，于是该模型上 $22$ 条全证，并有零假设推论（自纤维化的去标记）。诚实缺口三条：没有 sheaf 层的 $R^0\pi\_*\OO_X(m\sigma)$ 同构或粘连 $X$ 上的 \texttt{Sheaf.H}（$h^0$ 取 Čech 推前模的秩，已证等于底上 \texttt{Sheaf.H} 维数之和）；$I$ 是显式的单模格配对模型，不是由三维 $\mathrm{NS}(X)$ 相交积导出的；非对角 $(\pi',\sigma')$ 的 $9$ 条仍开放。
+\end{remark}
+
+\subsection{具体点集模型上 $22$ 条全部被证出（无条件）}
+
+\begin{proposition}[点集模型上的无条件版本]\label{prop:pointset-unconditional}
+取 $X$ 为 $\PP^{2}_k\times\mathbb A^{1}_k$ 的点集，$\pi=\pi'$ 为第一投影，$\sigma=\sigma'=\{(b,0)\}$，除子类型取 $\mathbb N\times\mathbb N$ 等组合数据。在该具体模型上 $22$ 条核心条件（及原 $25$ 条）全部被证出（无 命题 假设），去标记结论无条件成立。
+\end{proposition}
+
+\begin{proof}[证明要点]
+在结构化族（$10$ 数据固定、$11$ 参数保留）上统一证 $13$ 条，再在吹起模型上证 $9$ 条数值条件。
+(1) 统一 $13$ 条：$h^0$ 取 $\PP^{2}_k$ 上扭曲线丛真 Zariski 层上同调维数（$\binom{t+2}{2}$ 是定理非定义），$h^0_\omega$ 为真 $\omega_{\PP^{2}}$ 上同调维数并由 Kodaira 消失得 $0$；唯一性与正性成立。长正合不等式由相干层任意短正合列的真长正合列经秩—零化度与有限性证明并在超平面列实例化。支集两条由平行曲线给出；\texttt{hsecond} 因定义 $\sigma'=\sigma$、前件永假而矛盾法空虚证出（无循环）。此 $8$ 条加几何集合性质 $5$ 条（两截面条件、竖直线不可约、反对称、像单点）共 $13$ 条。
+(2) 数值 $9$ 条：$I$ 取吹起格 Euler 相交（$H^{2}=1,E^{2}=-1$，$F'=H-E=(1,-1)$），取 $k_B=(1,0)$、$s_\sigma=(3,-4)$、$A=(5,-4)$、$D_{1/12}=(4,-4)$、$b=2$、$\deg C=1$ 及相容截面类：直接验算分解、$b\ge2$、截面交、$k_{B'}\cdot F'=0$、nef 与投影公式成立；度数界因像为单点而空虚成立。故 $13+9=22$ 条全证出，得无条件模型唯一性。
+\end{proof}
+
+点集模型中 $X$ 非 CY3 且 $\sigma'=\sigma$ 按定义成立，$h^0$ 是底 $\PP^{2}_k$ 上同调维数而非 $X$ 上的 $h^0$；无条件结果只证清单可满足，真 $X_{f,g}$ 上的定理~\ref{thm:demark} 仍由注记~\ref{rem:residual} 刻画。回到主线，$\pi^*\DD=12k_B$ 使 $D_{b/12}$ 类为 $\sigma+bk_B$，数值链由次数比 $12:1$ 驱动。形式化对应见附录~\ref{app:audit}。
