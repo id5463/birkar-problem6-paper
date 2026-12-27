@@ -7,15 +7,15 @@
 
 \subsection{环境与门禁}
 
-环境为 Lean~4 \cite{Lean4} \texttt{v4.\allowbreak{}34.\allowbreak{}1}、Mathlib \cite{Mathlib} \texttt{d13f23b7}、Aglib \cite{Aglib} \texttt{4f65be4e}。仓库 \cite{BirkarRepo} 在 最终合并提交 \texttt{0a87ab00}（PR~\#27--\#82，最终门禁运行 \texttt{51954289899}）；仓库共 \textbf{398} 个 \texttt{.\allowbreak{}lean} 文件（自写 $94+$ \texttt{Ports/\allowbreak{}} $3+$ \texttt{Vendor/\allowbreak{}} $301$）。\texttt{gate.\allowbreak{}sh} 先剥注释字符串扫 \texttt{Birkar\allowbreak{}Problem6/\allowbreak{}} 下 $396$ 个加根 \texttt{Birkar\allowbreak{}Problem6.\allowbreak{}lean} 共 \textbf{397} 个文件（不含 \texttt{Audit.\allowbreak{}lean} 故 $397\ne398$）禁 \texttt{sorry}、\texttt{admit}、\texttt{axiom}、\texttt{implemented\_\allowbreak{}by}、\texttt{extern}，再跑 \texttt{Audit.\allowbreak{}lean} 核对行数等于指令数且只许 \texttt{propext}、\texttt{Classical.\allowbreak{}choice}、\texttt{Quot.\allowbreak{}sound}。两条门禁输出为：
-{\footnotesize\emergencystretch=3em\relax\noindent\texttt{OK: Scanned 397 Lean files; zero sorry/\allowbreak{}admit/\allowbreak{}axiom/\allowbreak{}implemented\_\allowbreak{}by/\allowbreak{}extern in code.\allowbreak{}}
+环境为 Lean~4 \cite{Lean4} \texttt{v4.\allowbreak{}34.\allowbreak{}1}、Mathlib \cite{Mathlib} \texttt{d13f23b7}、Aglib \cite{Aglib} \texttt{4f65be4e}。仓库 \cite{BirkarRepo} 在最终合并提交 \texttt{f98bb82b}（PR~\#27--\#93，最终门禁运行 \texttt{52078947046}）；仓库共 \textbf{409} 个 \texttt{.\allowbreak{}lean} 文件（自写 $105+$ \texttt{Ports/\allowbreak{}} $3+$ \texttt{Vendor/\allowbreak{}} $301$）。\texttt{gate.\allowbreak{}sh} 先剥注释字符串扫 \texttt{Birkar\allowbreak{}Problem6/\allowbreak{}} 下 $407$ 个加根 \texttt{Birkar\allowbreak{}Problem6.\allowbreak{}lean} 共 \textbf{408} 个文件（不含 \texttt{Audit.\allowbreak{}lean} 故 $408\ne409$）禁 \texttt{sorry}、\texttt{admit}、\texttt{axiom}、\texttt{implemented\_\allowbreak{}by}、\texttt{extern}，再跑 \texttt{Audit.\allowbreak{}lean} 核对行数等于指令数且只许 \texttt{propext}、\texttt{Classical.\allowbreak{}choice}、\texttt{Quot.\allowbreak{}sound}。两条门禁输出为：
+{\footnotesize\emergencystretch=3em\relax\noindent\texttt{OK: Scanned 408 Lean files; zero sorry/\allowbreak{}admit/\allowbreak{}axiom/\allowbreak{}implemented\_\allowbreak{}by/\allowbreak{}extern in code.\allowbreak{}}
 
-\texttt{OK: Audited 1785 declarations (53 axiom-free, 1732 using only subsets of ['Classical.\allowbreak{}choice', 'Quot.\allowbreak{}sound', 'propext']).\allowbreak{}}\par}
-前缀核对：\texttt{Birkar\allowbreak{}Problem6.\allowbreak{}*} $1704$ 条（StringTheory $864$、Rules $363$、TensorGeometry $187$、Ports $117$、UsageB $91$、Core $66$、Vendor $11$、Problem6Instance $5$），\texttt{OAI.\allowbreak{}*} $79$ 条，Aglib 核对 $2$ 条，共 $1704+79+2=1785$（$53+1732=1785$）。注意 \texttt{\#print axioms} 不查显式假设参数，零自定义公理不等于无条件定理。
+\texttt{OK: Audited 2074 declarations (57 axiom-free, 2017 using only subsets of ['Classical.\allowbreak{}choice', 'Quot.\allowbreak{}sound', 'propext']).\allowbreak{}}\par}
+前缀核对：\texttt{Birkar\allowbreak{}Problem6.\allowbreak{}*} $1993$ 条（StringTheory $1128$、Rules $363$、TensorGeometry $212$、Ports $117$、UsageB $91$、Core $66$、Vendor $11$、Problem6Instance $5$），\texttt{OAI.\allowbreak{}*} $79$ 条，Aglib 核对 $2$ 条，共 $1993+79+2=2074$（$57+2017=2074$）。注意 \texttt{\#print axioms} 不查显式假设参数，零自定义公理不等于无条件定理。
 
 \subsection{自写模块角色表}
 
-下表为一张逻辑总表（按 $92$ 个已入表的自写文件各占一行数据，恰 \textbf{92} 行；不含 \texttt{Ports/\allowbreak{}} 与 \texttt{Vendor/\allowbreak{}}）；其后又有两个自写结果型模块加入（列于表后附注），故自写文件共 $94$ 个，按目录排印并在换页处分段重复表头以便跨页。角色为：\textbf{结果型}（进正文，标 \S 节号）、\textbf{脚手架}（接口、消去链、辅助或管理，不占结果席位，标“—”）、\textbf{退役}（v1、冻结或非主线，标“—”，冻结归入退役）。个别脚手架/退役在 \S\ref{sec:boundary} 有一句回溯，仍不占结果席位。
+下表为一张逻辑总表（按 $92$ 个已入表的自写文件各占一行数据，恰 \textbf{92} 行；不含 \texttt{Ports/\allowbreak{}} 与 \texttt{Vendor/\allowbreak{}}）；其后又有 $13$ 个自写结果型模块加入（列于表后附注），故自写文件共 $105$ 个，按目录排印并在换页处分段重复表头以便跨页。角色为：\textbf{结果型}（进正文，标 \S 节号）、\textbf{脚手架}（接口、消去链、辅助或管理，不占结果席位，标“—”）、\textbf{退役}（v1、冻结或非主线，标“—”，冻结归入退役）。个别脚手架/退役在 \S\ref{sec:boundary} 有一句回溯，仍不占结果席位。
 
 {\scriptsize
 \setlength{\tabcolsep}{4pt}
@@ -166,7 +166,7 @@
 \noindent\begin{tabular}{@{}p{4.0cm}p{1.1cm}p{6.35cm}@{}}
 \hline
 模块（根目录） & 角色 & 正文与依据 \\ \hline
-\texttt{Audit.\allowbreak{}lean} & 脚手架 & —；1785 条公理审计登记入口 \\
+\texttt{Audit.\allowbreak{}lean} & 脚手架 & —；$2074$ 条公理审计登记入口 \\
 \texttt{Birkar\allowbreak{}Problem6.\allowbreak{}lean} & 脚手架 & —；库根 import 聚合入口 \\
 \texttt{External\allowbreak{}Citations.\allowbreak{}lean} & 脚手架 & —；出处登记台账（非定理模块） \\
 \texttt{Problem6\allowbreak{}Instance.\allowbreak{}lean} & 结果型 & \S\ref{sec:axioms}；具体函子规则实例 \\
@@ -174,9 +174,9 @@
 \end{tabular}
 }
 
-计数：目录数 $5+23+41+11+10+4=94$（\texttt{Core/\allowbreak{}}、\texttt{Rules/\allowbreak{}}、\texttt{String\allowbreak{}Theory/\allowbreak{}}、\texttt{Tensor\allowbreak{}Geometry/\allowbreak{}}、\texttt{Usage\allowbreak{}B/\allowbreak{}}、根目录）；角色为\textbf{结果型 $57$、脚手架 $24$、退役 $13$}（$57+24+13=94$）；表内 $92$ 行为结果型 $55$、脚手架 $24$、退役 $13$，表后附注两条新模块为结果型。
+计数：目录数 $5+23+51+12+10+4=105$（\texttt{Core/\allowbreak{}}、\texttt{Rules/\allowbreak{}}、\texttt{String\allowbreak{}Theory/\allowbreak{}}、\texttt{Tensor\allowbreak{}Geometry/\allowbreak{}}、\texttt{Usage\allowbreak{}B/\allowbreak{}}、根目录）；角色为\textbf{结果型 $68$、脚手架 $24$、退役 $13$}（$68+24+13=105$）；表内 $92$ 行为结果型 $55$、脚手架 $24$、退役 $13$，表后附注 $13$ 条新模块为结果型。
 
-表后附注（两个新加入的自写结果型模块）：\texttt{Scalar\allowbreak{}Disc\allowbreak{}Converse\allowbreak{}Del\allowbreak{}Pezzo}（终，标量判别式逆向扩到 $\PP^1\times\PP^1$ 与 $\mathrm{Bl}_r\PP^2$ 共十个光滑 del Pezzo 族，\S\ref{sec:boundary}）；\texttt{Weierstrass\allowbreak{}CY3\allowbreak{}Demarking\allowbreak{}Residual2}（终，真概形层残量包与零假设自纤维去标记，\S\ref{sec:demark}）。二者的声明均在 \(1785\) 条审计登记之内。
+\begingroup\sloppy 表后附注（$13$ 个未入表行的自写结果型模块；表内 $92$ 行加此 $13$ 条共 $105$ 个自写文件，其声明全部在 $2074$ 条审计登记之内）：\texttt{Scalar\allowbreak{}Disc\allowbreak{}Converse\allowbreak{}Del\allowbreak{}Pezzo}（标量判别式逆向扩到 $\PP^1\times\PP^1$ 与 $\mathrm{Bl}_r\PP^2$ 共十个光滑 del Pezzo 族的多项式／线性系模型层，\S\ref{sec:boundary}）；\texttt{Weierstrass\allowbreak{}CY3\allowbreak{}Demarking\allowbreak{}Residual2}（真概形层残量包与零假设自纤维去标记，\S\ref{sec:demark}）；\texttt{Weierstrass\allowbreak{}SigmaH0Sheaf}（$h^0$ 由 Čech 推前模秩升为 $\PP^2_k$ 上真 \texttt{Sheaf.\allowbreak{}H} 维数，\S\ref{sec:geometry}、\S\ref{sec:demark}）；\texttt{Scalar\allowbreak{}Disc\allowbreak{}Converse\allowbreak{}Function\allowbreak{}Field}（一般 $C(B)$ 的 Lang--Néron 边界桥、判别式刚性推论与诚实的 vendor 决策，\S\ref{sec:boundary}）；\texttt{HMTC\allowbreak{}Number\allowbreak{}Field\allowbreak{}Instances}（数域 $\QQ(i)$ 的位实例与非对角 $2\times2$、$3\times3$ 张量，\S\ref{sec:arithmetic}）；\texttt{P1xP1Scheme}（$\PP^1\times\PP^1$ 四仿射卡粘成概形与 $\OO(a,b)$ 转移单位，\S\ref{sec:boundary}）；\texttt{Weierstrass\allowbreak{}Demarking\allowbreak{}Hdeg}（\texttt{hdeg} 不可达的普遍定理与 \texttt{Residual2} 格实例，\S\ref{sec:demark}、\S\ref{sec:boundary}）；\texttt{Weierstrass\allowbreak{}Relative\allowbreak{}Canonical\allowbreak{}Global}（$\omega_{X/B}$ 三卡架的 Čech 上边缘粘合判据与全局平凡性，\S\ref{sec:geometry}）；\texttt{Weierstrass\allowbreak{}Fibre\allowbreak{}Irreducible}（任意域任意特征的 Weierstrass 纤维整性与强化纤维谓词，\S\ref{sec:geometry}、\S\ref{sec:demark}）；\texttt{Weierstrass\allowbreak{}CY3\allowbreak{}Demarking\allowbreak{}Residual3}（残余开放命题 $9\to7$：\texttt{hproj} 成定义、\texttt{himage\_\allowbreak{}point} 成定理，\S\ref{sec:demark}）；\texttt{Cy3\allowbreak{}Lct\allowbreak{}FNeZero\allowbreak{}Families}（$f\ne0$ 三族的显式 $\delta$-lct 阈值与 $f=0$ 双生对比，\S\ref{sec:boundary}）；\texttt{Cy3\allowbreak{}Lct\allowbreak{}Exhaustive\allowbreak{}3444}（$1/3444$ 的 Newton 边穷举、权证书与 $f\ne0$ 三族，\S\ref{sec:boundary}）；\texttt{BlrScheme}（$\mathrm{Bl}_1\PP^2=\mathbb F_1$ 四卡数据、指数层上闭链、中心理想拉回与 $\mathrm{Bl}_r\PP^2$ 线性系的 \texttt{Sheaf.\allowbreak{}H} 对接，\S\ref{sec:boundary}）。\par\endgroup
 
 \subsection{退役清单}
 
@@ -192,7 +192,7 @@
 
 \subsection{正文定理与 Lean 声明对照}
 
-下表与表后所列的\textbf{每一个代表声明，全部登记在 \texttt{Audit.\allowbreak{}lean} 的 \texttt{\#print axioms} 清单中}（在 $1785$ 条内），由 \texttt{gate.\allowbreak{}sh} 验证只含标准公理或无公理。表中只写末段短名，各唯一对应一条 \texttt{Birkar\allowbreak{}Problem6.\allowbreak{}*} 声明（已机器核对）。
+下表与表后所列的\textbf{每一个代表声明，全部登记在 \texttt{Audit.\allowbreak{}lean} 的 \texttt{\#print axioms} 清单中}（在 $2074$ 条内），由 \texttt{gate.\allowbreak{}sh} 验证只含标准公理或无公理。表中只写末段短名，各唯一对应一条 \texttt{Birkar\allowbreak{}Problem6.\allowbreak{}*} 声明（已机器核对）。
 
 {\scriptsize\emergencystretch=2em\setlength{\tabcolsep}{4pt}
 \noindent\begin{tabular}{@{}p{4.5cm}p{7.1cm}@{}}
@@ -203,16 +203,16 @@
 阈值（定理~\ref{thm:threshold-table}） & \texttt{kodaira\_\allowbreak{}delta\_\allowbreak{}lct\_\allowbreak{}eq\_\allowbreak{}one\_\allowbreak{}sixtieth\_\allowbreak{}II\_\allowbreak{}star}、\texttt{codim\allowbreak{}Two\_\allowbreak{}no\_\allowbreak{}uniform\_\allowbreak{}lct\_\allowbreak{}lower\_\allowbreak{}bound} \\
 HMTC 桥与锐紧（定理~\ref{thm:B-hmtc}、\ref{thm:hmtc-sharp}） & \texttt{uniform\_\allowbreak{}family\_\allowbreak{}codim1\_\allowbreak{}klt\_\allowbreak{}threshold}、\texttt{hmtc\_\allowbreak{}threshold\_\allowbreak{}sharp\_\allowbreak{}iff} \\
 比较、高度与函数域（\S\ref{sec:arithmetic}） & \texttt{weierstrass\_\allowbreak{}snf\_\allowbreak{}simultaneous\_\allowbreak{}comparison}、\texttt{price\_\allowbreak{}arch\_\allowbreak{}sylvester\allowbreak{}Cubic} \\
-去标记（定理~\ref{thm:demark-abstract}、\ref{thm:C-model}） & \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}core}、\texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}of\_\allowbreak{}residual} \\
+去标记（定理~\ref{thm:demark-abstract}、\ref{thm:C-model}） & \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}core}、\texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}of\_\allowbreak{}residual3} \\
 标量逆向与族（定理~\ref{thm:scalar-i0star}、\ref{thm:scalar-converse}） & \texttt{kummer\_\allowbreak{}sixth\_\allowbreak{}root\_\allowbreak{}trivial}、\texttt{scalar\allowbreak{}Disc\_\allowbreak{}derivation\_\allowbreak{}converse} \\
 \bottomrule
 \end{tabular}
 }
 
-\begingroup\sloppy 上游 \cite{OpenAIMath} 入审声明（省略前缀 \texttt{OAI.\allowbreak{}Number\allowbreak{}Theory.\allowbreak{}Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}}）如：\texttt{Cold\allowbreak{}Price.\allowbreak{}exists\_\allowbreak{}pf}、\allowbreak{}\texttt{Price.\allowbreak{}local\allowbreak{}Product\allowbreak{}Formula}、\allowbreak{}\texttt{Price.\allowbreak{}Model.\allowbreak{}cold\_\allowbreak{}limit}。未形式化项——G（\cite{ATG} Corollary~5.9）、A（\cite{SimAdelic} Theorem~1.3）、Kollár Def.--Thm.~4.7（\cite{KollarModuli}）、一般 $C(B)$ Lang--Néron、方案层 \texttt{slc} 及 \texttt{docs/\allowbreak{}} 的 $10^{-1347.24}$、$1/3444$ 下界——不作公理进入证明项。\par\endgroup
+\begingroup\sloppy 上游 \cite{OpenAIMath} 入审声明（省略前缀 \texttt{OAI.\allowbreak{}Number\allowbreak{}Theory.\allowbreak{}Extended\allowbreak{}Riemann\allowbreak{}Hypothesis.\allowbreak{}}）如：\texttt{Cold\allowbreak{}Price.\allowbreak{}exists\_\allowbreak{}pf}、\allowbreak{}\texttt{Price.\allowbreak{}local\allowbreak{}Product\allowbreak{}Formula}、\allowbreak{}\texttt{Price.\allowbreak{}Model.\allowbreak{}cold\_\allowbreak{}limit}。未形式化项——G（\cite{ATG} Corollary~5.9）、A（\cite{SimAdelic} Theorem~1.3）、Kollár Def.--Thm.~4.7（\cite{KollarModuli}）、一般 $C(B)$ Lang--Néron、方案层 \texttt{slc}、\texttt{docs/\allowbreak{}} 的 $10^{-1347.24}$ 及 $g_{3444}$ 的全局证书（$1/3444$ 的 Newton 边穷举与权证书已形式化，全局 $\mathrm{lct}=1/3444$ 仍为 prose）——不作公理进入证明项。\par\endgroup
 
-\subsection{为什么 94 个里只有约 57 个进正文}
+\subsection{为什么 105 个里只有约 68 个进正文}
 
-结果型恰 \textbf{57} 个，在正文共对应 $70$ 处节号（$45$ 个对 $1$ 节、$11$ 个跨 $2$ 节、$1$ 个跨 $3$ 节：$45+11+1=57$，$45\times1+11\times2+1\times3=70$），跨节因基础结果服务多条主线。
+结果型恰 \textbf{68} 个，在正文共对应 $84$ 处节号（$53$ 个对 $1$ 节、$14$ 个跨 $2$ 节、$1$ 个跨 $3$ 节：$53+14+1=68$，$53\times1+14\times2+1\times3=84$），跨节因基础结果服务多条主线。
 
 其余 $37$ 个为脚手架 $24$ 与退役 $13$。\textbf{脚手架}含规则接口包装、中间消去链（终点已入结果型）、局部引理、同步与回溯接口件，以及根目录台账/聚合/审计入口（非定理模块）。\textbf{退役}因 \texttt{d=1} 属原文机制、v1 被取代或非主线退出。这是审计归属而非质量评判。
