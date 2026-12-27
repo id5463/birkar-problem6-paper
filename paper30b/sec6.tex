@@ -86,24 +86,28 @@ $\deg C\ge3$ 是 $\PP^2$（$-K_B=3H$）的特征；一般 del Pezzo 只有 $(-K_
 \end{proof}
 
 \begin{theorem}[真概形模型上的条件去标记定理]\label{thm:C-model}
-设 $X_{f,g},\pi,\sigma$ 为命题~\ref{prop:scheme-model-built} 的真概形模型（$m=3$）。若残余接口 \texttt{WeierstrassCY3Demarking\allowbreak{}Residual} 有实例 $R$，则 $\sigma'=\sigma_{\mathrm{set}}$（真零截面像），且存在类型等价 $\alpha:B\simeq B'$ 使 $\pi'=\alpha\circ\pi$。这是条件定理。
+设 $X_{f,g},\pi,\sigma$ 为命题~\ref{prop:scheme-model-built} 的真概形模型（$m=3$）。若缩减残余接口 \texttt{WeierstrassCY3Demarking\allowbreak{}Residual3} 有实例 $R$（$5$ 个数据字段与 $7$ 条命题条件，见注记~\ref{rem:residual}），则 $\sigma'=\sigma_{\mathrm{set}}$（真零截面像），且存在类型等价 $\alpha:B\simeq B'$ 使 $\pi'=\alpha\circ\pi$。这是条件定理。
 \end{theorem}
 
 \begin{proof}[证明要点]
-在 $X_{f,g}$ 底层类型上，模型给 $3$ 数据与 $2$ 命题条件，$R$ 给其余 $18$ 数据与 $20$ 命题条件，组成 $21+22$ 核心清单，代入定理~\ref{thm:demark-abstract} 即得。
+在 $X_{f,g}$ 底层类型上，模型给 $16$ 数据与 $15$ 命题条件（其中 \texttt{hproj} 按定义为 \texttt{rfl}、\texttt{himage\_point} 由 \texttt{hsec'} 证出），$R$ 给其余 $5$ 数据与 $7$ 命题条件，组成 $21+22$ 核心清单，代入定理~\ref{thm:demark-abstract} 即得。
 \end{proof}
 
 \begin{remark}[残余字段清单与诚实状态]\label{rem:residual}
-残余接口 \texttt{WeierstrassCY3Demarking\allowbreak{}Residual} 保留 $18$ 个数据参数（$\pi',\sigma'$、$I$、六个数值类与 $b$、纤维类与 $\deg C$、两谓词、$\mathrm{h0},\sigma_d,\mathrm{supp}$ 与线性等价：$2+1+7+2+2+4=18$）与 $20$ 条残余命题条件（四块，$6+9+3+2=20$）：
+原始残余接口 \texttt{Weierstrass\allowbreak{}CY3\allowbreak{}Demarking\allowbreak{}Residual} 保留 $18$ 个数据参数（$\pi',\sigma'$、$I$、六个数值类与 $b$、纤维类与 $\deg C$、两谓词、$\mathrm{h0},\sigma_d,\mathrm{supp}$ 与线性等价：$2+1+7+2+2+4=18$）与 $20$ 条残余命题条件（四块，$6+9+3+2=20$）：
 \begin{enumerate}\itemsep1pt
-  \item \textbf{$R^{0}\pi_*\OO_X(m\sigma)=\OO_B$ 相关（$6$ 条）}：$h^0(0)=1$、长正合、$h^0>0$、线性系唯一及两条支集条件。直像 $\pi_*\OO_{X_{f,g}}(m\sigma)\cong\OO_B$（给 $h^0(X,m\sigma)=1$）未证，且除子短正合列长正合与截面伴随在当前 \texttt{v4.34.1}、Aglib 下未接入；局部 $\mathrm{div}(v)=3\sigma$ 不能替代它们。
-  \item \textbf{NS 相交配对与数值界（$9$ 条）}：数值组全部 $9$ 条，连同真 $\NS(X_{f,g})$ 相交配对 $I$（当前为参数配对）；跨版本借用受 \texttt{v4.34.1} 与外部 \texttt{v4.36.0} 差异限制。
-  \item \textbf{\texttt{hF} 曲线/反对称/像点（$3$ 条）}：$\pi$ 纤维不可约曲线、包含反对称、像点二分，连同曲线谓词；闭点方程与无穷性尚未提升为概形不可约性。
+  \item \textbf{$R^{0}\pi_*\OO_X(m\sigma)=\OO_B$ 相关（$6$ 条）}：$h^0(0)=1$、长正合、$h^0>0$、线性系唯一及两条支集条件。直像 $\pi_*\OO_{X_{f,g}}(m\sigma)\cong\OO_B$（给 $h^0(X,m\sigma)=1$）在 $X$ 侧仍未证，除子短正合列长正合与截面伴随在当前 \texttt{v4.34.1}、Aglib 下未接入；局部 $\mathrm{div}(v)=3\sigma$ 不能替代它们。底侧的 $h^0$ 已由 Čech 推前模的秩升为 $\PP^2_k$ 上真 \texttt{Sheaf.H} 维数（\texttt{Weierstrass\allowbreak{}SigmaH0Sheaf}，PR~\#83），且两种算法已证相等。
+  \item \textbf{NS 相交配对与数值界（$9$ 条）}：数值组全部 $9$ 条，连同真 $\NS(X_{f,g})$ 相交配对 $I$（当前为 $\ZZ^3$ 上显式的单模格配对模型，不由三维 $\NS(X)$ 相交积导出）；跨版本借用受 \texttt{v4.34.1} 与外部 \texttt{v4.36.0} 差异限制。
+  \item \textbf{\texttt{hF} 曲线/反对称/像点（$3$ 条）}：$\pi$ 纤维不可约曲线、包含反对称、像点二分，连同曲线谓词；闭点方程与无穷性尚未提升为粘连概形上的拓扑不可约性（仿射纤维整性已在任意域、任意特征、$k$-有理基点上证出，见 \texttt{Weierstrass\allowbreak{}Fibre\allowbreak{}Irreducible}）。
   \item \textbf{第二纤维化与 \texttt{hsecond}（$2$ 条）}：第二截面条件与 \texttt{hsecond}，连同 $\pi',\sigma'$（及 $B'$）。
 \end{enumerate}
 \textbf{模型均为真概形与真态射，这些残留字段仍未证出。}要得真 $X_{f,g}$ 上的无条件定理必须证出以上全部残余字段；接口中的 $\alpha$ 是类型等价（双射），提升为概形同构还需态射层论证。
 
-\textbf{后续进展：}真概形层上的 $20$ 条残余命题中，已有 $11$ 条由定理 discharge（$hb$、$hA$、$hDnef\_def$、$hF\_curve$、$hcurve\_antisym$、$h0\_zero$、$hLES$、$h0\_pos$、$hlinSys\_unique$、$hsupp\_smul$、$hsupp\_{\sigma}d$），对一般 $(\pi',\sigma')$ 只剩 $9$ 条（$hA'$、$hsigF$、$hkBF'$、$hnef$、$hproj$、$hdeg$、$himage\_point$、$hsec'$、$hsecond$）；在对角自纤维化数据（$\pi'=\pi$、$\sigma'=\sigma$）上这 $9$ 条也全部证出，于是该模型上 $22$ 条全证，并有零假设推论（自纤维化的去标记）。诚实缺口三条：没有 sheaf 层的 $R^0\pi\_*\OO_X(m\sigma)$ 同构或粘连 $X$ 上的 \texttt{Sheaf.H}（$h^0$ 取 Čech 推前模的秩，已证等于底上 \texttt{Sheaf.H} 维数之和）；$I$ 是显式的单模格配对模型，不是由三维 $\mathrm{NS}(X)$ 相交积导出的；非对角 $(\pi',\sigma')$ 的 $9$ 条仍开放。
+\textbf{从 \texttt{Residual2} 到 \texttt{Residual3}：$9\to7$。}真概形层上的 $20$ 条残余命题中，\texttt{Residual2}（PR~\#82）已由定理 discharge $11$ 条（$hb$、$hA$、$hDnef\_def$、$hF\_curve$、$hcurve\_antisym$、$h0\_zero$、$hLES$、$h0\_pos$、$hlinSys\_unique$、$hsupp\_smul$、$hsupp\_{\sigma}d$），对一般 $(\pi',\sigma')$ 只剩 $9$ 条（$hA'$、$hsigF$、$hkBF'$、$hnef$、$hproj$、$hdeg$、$himage\_point$、$hsec'$、$hsecond$），在对角自纤维化数据（$\pi'=\pi$、$\sigma'=\sigma$）上这 $9$ 条也全部证出。\texttt{Residual3}（PR~\#91）再把它压到 $7$ 条：\textbf{\texttt{hproj} 变成 \texttt{rfl}}——$\deg C$ 不再是自由数据，而按定义取 $I\,k_B\,F'$，投影公式遂成恒等式；\textbf{\texttt{himage\_point} 由 \texttt{hsec'} 直接证出}——代价是曲线谓词 $\mathrm{IsCurveB}$ 被钉死为 \texttt{Set.\allowbreak{}Nontrivial}（“至少两个不同点”），不再是任意谓词。于是接口只剩 $5$ 个数据字段（$\pi'$、$\sigma'$、$\mathrm{sigCls}'$、$k_{B'}$、纤维类）与 $7$ 条命题条件（$hA'$、$hsigF$、$hkBF'$、$hnef$、$hdeg$、$hsec'$、$hsecond$）；接口带装配与遗忘映射 \texttt{.toDemarkingCore}、\texttt{.toResidual2}，条件定理即 \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}of\_\allowbreak{}residual3}，对角自模型给出 \texttt{weierstrass\allowbreak{}CY3\allowbreak{}Demarking\allowbreak{}Residual3Self}、\texttt{weierstrass\allowbreak{}Demarking\allowbreak{}CoreFull3} 与 \texttt{weierstrass\_\allowbreak{}cy3\_\allowbreak{}demarking\_\allowbreak{}self3}（自纤维化上的零假设去标记，$22$ 条全证）。
+
+\textbf{\texttt{hdeg} 不能变成定理。}它只是把“像不是曲线”换了个写法（\texttt{residual3\_\allowbreak{}hdeg\_\allowbreak{}iff\_\allowbreak{}nonCurveB}：$hdeg$ 等价于 $\pi$ 在 $\pi'$-纤维上为常值）。退化证书 \texttt{residual2\_\allowbreak{}hdeg\_\allowbreak{}independent} 在真 $X_{f,g}$ 的对角数据（$\pi'=\pi$、$\sigma'=\sigma$、$\deg C=0$）与退化谓词 $\mathrm{IsCurveB}=\mathrm{Set.\allowbreak{}Nonempty}$ 下使其余 $8$ 条全部成立，而 $hdeg$ 在任一基点失败（像 $\{b'\}$ 非空，却要求 $3\le0$）：所以 $hdeg$ 既推不出来，也消不掉。$7$ 条中四条数值命题各带 $\ZZ^3$ 上的显式证人（\texttt{residual3\_\allowbreak{}hA'\_\allowbreak{}independent}、\texttt{residual3\_\allowbreak{}hsigF\_\allowbreak{}independent}、\texttt{residual3\_\allowbreak{}hkBF'\_\allowbreak{}independent}、\texttt{residual3\_\allowbreak{}hnef\_\allowbreak{}independent}），$hdeg$ 有上述证书。
+
+\textbf{诚实边界四条。}其一，\texttt{Residual3} 的 $7$ 条只在\textbf{对角自模型}（$\pi'=\pi$、$\sigma'=\sigma$）上全部证出；一般 $(\pi',\sigma')$ 的这 $7$ 条就是去标记本体。其二，要证 $hdeg$ 在钉死谓词 \texttt{Set.\allowbreak{}Nontrivial} 下仍独立，需要一个纤维像含两个不同点的模型（$\PP^2_k$ 上两个不同点），未形式化。其三，$hsec'$ 与 $hsecond$ 的独立性未做。其四，$h^0$ 只在底侧升为真 \texttt{Sheaf.H} 维数，$X$ 侧的 $R^0\pi_*\OO_X(m\sigma)\cong\OO_B$ 仍未证；$I$ 仍是显式格配对模型，不是由三维 $\NS(X)$ 相交积导出的。
 \end{remark}
 
 \subsection{具体点集模型上 $22$ 条全部被证出（无条件）}
