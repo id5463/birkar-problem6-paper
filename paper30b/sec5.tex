@@ -30,7 +30,7 @@
 \begin{equation}\label{eq:hadamard-frob}
 \frac1q\log|D|\le h(T)=\log\|T\|_F-\tfrac12\log q\le\log\|T\|_F,\qquad h(T)\ge0,
 \end{equation}
-且对一切有限素数集 $S$ 与 $\lambda>0$ 成立\textbf{无条件}的同时比较不等式
+且对一切有限素数集 $S$ 与 $\lambda>0$ 成立\textbf{\upshape 无条件}的同时比较不等式
 \begin{equation}\label{eq:z-simcomp}
 \sum_{p\in S}\mathrm{diagLoss}\bigl(1,(v_p(d_j)\log p)_{j},\lambda\bigr)\;\le\;\lambda\Bigl(\log\|T\|_F-\tfrac12\log q\Bigr)\;\le\;\lambda\log\|T\|_F .
 \end{equation}
@@ -61,10 +61,10 @@
 
 \begin{theorem}[HMTC 接口常数与坏位置界的锐紧性]\label{thm:hmtc-sharp}
 在抽象 \texttt{PriceInput} 接口上，设 $q\ge1$、$H_0\ge0$、$b\ge0$、$0\le\beta<1$、$b\beta+qH_0>0$，$t_0=\frac{1-\beta}{b\beta+qH_0}$。则：
-(i) \textbf{iff}：对任意 $t\ge0$，$t<t_0$ 当且仅当一切满足 $H_0$ 高度上界的单成员单点位置接口输入与 $\mathrm{mult}_B\le\beta$ 都满足 $\mathrm{mult}_B+t(\sum_j a_j+b\mathrm{mult}_B)<1$。
-(ii) \textbf{下确界与上确界}：满足一致严格不等式的 $t\ge0$ 集合为 $[0,t_0)$，最小上界与上确界均为 $t_0$（外部严格上界的下确界亦为 $t_0$）。
-(iii) \textbf{最大性}：非严格（$\le1$）版本的可接受集为 $[0,t_0]$，最大元为 $t_0$ 且属于该集。
-(iv) \textbf{坏位置数}：$\mathrm{bad}(x)=\{p:\sum_j a_{x,p,j}\ge1\}$ 满足 $\mathrm{bad.card}\le qH_0$（亦 $\le\lfloor qH_0\rfloor$），且精确：对任意正整数 $N$ 与 $H_0=N/q$ 有输入达到 $\mathrm{bad.card}=N=qH_0$，指数为 $\{0,1\}$ 整数时也能达到。
+(i) \textbf{\upshape iff}：对任意 $t\ge0$，$t<t_0$ 当且仅当一切满足 $H_0$ 高度上界的单成员单点位置接口输入与 $\mathrm{mult}_B\le\beta$ 都满足 $\mathrm{mult}_B+t(\sum_j a_j+b\mathrm{mult}_B)<1$。
+(ii) \textbf{\upshape 下确界与上确界}：满足一致严格不等式的 $t\ge0$ 集合为 $[0,t_0)$，最小上界与上确界均为 $t_0$（外部严格上界的下确界亦为 $t_0$）。
+(iii) \textbf{\upshape 最大性}：非严格（$\le1$）版本的可接受集为 $[0,t_0]$，最大元为 $t_0$ 且属于该集。
+(iv) \textbf{\upshape 坏位置数}：$\mathrm{bad}(x)=\{p:\sum_j a_{x,p,j}\ge1\}$ 满足 $\mathrm{bad.card}\le qH_0$（亦 $\le\lfloor qH_0\rfloor$），且精确：对任意正整数 $N$ 与 $H_0=N/q$ 有输入达到 $\mathrm{bad.card}=N=qH_0$，指数为 $\{0,1\}$ 整数时也能达到。
 \end{theorem}
 
 \begin{proof}[证明要点]
@@ -74,7 +74,7 @@
 \subsection{松弛与盲点：单向界的定量定位}
 
 \begin{proposition}[呈现松弛的精确常数]\label{prop:presentation-slack}
-(i) \textbf{$II^{*}$ 碰撞处的 $2/5$}：对 $f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$），$\DD_m=27g_m^{2}$。在权 $w=(2(6m+5),3(6m+5),6m,6)$（基权 $(6m,6)$）下 $\sum w_i=36m+31$、$w(F)=36m+30$，故 $A(w)=1$、$w(\DD_m)=72m+60$，差异 $1-(72m+60)t$ 与精确阈值 $t_{\mathrm{codim2}}=\frac{1}{72m+60}$。Sylvester 元素权 $\le H_{\mathrm{entry}}=36m+30$ 给出接口阈值 $t_{\mathrm{syl}}=\frac{1}{180m+150}$（预算比 $\frac{180m+150}{72m+60}=\frac52$）。记 $t_{\mathrm{mid}}=\frac{1}{108m+90}$，则
+(i) \textbf{\upshape $II^{*}$ 碰撞处的 $2/5$}：对 $f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$），$\DD_m=27g_m^{2}$。在权 $w=(2(6m+5),3(6m+5),6m,6)$（基权 $(6m,6)$）下 $\sum w_i=36m+31$、$w(F)=36m+30$，故 $A(w)=1$、$w(\DD_m)=72m+60$，差异 $1-(72m+60)t$ 与精确阈值 $t_{\mathrm{codim2}}=\frac{1}{72m+60}$。Sylvester 元素权 $\le H_{\mathrm{entry}}=36m+30$ 给出接口阈值 $t_{\mathrm{syl}}=\frac{1}{180m+150}$（预算比 $\frac{180m+150}{72m+60}=\frac52$）。记 $t_{\mathrm{mid}}=\frac{1}{108m+90}$，则
 \[
 \begin{gathered}
 t_{\mathrm{syl}}=\tfrac25 t_{\mathrm{codim2}}<t_{\mathrm{mid}}<t_{\mathrm{codim2}},\\
@@ -83,8 +83,8 @@ t_{\mathrm{mid}}\cdot5H_{\mathrm{entry}}=\tfrac53 .
 \end{gathered}
 \]
 故 $t_{\mathrm{mid}}$ 几何安全而接口可失败（$12(6m+5)=72m+60$、$30(6m+5)=180m+150$）。
-(ii) \textbf{函数域 $12n$ 对 $30n$}：$\PP^{1}_k$ 上高度 $n$ 椭圆曲面族（$\deg f\le4n,\deg g\le6n$，$\deg\DD\le12n$）在 $q=1$ 对角呈现下给 $t_0=\frac{1-\beta}{b\beta+12n}$ 与预算 $12n$；$q=5$ Sylvester（元素次数 $\le6n$）给预算 $30n$（阈值 $1/(30n)$），预算比 $12n/30n=2/5$。
-(iii) \textbf{整盒 $|f|,|g|\le M$（$M\ge1$）}：$q=5$ 高度上界 $H_0=\log\sqrt{29+7M^{2}}$ 与 $q=1$ 对角高度上界 $H_\DD=3\log M+\log31>0$ 满足 $H_\DD<5H_0=\frac52\log(29+7M^{2})$，故有效阈值 $\frac{1}{5H_0}<\frac{1}{H_\DD}$，且 $\lim_{M\to\infty}\frac{5\log\sqrt{29+7M^{2}}}{3\log M+\log31}=\frac53$。
+(ii) \textbf{\upshape 函数域 $12n$ 对 $30n$}：$\PP^{1}_k$ 上高度 $n$ 椭圆曲面族（$\deg f\le4n,\deg g\le6n$，$\deg\DD\le12n$）在 $q=1$ 对角呈现下给 $t_0=\frac{1-\beta}{b\beta+12n}$ 与预算 $12n$；$q=5$ Sylvester（元素次数 $\le6n$）给预算 $30n$（阈值 $1/(30n)$），预算比 $12n/30n=2/5$。
+(iii) \textbf{\upshape 整盒 $|f|,|g|\le M$（$M\ge1$）}：$q=5$ 高度上界 $H_0=\log\sqrt{29+7M^{2}}$ 与 $q=1$ 对角高度上界 $H_\DD=3\log M+\log31>0$ 满足 $H_\DD<5H_0=\frac52\log(29+7M^{2})$，故有效阈值 $\frac{1}{5H_0}<\frac{1}{H_\DD}$，且 $\lim_{M\to\infty}\frac{5\log\sqrt{29+7M^{2}}}{3\log M+\log31}=\frac53$。
 \end{proposition}
 
 \paragraph{$\ZZ$ 模型的数量级落差：$10^{-1347}$ 与 $1/60$}
