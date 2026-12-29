@@ -28,7 +28,7 @@ D_c=\sigma+c\,\pi^*\DD,\qquad c\in\QQ_{>0}.
 
 同一行是同一个量在三种语言下的写法；几何侧面与代数侧面恒等，算术侧面是单向不等式。
 
-\begin{table}[h]
+\begin{table}[ht]
 \centering\scriptsize
 \begin{tabular}{@{}p{1.25cm}p{2.95cm}p{2.95cm}p{3.0cm}@{}}
 \toprule
@@ -60,7 +60,7 @@ D_c=\sigma+c\,\pi^*\DD,\qquad c\in\QQ_{>0}.
 \end{theorem}
 
 \begin{theorem}[规则的公理与射流／余核的失效]\label{thm:axioms}
-对 $c>1/12$，$D_c$ 是有效除子并满足：A1 目标归属（数值类 $\sigma+12c\,\pi^*(-K_B)$）；A2 同构不变；A3 divisorial 基变换（\textbf{受限量词}：仅对使 $X_T$ 仍在源类中的 $T\to S$；字面量词只在 klt 开子基 \texttt{minOpens46} 上成立）。同一环境上的整数组装保证 $k\sigma+p\,\pi^*\DD$ 存在，无需平坦性假设。此外，对 $d\ge2$、$(1,b)$-极化（$b\ge2$）的 Weierstrass 椭圆 Calabi--Yau，$A\cdot F=1$ 迫使 $m$-射流评估态射沿纤维不满射，故 \cite{Birkar2026} 的射流与余核两类机制在源类上恒给出零规则（定理~\ref{thm:jet-coker-zero}）：就此而言 $D_c$ 不是其机制的特例。
+对 $c>1/12$，$D_c$ 是有效除子并满足：A1 目标归属（数值类 $\sigma+12c\,\pi^*(-K_B)$）；A2 同构不变；A3 divisorial 基变换（\textbf{\upshape 受限量词}：仅对使 $X_T$ 仍在源类中的 $T\to S$；字面量词只在 klt 开子基 \texttt{minOpens46} 上成立）。同一环境上的整数组装保证 $k\sigma+p\,\pi^*\DD$ 存在，无需平坦性假设。此外，对 $d\ge2$、$(1,b)$-极化（$b\ge2$）的 Weierstrass 椭圆 Calabi--Yau，$A\cdot F=1$ 迫使 $m$-射流评估态射沿纤维不满射，故 \cite{Birkar2026} 的射流与余核两类机制在源类上恒给出零规则（定理~\ref{thm:jet-coker-zero}）：就此而言 $D_c$ 不是其机制的特例。
 \end{theorem}
 
 \begin{theorem}[去标记：真概形层上的唯一性]\label{thm:demark}
@@ -71,7 +71,7 @@ D_c=\sigma+c\,\pi^*\DD,\qquad c\in\QQ_{>0}.
 
 第一，$D_c=\sigma+c\,\pi^*\DD$ 是一个自然的候选：Weierstrass 模型上任何熟知判别式的人都会先试“截面加判别式拉回”。本文不把这个定义本身当创新点。
 
-第二，与 \cite{Birkar2026} 的两类机制的关系要说清：判别式的余核呈现确实与 \S4.4 同源（$\det\Phi=\DD$、$\Fitt_0=(\DD)$），且只在曲线一层成立；到 $d\ge2$ 类，两类机制因 $A\cdot F=1$ 的次数障碍恒给零规则（\S\ref{sec:algebra} 的定理~\ref{thm:jet-coker-zero}）。这是本文“新规则”这一说法的精确依据。
+第二，与 \cite{Birkar2026} 的两类机制的关系要说清：判别式的余核呈现确实与 \S4.4 同源（$\det\Phi=\DD$、$\Fitt_0=(\DD)$），但只在曲线一层成立。到 $d\ge2$、$(1,b)$-极化（$b\ge2$）的源类，$A\cdot F=1$ 使每条椭圆纤维上 $h^0(mA|_F)=m<m+1$（沿纤维的 $m$-射流秩），于是 $m$-射流评估沿纤维不满射、余核沿纤维正秩、$\Fitt_0(\coker\Phi)=(0)$：\cite{Birkar2026} 的射流与余核两类机制在源类上恒给出零规则（\S\ref{sec:algebra} 的定理~\ref{thm:jet-coker-zero}），而 $D_c$（$c>1/12$）是有效丰盈除子。\textbf{这是本文“新规则”这一说法最精确的依据}：$D_c$ 既不是这两类构造的特例，也不是它们失效情形的改写。
 
 第三，算术张量几何值得被认真讨论，而不是被一笔否定：其作者一方用它推进了若干重大猜想的 Lean 形式化（例如 \cite{OpenAIMath} 中的 Riemann 假设、$abc$、Beal 与 BSD 秩等式），其高层预印本（\cite{ATG}、\cite{SimAdelic}）陈述了一般比较定理。本文在 \S\ref{sec:arithmetic} 把它在 Weierstrass 情形做成可核对的定量比较：引入并审计其 60/60 价格机制（含 \texttt{ColdPrice.exists\_pf} 等），把价格／高度／同时比较接到阈值（HMTC 桥），并证明其接口常数精确、实例松弛、跨中心盲点；同时如实记录其两条主定理未被形式化（其范围文档 \texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md}），因此这条比较始终是条件陈述（定理~\ref{thm:spine-ineq}）。这是对它的\textbf{定量讨论}，不是一般性否决。
 
