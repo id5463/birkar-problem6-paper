@@ -20,11 +20,11 @@ f\ \text{为}\ 4m\ \text{次齐次},\qquad g\ \text{为}\ 6m\ \text{次齐次}.
 \end{definition}
 
 \begin{theorem}[真截面、满射与纤维性质]\label{thm:model-scheme}
-在定义~\ref{def:scheme-model} 的设定下：（一）$\iota$ 是闭浸入；零截面 $\sigma\colon B_{\mathrm{glue}}\to X_{f,g}$ 与 $\sigma_{\PP^2}\colon\PP^2_k\to X_{f,g}$ 由 $[0:1:0]$（卡上 $a=b=0$）给出，满足 $\sigma\gg\pi=\mathrm{id}$（亦 $\sigma_{\PP^2}\gg\pi_{\PP^2}=\mathrm{id}$，即 $\pi\circ\sigma=\mathrm{id}$）。（二）$\pi$ 与 $\pi_{\PP^2}$ 在底层拓扑空间上\textbf{满射}，且 $\pi_{\PP^2}$ 把零截面点集映满全底并在其上为单射。（三）$k$ 为域时，局部坐标 $(s_0,t_0)$ 的底 $k$-点 $b$ 上方各卡 $k$-点给出非零 $(x_0,y_0,z_0)$ 满足
+在定义~\ref{def:scheme-model} 的设定下：（一）$\iota$ 是闭浸入；零截面 $\sigma\colon B_{\mathrm{glue}}\to X_{f,g}$ 与 $\sigma_{\PP^2}\colon\PP^2_k\to X_{f,g}$ 由 $[0:1:0]$（卡上 $a=b=0$）给出，满足 $\sigma\gg\pi=\mathrm{id}$（亦 $\sigma_{\PP^2}\gg\pi_{\PP^2}=\mathrm{id}$，即 $\pi\circ\sigma=\mathrm{id}$）。（二）$\pi$ 与 $\pi_{\PP^2}$ 在底层拓扑空间上\textbf{\upshape 满射}，且 $\pi_{\PP^2}$ 把零截面点集映满全底并在其上为单射。（三）$k$ 为域时，局部坐标 $(s_0,t_0)$ 的底 $k$-点 $b$ 上方各卡 $k$-点给出非零 $(x_0,y_0,z_0)$ 满足
 \begin{equation}\label{eq:fiber-eq}
 y_0^2z_0=x_0^3+f_i(s_0,t_0)x_0z_0^2+g_i(s_0,t_0)z_0^3,
 \end{equation}
-且 $[0:1:0]$ 点等于 $\sigma(b)$（对任意交换环 $k$ 成立）；$k$ 为代数闭域时，纤维中有点异于 $\sigma(b)$ 且纤维逆像点集\textbf{无限}（任意特征，无需 $\DD\neq0$）。
+且 $[0:1:0]$ 点等于 $\sigma(b)$（对任意交换环 $k$ 成立）；$k$ 为代数闭域时，纤维中有点异于 $\sigma(b)$ 且纤维逆像点集\textbf{\upshape 无限}（任意特征，无需 $\DD\neq0$）。
 \end{theorem}
 
 \begin{proof}[证明要点]
@@ -88,7 +88,7 @@ $h$ 在截面上限制为 $1$（$D(h)$ 含该卡整条零截面）；在 $D(h)$ 
 \end{proof}
 
 \begin{remark}[一般维数与一般推前的遗留问题]\label{rem:pushforward-general}
-一般维数的一般 Fano 底 $B$（$\dim B=d-1\ge2$、非 $\PP^2$，或 $L$ 非具体坐标比幂）上，~\eqref{eq:push-decomp} 作为层同构的证明仍需一般相对射影丛推前机制，留作公开问题；$X_{f,g}$ 上的推前（尤其 $R^0\pi_*\OO_X(r\sigma)\cong\OO_B$ 及相应的 $h^0$ 归纳）也未闭合，正对应残余结构中的字段。作为对照，把~\eqref{eq:push-decomp} 按投影公式扭转后得到直和 $L^{36c}\oplus L^{36c-2}\oplus L^{36c-3}$（先对整数指数写出，一般有理斜率乘以公分母），三个指数全正等价于其中最小者满足 $36c-3>0$，即 $c>1/12$：因 $36c-3>0$ 时自动有 $36c-2>1$ 与 $36c>3$。这与命题~\ref{prop:ample} 证明中 $\varpi_*\mathcal N$ 的最小指数 $36p-3k$ 条件（$c=p/k$ 时除以 $k$）完全吻合，也与命题~\ref{prop:volume} 取体积的窗口一致。但丰盈的严格论证只用闭子概形限制与射影丛推前判据，并不依赖~\eqref{eq:push-decomp} 作为层同构已形式化；该对照只是把同一数值阈值用底上直和线束重新读一遍。
+一般维数的一般 Fano 底 $B$（$\dim B=d-1\ge2$、非 $\PP^2$，或 $L$ 非具体坐标比幂）上，~\eqref{eq:push-decomp} 作为层同构的证明仍需一般相对射影丛推前机制，留作公开问题；$X_{f,g}$ 上的推前与相应的 $h^0$ 归纳见 \S\ref{sec:demark}：在该具体模型（$m=3$、$B=\PP^2_k$）上已闭合为真层同构并给出 $h^0(X,\OO_X(d\sigma))=1$，一般 $B$ 与一般 $d$ 上仍未闭合，残余结构中的 $I$ 与一般 $(\pi',\sigma')$ 字段亦未闭合。作为对照，把~\eqref{eq:push-decomp} 按投影公式扭转后得到直和 $L^{36c}\oplus L^{36c-2}\oplus L^{36c-3}$（先对整数指数写出，一般有理斜率乘以公分母），三个指数全正等价于其中最小者满足 $36c-3>0$，即 $c>1/12$：因 $36c-3>0$ 时自动有 $36c-2>1$ 与 $36c>3$。这与命题~\ref{prop:ample} 证明中 $\varpi_*\mathcal N$ 的最小指数 $36p-3k$ 条件（$c=p/k$ 时除以 $k$）完全吻合，也与命题~\ref{prop:volume} 取体积的窗口一致。但丰盈的严格论证只用闭子概形限制与射影丛推前判据，并不依赖~\eqref{eq:push-decomp} 作为层同构已形式化；该对照只是把同一数值阈值用底上直和线束重新读一遍。
 \end{remark}
 
 \textbf{底上的上同调与相交输入。}在标准 $\PP^2_k$（$k$ 域）上由真实 Zariski 层上同调 $H^0$ 计算：$h^0(\omega_{\PP^2}^{\otimes0})=1$、$h^0(\omega_{\PP^2}^{\otimes(m+1)})=0$（经 $\omega_{\PP^2}\cong\OO(-3)$ 与负扭转消失证出，非组合定义），且正幂 $H^0$ 为子单例；$h^0(\OO(t))=\binom{t+2}{2}$（故 $91,190,703$）。在任意交换环上 $\PP^n_R$ 中，$d>0$ 的 $\OO(d)$ 在内在仿射非消失开意义下丰盈，且 $\omega\otimes\OO(d)$ 对 $q\neq0$ 的 $H^q$ 子单例（Kodaira 型消失移植，均已证）。相交侧，欧拉特征构造的 $\PP^2$ 配对给出 $(-K_{\PP^2})\cdot C=3\deg C\ge3$（$C$ 非零有效类），抽象双线性接口证明由 $\sigma\cdot F=1$、拉回反典范相交 $0$ 推出 $A\cdot F=1$；但 $X_{f,g}$ 自身的真实 NS 配对仍属残余输入。
