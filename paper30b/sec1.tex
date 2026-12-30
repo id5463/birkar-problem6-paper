@@ -96,8 +96,36 @@ $c=1/4$ 得 $(27-8)\cdot9=171$，$c=1/6$ 得 $(8-1)\cdot9=63$。但 $432c^2-36c+
 恢复须限制到基变换封闭的开子函子。由无特征限制的多变元 Hasse 导数与射影投影真性把非极小闭轨迹投为底上闭集，其补集给出 Zariski 开的 \texttt{minOpens46}（前像相容、基变换封闭、非空已证）。它与输入 klt 开集及 $D(\DD)$ 交成 $U$ 后，任意 $T\to S$ 拉回点仍在 $U$ 与极小开轨迹内且判别式为单位，即该 klt 极小开子基上字面 A3 闭包成立；限制规则在 $U$ 内对一切 $T\to S$ 满足模型内基变换（除子同构）与自然变换。在 $\Spec\ZZ[1/6][f,g]$ 上，$I_0\cup I_1$ 轨迹 $D(f)\cup D(g)$ 等于 $(fs^4+t^4,gs^6+t^6)$ 的上述极小开轨迹（已证），且限制规则给出自然变换与基变换；纤维仅 $I_0$（差异 $\top$）或节点 $I_1$（差异 $0$），$\sigma$ 光滑远离节点，而 $0\le t<1$ 时 $1-t>0$、$0<t<\min(1,1/c)$ 时 $1-tc>0$（$c>1/12$ 非空，$1\le k<12$ 网格上 $\min=1$）等逐纤维 slc 判据已证。未闭合：高维 klt 开性、\cite[Definition--Theorem~4.7]{KollarModuli} 与 $\operatorname{MCl}$ 等式。
 \end{remark}
 
+\begin{remark}[A3 开轨迹的修正：包含而非等式，以及 $\mathrm{Uslc}$ 的严格夹逼]\label{rem:a3-corrections}
+{\sloppy
+开子函子语言下有两处容易被写成错的形式，在 PR~\#104、\#105、\#112 中已钉住。\textbf{其一，两条 $(4,6)$ 条件的简单相交给的是包含而非等式}：记 $F,G$ 为 $f,g$ 的系数多变换、$\texttt{multBaseOpens}\,F\,r$ 为“$f$ 在某权下阶 $\ge r$”的 Zariski 开轨迹，则
+\begin{equation}\label{eq:a3-ineq}
+\texttt{multBaseOpens}\,F\,4\;\sqcap\;\texttt{multBaseOpens}\,G\,6\;\le\;\texttt{minOpens46}\,F\,G ,
+\end{equation}
+即只有 $\le$（\texttt{multBaseOpens\_\allowbreak{}inf\_\allowbreak{}le\_\allowbreak{}minOpens46}），且包含\textbf{严格}（\texttt{minOpens46\_\allowbreak{}ne\_\allowbreak{}inf\_\allowbreak{}multBaseOpens}：存在落在右端而不落在左端的点，局部原点型退化即被左端漏掉）。因此 $(\texttt{minOpens46}=\texttt{multBaseOpens}\,F\,4\sqcap\texttt{multBaseOpens}\,G\,6)$ 是\textbf{假}的，不得使用。正确的等式要用\textbf{深度轨迹}：\texttt{minOpens46\_\allowbreak{}eq\_\allowbreak{}depthBaseOpens} 证
+\[
+\texttt{minOpens46}\,F\,G=\texttt{depthBaseOpens}\,F\,G\,4\,6 ,
+\]
+其中 $\texttt{depthBaseOpens}\,F\,G\,a\,b$ 是“同一权下 $\ord>a$ 与 $\ord>b$ 同时成立”的开轨迹（$\texttt{depthBaseOpens}$ 的定义、开性、基变与拉回齐性见 \S\ref{sec:threshold}）。\par}
+
+{\sloppy
+\textbf{其二，朴素的“取闭坏集族的补集”只给深度 $(1,1)$}：\texttt{depthBaseClosed\_\allowbreak{}iUnion\_\allowbreak{}bad\_\allowbreak{}eq} 证对任意闭坏集族 $\mathcal T$，
+\[
+\bigcap_{T\in\mathcal T}(\mathrm{bad}_T)^{c}=\texttt{depthBaseOpens}\,F\,G\,1\,1 ,
+\]
+不是更大的开集。真正的字面 A3 可用开基是 $\texttt{Uslc}=\texttt{depthBaseOpens}\,F\,G\,2\,3$，两边夹逼\textbf{都严格}：\texttt{depthBaseOpens\_\allowbreak{}one\_\allowbreak{}one\_\allowbreak{}lt\_\allowbreak{}uslc} 与 \texttt{uslc\_\allowbreak{}lt\_\allowbreak{}minOpens46}，即
+\begin{equation}\label{eq:uslc-sandwich}
+\texttt{depthBaseOpens}\,F\,G\,1\,1\;<\;\texttt{Uslc}\;<\;\texttt{minOpens46}\,F\,G .
+\end{equation}
+三个开轨迹都 Zariski 开、基变封闭、拉回相容，故受限与字面两种量词在同一层语言里比较而不混淆。\par}
+\end{remark}
+
+\begin{remark}[A3 极大性：闭开子函子对应点轨迹的开性]\label{rem:a3-maximality}
+“字面 A3 在哪个开子基上成立”的\textbf{极大性}也已证（PR~\#105，\texttt{Ports/\allowbreak{}GlnLocallyClosed\allowbreak{}Locus} 移植的函子点表示定理 $+$ \texttt{Rules/\allowbreak{}Weierstrass\allowbreak{}A3Maximality} 的局部桥）：对任意测试环 $R$ 与开 $V\subset\Spec R$，不等式 $\{s\in B(R)\mid s\,\text{在某开轨迹里}\}\subseteq V$ 与 $U(R)=(\Spec R)$ 的关系由 \texttt{exists\_\allowbreak{}opens\_\allowbreak{}forall\_\allowbreak{}preimage\_\allowbreak{}eq\_\allowbreak{}of\_\allowbreak{}opens}、\texttt{exists\_\allowbreak{}comp\_\allowbreak{}$\iota$\_\allowbreak{}eq\_\allowbreak{}iff\_\allowbreak{}preimage\_\allowbreak{}eq\_\allowbreak{}univ} 表达：$s$ 经 $V$ 因子化当且仅当 $V$ 拉回成 $\Spec S$ 的全部。极大性即 \texttt{opens\_\allowbreak{}le\_\allowbreak{}of\_\allowbreak{}forall\_\allowbreak{}range\_\allowbreak{}subset\_\allowbreak{}spec}：若开 $V'$ 上点轨迹处处成立（对每个落在 $V'$ 的测试点），则 $V'\le V$——证明走仿射基论证（\texttt{isBasis\_\allowbreak{}affineOpens} $+$ \texttt{range\_\allowbreak{}fromSpec}）在卡测试点 $W.\mathrm{fromSpec}$ 上取值。实例化为 \texttt{multBaseOpens}\,F\,r：\texttt{isOpen\_\allowbreak{}preimage\_\allowbreak{}multBaseOpens}、\texttt{multBaseOpens\_\allowbreak{}exists\_\allowbreak{}comp\_\allowbreak{}iff}、\texttt{exists\_\allowbreak{}opens\_\allowbreak{}forall\_\allowbreak{}range\_\allowbreak{}subset\_\allowbreak{}multBaseOpens} 与极大元 \texttt{multBaseOpens\_\allowbreak{}maximal}（“极大性 $\iff$ 点轨迹之开性”）。\textbf{仍未闭合（诚实）}：族层 \texttt{IsSlc}／\texttt{IsKlt}、klt 开性、以及 $X_{f,g}\to B$ 的平坦性都未立定理；按 \texttt{minOpens46} 这一层的开集形状陈述的三条表示定理可以逐字实例化，但本文只显式实例化了以小 $r$ 参数化的 \texttt{multBaseOpens} 一支。
+\end{remark}
+
 \begin{remark}[与射流／余核机制的关系]\label{rem:jet-coker}
-与 \cite{Birkar2026} 的余核机制（\S4.4）虽在曲线层同源（$\Fitt_0(\coker\Phi)=(\DD)$，定理~\ref{thm:spine-one}），但在 $d\ge2$、$(1,b)$-极化（$b\ge2$）类上 $A\cdot F=1$ 给 $h^0(mA|_F)=m<m+1$，沿纤维的 $m$-射流评估不满射、$\Fitt_0(\coker\Phi)=(0)$，故射流与余核两类机制恒给零规则（定理~\ref{thm:jet-coker-zero}），$D_c$ 非其特例；\textbf{这是本文“新规则”这一说法最精确的依据}，定位讨论见 \S\ref{sec:intro}。
+与 \cite{Birkar2026} 的余核机制（\S4.4）虽在曲线层同源（$\Fitt_0(\coker\Phi)=(\DD)$，定理~\ref{thm:spine-one}），但在 $d\ge2$、$(1,b)$-极化（$b\ge2$）类上 $A\cdot F=1$ 给 $h^0(mA|_F)=m<m+1$，沿纤维的 $m$-射流评估不满射、$\Fitt_0(\coker\Phi)=(0)$，故射流与余核两类机制恒给零规则（定理~\ref{thm:jet-coker-zero}），$D_c$ 非其特例；\textbf{这是本文对“新几何构造”这一说法最精确的依据}，定位讨论见 \S\ref{sec:intro}。
 \end{remark}
 
 形式化对应见附录 A。
