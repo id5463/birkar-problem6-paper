@@ -8,6 +8,8 @@
 
 Birkar 在 \cite{Birkar2026} 中提出如下纲领性问题（其 Problem~(6)）：在许多变体构成的源类 $\mathfrak F$ 上，构造一族与源对象一一对应的有效除子（函子除子规则），使其满足目标归属、同构不变与基变换三条要求，并给出与源无关的正数 $\delta$，使对任意 $0<t<\delta$ 该除子连边界给出 klt 或 slc 对；文中并给出两类实现手段——余核（cokernel）机制（\cite{Birkar2026} 的 \S4.4）与射流（jet）评估机制（\S6.10--\S6.11），文末指出问题指向远超其射流构造的纲领。
 
+要把“纲领”与“判定问题”分开看：Problem~(6) 只提出一条\textbf{否定式要求}——新规则不得落在这两类已知构造（射流评估；原文另举的主部与 Wronskian 型构造）里——而\textbf{不给出}“某除子是函子除子规则”的判据。因此它要求的是新几何构造本身，不是对某个给定公式的判定。本文把它做成可核对的四件事：在受限与字面两种量词下逐条验证三条公理（\S\ref{sec:axioms}）；把判别式的三个侧面（几何、代数、算术）的定量关系写清；把去标记所依赖的格与数值接口做成显式的 $\ZZ^{2}$／$\ZZ^{3}$ 配对模型（\S\ref{sec:demark}、\S\ref{sec:boundary}）；并把每一步在 Lean~4 中机器核对。凡未做到的一律列为缺口，不作“已解决 Problem~(6)”的断言。
+
 本文只取一个具体而自然的源类：**最短 Weierstrass 椭圆 Calabi--Yau $d$-重**（$d\ge2$）。设 $\pi\colon X\to B$：$B$ 为光滑射影 Fano，$L=\omega_B^{-1}$ 丰盈，$(f,g)\in H^0(B,L^4)\times H^0(B,L^6)$，判别式
 \begin{equation}\label{eq:Delta}
 \DD=4f^3+27g^2\in H^0(B,L^{12}),
@@ -64,14 +66,14 @@ D_c=\sigma+c\,\pi^*\DD,\qquad c\in\QQ_{>0}.
 \end{theorem}
 
 \begin{theorem}[去标记：真概形层上的唯一性]\label{thm:demark}
-设 $X_{f,g}$ 为 \S\ref{sec:geometry} 的真概形层相对 Weierstrass 椭圆 Calabi--Yau 三重（$m=3$，$\deg f=12,\deg g=18$），$B=\PP^2_k$，$A=\sigma+b\,\pi^*(-K_B)$（$b\ge2$）。若同极化对上存在第二条极小椭圆纤维化 $\pi'\colon X_{f,g}\to B'$ 与截面 $\sigma'$，且核心假设清单（$22$ 条，其中 $3$ 条已被证为其余条件的推论，其真概形层残量由 \texttt{WeierstrassCY3DemarkingResidual3} 精确记录：开放 $7$ 条命题与 $5$ 个数据字段）成立，则 $\sigma'=\sigma$ 且 $\pi'=\alpha\circ\pi$（$\alpha\colon B\to B'$ 为基的等价）。在具体模型上 $22$ 条全部被证出（无条件）。
+设 $X_{f,g}$ 为 \S\ref{sec:geometry} 的真概形层相对 Weierstrass 椭圆 Calabi--Yau 三重（$m=3$，$\deg f=12,\deg g=18$），$B=\PP^2_k$，$A=\sigma+b\,\pi^*(-K_B)$（$b\ge2$）。若同极化对上存在第二条极小椭圆纤维化 $\pi'\colon X_{f,g}\to B'$ 与截面 $\sigma'$，且核心假设清单（$22$ 条，其中 $3$ 条已被证为其余条件的推论，其真概形层残量由 \texttt{WeierstrassCY3DemarkingResidual3} 精确记录：开放 $7$ 条命题与 $5$ 个数据字段；在 $\ZZ^{2}$ Snapper--Kleiman 格模型上另有 \texttt{WeierstrassCY3DemarkingResidual4} 把其中 $4$ 条数值字段变成定理，只剩 $3$ 条开放命题）成立，则 $\sigma'=\sigma$ 且 $\pi'=\alpha\circ\pi$（$\alpha\colon B\to B'$ 为基的等价）。在具体模型上 $22$ 条全部被证出（无条件）。
 \end{theorem}
 
 \subsection{与已有工作的关系，以及本文的定位}
 
 第一，$D_c=\sigma+c\,\pi^*\DD$ 是一个自然的候选：Weierstrass 模型上任何熟知判别式的人都会先试“截面加判别式拉回”。本文不把这个定义本身当创新点。
 
-第二，与 \cite{Birkar2026} 的两类机制的关系要说清：判别式的余核呈现确实与 \S4.4 同源（$\det\Phi=\DD$、$\Fitt_0=(\DD)$），但只在曲线一层成立。到 $d\ge2$、$(1,b)$-极化（$b\ge2$）的源类，$A\cdot F=1$ 使每条椭圆纤维上 $h^0(mA|_F)=m<m+1$（沿纤维的 $m$-射流秩），于是 $m$-射流评估沿纤维不满射、余核沿纤维正秩、$\Fitt_0(\coker\Phi)=(0)$：\cite{Birkar2026} 的射流与余核两类机制在源类上恒给出零规则（\S\ref{sec:algebra} 的定理~\ref{thm:jet-coker-zero}），而 $D_c$（$c>1/12$）是有效丰盈除子。\textbf{这是本文“新规则”这一说法最精确的依据}：$D_c$ 既不是这两类构造的特例，也不是它们失效情形的改写。
+第二，与 \cite{Birkar2026} 的两类机制的关系要说清：判别式的余核呈现确实与 \S4.4 同源（$\det\Phi=\DD$、$\Fitt_0=(\DD)$），但只在曲线一层成立。到 $d\ge2$、$(1,b)$-极化（$b\ge2$）的源类，$A\cdot F=1$ 使每条椭圆纤维上 $h^0(mA|_F)=m<m+1$（沿纤维的 $m$-射流秩），于是 $m$-射流评估沿纤维不满射、余核沿纤维正秩、$\Fitt_0(\coker\Phi)=(0)$：\cite{Birkar2026} 的射流与余核两类机制在源类上恒给出零规则（\S\ref{sec:algebra} 的定理~\ref{thm:jet-coker-zero}），而 $D_c$（$c>1/12$）是有效丰盈除子。\textbf{这是本文对“新几何构造”这一要求最精确的回应}：$D_c$ 既不是这两类构造的特例，也不是它们失效情形的改写；本文提供的是构造本身，加上它在两种量词下的三条公理核对、判别式三个侧面的定量关系、以及全部机器核对结果——而不是声称已把 Problem~(6) 判完。
 
 第三，算术张量几何值得被认真讨论，而不是被一笔否定：其作者一方用它推进了若干重大猜想的 Lean 形式化（例如 \cite{OpenAIMath} 中的 Riemann 假设、$abc$、Beal 与 BSD 秩等式），其高层预印本（\cite{ATG}、\cite{SimAdelic}）陈述了一般比较定理。本文在 \S\ref{sec:arithmetic} 把它在 Weierstrass 情形做成可核对的定量比较：引入并审计其 60/60 价格机制（含 \texttt{ColdPrice.exists\_pf} 等），把价格／高度／同时比较接到阈值（HMTC 桥），并证明其接口常数精确、实例松弛、跨中心盲点；同时如实记录其两条主定理未被形式化（其范围文档 \texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md}），因此这条比较始终是条件陈述（定理~\ref{thm:spine-ineq}）。这是对它的\textbf{定量讨论}，不是一般性否决。
 
