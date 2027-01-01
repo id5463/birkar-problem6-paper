@@ -331,3 +331,123 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 - 有意保留的两个旧值：`34f5ed59`（Apache-2.0 重许可那次提交，3 处：`sec7`、`appendixA`、`README`，是**历史事实**不是快照号）与 `2236`（`appendixA` 第 14 行“较上一快照 2236 条增 991 条”，是**明写的对照基线**）。`#94–#99`、`#96`、`#99` 出现在“哪批 PR、由谁记入账本”的叙述里，属历史分期而非当前范围。
 - $\ZZ^2$ 与 $\ZZ^3$ 的统一、$H\cdot F'\ge0$、`Pic(X_{f,g}) →+ ℤ²` 的**满射**、`R¹π_*`／$q>0$ 的 $H^q$／Leray、`kltOpens`／`IsSlc`／`IsKlt`／`Flat(X→B)`、`I_n`／`I_n*` 与 split／non-split、一致 $\delta_3$（全维双有理/赋值 `lct`、HMX 的 ACC）、几何有限 Torelli 与一般 `d`-重粗模空间、一般 $f\ne0$ 带抵消的 $\delta$-lct 上界、全局 $g_{3444}$ 证书与全局 `lct = 1/3444`、Mordell–Weil／Néron–Severi 有限生成、`NS(Bl_r ℙ²) = I_{1,r}` 的几何实例化、Wall 契约的 Hodge 菱形——均**明写为仍未做**。
 - `#100`／`#107` 是开放未合并分支，论文里**不作引用、不入计数**。
+
+# Round 4：Lean 快照 `a0e437c4`（PR #27–#118，**全部合并、开 PR 数 0**）
+
+同步日期：2027-01-01。**注**：本文件第 1 节起的 Round 1／2／3 记录是 `f98bb82b`／`34f5ed59`／`9e26e878` 的旧快照，其数字**不是**当前值；当前值只看本节。
+
+## R4.1 目标快照（用 `gh api` 现场核对，不是抄任务书）
+
+| 事实 | 值 | 核对方式 |
+| --- | --- | --- |
+| `main` | `a0e437c43ed1e5047c95935456142c12e69e7b10` | `gh api repos/…/git/ref/heads/main --jq .object.sha` |
+| 已合并 PR | **#27–#118 全部合并**；`pulls?state=open` 返回 **0**（开 PR 数为 0）。#100（`feat/small-medium-formalizations`）与 #107（`feat/bl1-mathq123-sketches`）在 `9e26e878` 之后并入，本轮**首次**计入 | `gh api repos/…/pulls?state=all --paginate`（min=1、max=118，本文口径从 #27 起）与 `pulls?state=open` |
+| #117／#118 | #117 只改 `.github/workflows/lean_action_ci.yml`（CI oleans artifact）；#118 只加 `docs/tier4-proofs/`（**docs only**） | `compare/9e26e878...a0e437c4` 文件表 |
+| main CI run | `53022355049`，`conclusion=success`，`head_sha=a0e437c43e`，`2026-12-31T19:06:05Z` | `gh api repos/…/actions/runs?per_page=8` |
+| 门禁输出 1 | `OK: Scanned 478 Lean files; zero sorry/admit/axiom/implemented_by/extern in code.` | `gh run view 53022355049 -R id5463/birkar-2612-25799-problem6 --log`（`^OK: ` 两行） |
+| 门禁输出 2 | `OK: Audited 3412 declarations (119 axiom-free, 3293 using only subsets of ['Classical.choice', 'Quot.sound', 'propext']).` | 同上 |
+| `.lean` 总数 | **479** = 自写 **134** + `Ports/` **44** + `Vendor/` **301** | `git/trees/main?recursive=1` 逐路径统计（507 个 blob，其中 479 个 `.lean`） |
+| 扫描 478 分解 | `BirkarProblem6/` 下 **477** + 根 `BirkarProblem6.lean` = 478 = 479 − `Audit.lean` | 同上 |
+| 自写 134 分解 | StringTheory **74**、Rules 28、TensorGeometry **13**、UsageB 10、Core 5、根 **4**（`Audit.lean`、`BirkarProblem6.lean`、`ExternalCitations.lean`、`Problem6Instance.lean`） | 同上 |
+| `Audit.lean` 前缀分解 | `BirkarProblem6.*` **3287**（StringTheory **1643**、Ports 649、Rules 602、TensorGeometry **220**、UsageB 91、Core 66、Vendor 11、Problem6Instance 5）+ `OAI.*` **79** + Aglib 命名空间 **46**（`AlgebraicGeometry.*` 42、`TopologicalSpace.*` 2、`ExteriorAlgebra.*` 1、`exteriorPower.*` 1）= **3412**（119 + 3293 = 3412） | 下载 `Audit.lean`（`Accept: application/vnd.github.raw`，3794 行）后按 `#print axioms` 行统计，行数 = 指令数（3412） |
+| 相对上一快照 | 文件 468 → **479**（自写 123→**134**、Ports 44、Vendor 301 均不变）；审计声明 3227 → **3412**（**+185** = StringTheory **+177**、TensorGeometry **+8**；Rules／Ports／UsageB／Core／Vendor／Problem6Instance／`OAI.*`／Aglib 命名空间**全部不变**） | 同上 `Audit.lean` 统计 |
+
+`9e26e878 → a0e437c4`（`compare` API）：**28** 个文件变化 = **22 新增**（11 个 `.lean` + 11 个非 `.lean`：`docs/tier4-proofs/00..07` 与其中的 `README.md`、`docs/NaturalLanguageProofs_CB_Leray_MathQ1Q3.md`、`docs/g3444_certified.json`）+ **6 修改**（`Audit.lean`、`BirkarProblem6.lean`、`StringTheory/P1xP1Scheme.lean`、`.github/workflows/lean_action_ci.yml`、`docs/FutureWork.md`、`docs/FTheoryEllipticRuleAndLctAudit.md`），**0 删除**。
+
+## R4.2 本轮新并入的 `.lean`（#115、#116、#100、#107，共 11 个自写模块）
+
+| PR | 路径 | 备注 |
+| --- | --- | --- |
+| #115 | `StringTheory/WeierstrassCY3DemarkingResidual5.lean` | 904 行，T1-a 第三趟：`Residual4` 的三条几何 `Prop` 字段 |
+| #116 | `StringTheory/WeierstrassResidualGeometricBridge.lean` | 168 行，`Residual6` 运输 + 赋伴随拉回 = Snapper–Kleiman 三重交 |
+| #100 | `StringTheory/Bl1SchemeGlued.lean` | `bl1Scheme` 粘合概形、`L^m` 转移单位、吹落相容 |
+| #100 | `StringTheory/P1xP1LineBundleH0.lean` | 2000 行，`p1x1OabLineBundle` 与 `p1x1Oab_h0_eq` |
+| #100 | `StringTheory/WeierstrassFibreGluedIrred.lean` | 1204 行，任意剩余域下每根纤维拓扑不可约 |
+| #100 | `StringTheory/WeierstrassRelativeCanonicalSmooth.lean` | 2904 行，光滑轨迹上 `ω` 无条件平凡（此前未跟踪） |
+| #100 | `TensorGeometry/GaussianIntSplitting.lean` | 383 行，`ℤ[i]` 素理想分裂 + 剩余域权乘积公式 |
+| #107 | `StringTheory/Bl1LineBundleH0.lean` | 1264 行，`blLmLineBundle`、`blLm_h0_eq`、`blLm_h0_one_eq_nine` |
+| #107 | `StringTheory/MathQ1Q2Q3Certificates.lean` | 565 行，Math Q1–Q3 条件证书 + 精确格定理 |
+| #107 | `StringTheory/FunctionFieldCBLangNeronSketch.lean` | 483 行，`ℂ(B)` 导子闭合与 Lang–Néron 的条件形式 |
+| #107 | `StringTheory/WeierstrassLerayPicSketch.lean` | 355 行，`R^q π_*`／Leray／`Pic ≅ ℤ²` 的条件形式 |
+
+拆分：**5 个来自 #100**（前五个）、**4 个来自 #107**、**1 个来自 #115**、**1 个来自 #116**；全部为自写（`Ports/` 与 `Vendor/` 本轮**零变化**）。角色：**9 个结果型**（`Bl1SchemeGlued`、`Bl1LineBundleH0`、`P1xP1LineBundleH0`、`WeierstrassFibreGluedIrred`、`WeierstrassRelativeCanonicalSmooth`、`GaussianIntSplitting`、`WeierstrassCY3DemarkingResidual5`、`WeierstrassResidualGeometricBridge`、`MathQ1Q2Q3Certificates`，其中 2 个对 §8、7 个对 §9）+ **2 个脚手架**（`FunctionFieldCBLangNeronSketch`、`WeierstrassLerayPicSketch`，两者是条件形式，几何定理作为 `structure` 假设包）。故角色计数：结果型 86 → **95**、脚手架 24 → **26**、退役 13（95 + 26 + 13 = 134）；正文节号 102 → **111**。
+
+**另记**：#109–#114 的模块（`WeierstrassCY3DemarkingResidual4`、`Cy3Lct3444Scheme`、`ScalarDiscConverseLangNeronFull`、`Rules/WeierstrassKodairaStrata`、`Cy3LctFNeZeroCancellation`、`DelPezzoLatticeCounts`）**已在 `9e26e878` 的树里**，故它们的 `.lean` 不在本轮的 11 个里；本轮计入的增量是上表 11 个 + `docs/tier4-proofs/`。
+
+## R4.3 实质内容（只写已核对的精确名字）
+
+- **`R¹π_*𝒪_X ≅ 𝒪_B(−3)` 的数值强制**（本轮第 1 条新结果）：设 `R¹π_*𝒪_X = 𝒪_B(−m)`，则 `2χ(X,bH) = (b+2)(b+1) − (b−m+2)(b−m+1) = 2mb − m² + 3m`；与已证闭式 `2χ = 3a³−3a²b+ab²−a+6b` 在 `a=0` 的 `6b` 比较**唯一强迫 `m=3`**（常数项 `−9+9=0`）。故 `a=0` 处 `χ(X,bH)=3b` 的**线性**（而非二次）恰是 `R¹≠0` 的指纹：`R⁰` 分解单独只给二次的 `(b+2)(b+1)/2`，差项正是 `χ(B,R¹π_*𝒪_X⊗𝒪(b)) = χ(𝒪_B(b−3))`（`a=0` 分支**必须含** `−χ(𝒪_B(b−3))`）。第四独立路线：`ℙ²`-丛 Hilbert 多项式比对给 `r=1`、`c₁=−3`、`χ(F)=1`。`E₂` 页只有 `E₂^{0,0}=k` 与 `E₂^{2,1}=H²(ℙ²,𝒪(−3))=k`，两列 Leray 给 `hⁱ(𝒪_X)=(1,0,0,1)`、`χ(𝒪_X)=0`。**仓库侧的诚实状态**：`R¹π_*` 的**层**定理仍是**零条**声明；但本轮的 `WeierstrassLerayPicSketch`（#107）已把**条件形式**落地——假设包 `WeierstrassHigherPushforwardInput`（规定 `q≥2` 为零、`R⁰`／`R¹` 取预测值）给 `weierstrass_leray_total_euler`（`χ(R⁰)−χ(R¹)=χ(X)`，对一切 `d,n`）；假设包 `LerayTwoRowData`（秩–零度数据）加四个 `E₂` 数字 `h^{0,0}=1`、`h^{2,0}=0`、`h^{0,1}=0`、`h^{2,1}=1` 给 `weierstrass_structure_sheaf_cohomology`；另有 `weierstrass_positive_d_cohomology`、`leray_euler_conservation` 与无条件的 `weierstrass_serre_duality_euler_match`、`p2_eulerChar_serre`、`weierstrassR1NegEulerChi(_eq_R0)`。**Aglib（钉版）已有** `(Scheme.Modules.pushforward f).rightDerived n`、`higherDirectImageFlatBaseChangeMap_isIso_app`、`Sheaf.H`、`SerreLeray(.Edge)`，本仓**一格未用**。欠的两处措辞已写进论文：`WeierstrassSnapperNS.lean:42–44` 的 docstring 缺「`R¹π_*𝒪_X(aσ+bH)=0`（`a≥1`）」一句；`a=0` 分支必须含 `−χ(𝒪_B(b−3))`（落在 `sec2.tex` 注记 `rem:r1-leray`、`sec6.tex` L99、`sec7.tex` T3-a 段与 §9 账本）。
+- **Hodge 菱形与 `e = −540`**（第 2 条）：光滑轨迹 `U` 上 `h^{1,1}=h^{2,2}=2`、`h^{2,1}=h^{1,2}=272`、`h^{p,0}=(1,0,0,1)`、`b₂=2`、`b₃=546`、`e=2(2−272)=−540`、`χ_top = 1−0+2−546+2−0+1 = −540`。两条独立路吻合：逐层纤维求和（`p_a(Δ)=C(35,2)=595`、`|C|=12·18=216` 个尖点、`g(νΔ)=595−216=379`、`e(Δ)=−756`、`e(Δ∖C)=−972`、`e(C)=216`、光滑纤维 `e=0` ⟹ `e(X)=−972+432=−540`）与模空间计数 `C(14,2)+C(20,2)−8−1 = 91+190−9 = 272`（**同时给「一般成员处 versal」**；`281<703` 只排除线性满射）。**诚实**：仓库不声称任何 `h^{p,q}`（`WallCY3Intersection.lean:81–84`）；三条边由 #107 的条件形式给出，中间两行是条件推导（C1）。
+- **`Pic` 的收缩而非满射**（第 3 条）：**满射 `(S-surj)` 作为无量化词陈述为假** —— `k=ℂ`、`f=0`、`g=cq³`（`q` 无重因子六次、`c≠0`）满足 `(4,6)`-极小与 `Δ=27c²q⁶ ≢ 0`（仍在源类 `𝔉_ell` 内），但等纤维平凡而 `rank Pic(X) ≥ 3`；带「very general、`k=ℂ`、解消后的光滑模型」才是开放命题。被消费的是**收缩** `r(P) = (P·F, P·ℓ + 3P·F)`（`r∘weierstrassPicHom = id`），即 #94 的 Snapper–Kleiman 数值类映射；`residual5_hA'_of_pic_retraction`（#115）正是它的消费者。**C3**，两项「不需要新库」之一。
+- **一致 `δ₃` 在全体与仅极小类上为假**（第 4 条）：两条独立机制都在核内钉死到权比值层 —— (M1) `f=0`、`g_m=s⁵t⁵(s+tᵐ)` 给 `1/(72m+60)→0`（`codimTwo_no_uniform_lct_lower_bound`）；(M2) 抵消族 `(−3s²+sᵐ, 2s³)` 在权 `(2,3,2,0)` 上 `Σw=7`、`w(P)=6`（对数差异 `1`）、`ord_w Δ ≥ 8+2m` 给 `1/(8+2m)→0`，且该族在原点 `(ord f, ord g)=(2,3)`、沿 `s=0` 亦 `(2,3)`、沿其余曲线 `ord_C f=0`，故 **`(4,6)`-极小性处处成立**（`fNeZero_cancellation_ratio_unbounded`）。一致性自检：原点纤维型 `I*_n` 且 `n=m−2`，Kodaira 表 `(1/2)/(n+6) = 1/(2m+8)` 与核内权比值逐字相等。次数界把两族截住（`m≤8` 给 `1/636`、`m≤12` 给 `1/32`），但那是算术；有界类 `δ₃>0` 仍是期望（C1）。**HMX 的 ACC 不蕴含正下界**（固定维数与固定系数集下 `lct(xᵈ+yᵈ)=2/d→0`）。
+- **§9 的 Tier-4 账本改写为条件定理**：七行表（条件命题／假设条数 7,8,6,7,6,6,8／强度 C2,C1,C2,C3,C1,C1,C0／状态）——强度读数来自 `00-conditional-proofs.md` §0 总表；`48` 条假设去重为 **14 条共用假设**（A1–A14，三档：已证零代价 3 条、Aglib 已有只差接线 1 条（A4）、真缺口 10 条）；**四个零**（几何实例化 0／族层 0／Hodge 0／三重 Torelli 0）；**只有两项不需要新库**（`Pic` 的收缩、`R¹` 取值的数值强制路线）。附录 B 三段**只插一处**：`sec7.tex` 第 99 行段之后（条件定理形态 `\label{sec:t4-conditional}` → 假设清单 `\label{rem:t4-hypotheses}` → 状态声明），**不**插 `sec5.tex`（编译 §7，是算术侧面，Tier 账本不在那里）——此点已写进 `README.md` 与本节。
+- **族层 `slc` 定位**（`sec7.tex` §9.2）：纤维层几何证书几近齐备 —— `KodairaFiber.fiberLct` 恰在 `I_n (n≥0)` 取 `1`、其余七类取 `5/6,3/4,2/3,1/2,1/3,1/4,1/6`，与「`(ℙ²,E_b)` 在 `t=1` 处 lc ⟺ `(E_b,0)` slc ⟺ 型 ∈ `{I_n}`」逐行一致；缺的是 scheme 级谓词（汇编记 `IsSlc` 全仓零命中；`Vendor/LogPairs.IsKlt` 挂在**无实例**的 `HasModelCalculus` 上；`kltOpens` 是 `OpenKltMinLocus` 的输入字段）。两条自纠：一维 `slc` **不**等于「半正规就够」（`IV` 的三重点半正规但 `Diff` 极点阶 `2`）；`t=1` 处 `(ℙ²,E_b)` **从不** klt（尖点 `5/6<1`）。最便宜的三条缺口：`Flat weierstrassPiP2`（九卡逐卡自由：`α=2` 秩 2、`α=1` 秩 3、`α=0` 用 `x₃` 可逆化到秩 2）、`LocallyOfFinitePresentation(π)`、`π_*𝒪_X ≅ 𝒪_B`；三个 `Flat` 不可互推。
+- **T1-a 第三趟**（`sec6.tex` 新增一段）：`residual5_hsecond_iff_subset`／`residual4_hsecond_iff_subset` 证 `hsecond ≡ σ'⊆σ`；`residual4_hdeg_iff_fibre_compat` 把 `hdeg` 接到纤维相容；`residual5_hsec'_of_surj` 给 `hsec'` 单射半边；等价包 `Residual5`／`Residual6` 上 `residual6_InjOn_of_fibre_compat` 把单射半边**变成定理**，独立性完整（`residual5_{hdeg,hsec',hsub'}_independent`、`residual6_{hdeg,hsurj,hsub'}_independent`）；#116 的桥 `residual5_pullback_picHom_eq_triple`／`residual5_hA'_triple_degrees`／`residual5_snapperTriple_sig_H`。
+- **`Bl_1 ℙ²` 与 `ℙ¹×ℙ¹` 的层**（§9 上段改写）：`Bl1SchemeGlued` 证 `blGlueSpec_hcocycle` 并组装 `Scheme.GlueData`（`blGlue`）与 `bl1Scheme k`；`Bl1LineBundleH0` 给 `blLmLineBundle`、`blLm_h0_eq`、`blLm_h0_one_eq_nine`（`h⁰(Bl_1,L)=9`）；`P1xP1LineBundleH0` 给 `p1x1OabLineBundle`、`p1x1OabH0EquivBihomogeneous`、`p1x1Oab_h0_eq`。**剩余**：`r≥2` 的 `Bl_r ℙ²` 无粘合概形与 `L^m` 层；`blPullbackLinearMap` 等同于吹起真实拉回仍未主张。
+- **其余新模块**（§9 各段补写）：`WeierstrassFibreGluedIrred`（`weierstrass_fibre_isIrreducible`，任意剩余域 `κ(p)`）；`WeierstrassRelativeCanonicalSmooth`（`weierstrass_smoothLocus_Omega_iso_unit`、`weierstrass_smoothLocus_isLocallyRankOne`、`weierstrass_smoothLocus_omega_classOf_eq_zero`）；`GaussianIntSplitting`（`gaussian_split_of_mod_four_eq_one`、`gaussian_inert_of_mod_four_eq_three`、`gaussian_two_ramified`）；`MathQ1Q2Q3Certificates`（`mathQ1_universal_lct_ge_1_3444`、`mathQ2_g3444_global_lct_eq`、`mathQ3_regime1_delPezzo_forced_kB_zero` 等，入口仍是假设包 `G3444Certificate`）；`FunctionFieldCBLangNeronSketch`（`discDerivation_of_sepLift`、`scalarDiscBoundaryAt_of_sepLift`、`elliptic_langNeron_dichotomy`，Mordell–Weil 仍在假设包之下）。
+- **`docs/tier4-proofs/` 并入仓库**（#118，docs only）：`00-conditional-proofs.md`（295 KB，七项 §1–§7 + 附录 A 去重 48→14 + 附录 B 三段 LaTeX + 附录 C 更正）与 `01`–`07` 七个分项 + `README.md`。论文**不**重排逐步推导，只排条件定理 + 假设清单 + 状态声明（§9）。
+- **两处按本轮快照更正的旧口径**：(a) 附录 B 的 (A8) 原写「`weierstrass_smoothLocus_omega_iso_unit` 所在文件**尚未并入 main**」→ 已改为「已在 main 上（PR #100），整体化仍未做」；(b) 附录 B 的 (A13) 原写「`Bl_1 ℙ²` 只有卡层、**粘合概形未组装**」→ 已改为「粘合概形与 `L^m` 层已在 main 上（PR #100、#107）；`r≥2` 全缺」。另：(c) `t4-proofs` 汇编按本地克隆 `f5f6f026` 记「`R¹π_*` 零条声明」，本轮实测为「**层**定理零条，但 #107 已给**条件形式**（`WeierstrassLerayPicSketch`，18 条 `#print axioms` 登记）」，论文按实测写。
+
+## R4.4 本轮改了哪些文件
+
+| 文件 | 改动 |
+| --- | --- |
+| `main.tex` | 中英文摘要：`467`／`3227`／`114`／`3113` → `478`／`3412`／`119`／`3293`；并在两段摘要里各补**四条新内容**（`R¹` 数值强制与两列 Leray、Hodge 菱形 `(2,272)`／`e=−540` 与 versal、两个否定结论（`Pic` 满射假 + 收缩；一致 `δ₃` 假 + 两机制）、Tier-4 账本改写与 `docs/tier4-proofs/`） |
+| `sec0.tex` | §1.4 新增**第五点贡献句**（四条新内容 + 把七项状态记为条件定理 + 仍不声称解决 Problem (6)）；§1.5 结构安排补 `docs/tier4-proofs/`（八份，正文只排条件定理、假设清单与状态声明） |
+| `sec1.tex` | 新增注记 `rem:hodge`（Hodge 菱形 + 两条独立路 + `e=−540` + 诚实边界：仓库不声称任何 `h^{p,q}`；`U` 之外需解消） |
+| `sec2.tex` | 新增注记 `rem:r1-leray`（`R¹π_*𝒪_X=𝒪_B(−3)` 的数值强制 `m=3`、`a=0` 必须含 `−χ(𝒪_B(b−3))`、Hilbert 多项式比对 `r=1`／`c₁=−3`、`E₂` 两项、PR #107 条件形式、Aglib 已有未接线、docstring 缺句）；两个新公式 `eq:leray-r1`（改 `gathered` 两行避免超宽）与 `eq:forced-m` |
+| `sec3.tex` | 新增注记 `rem:delta3-zero`（两条坍缩机制、`I*_{m−2}` 一致性自检、次数截断是算术、HMX 的 ACC 不蕴含正下界、不要夸大） |
+| `sec6.tex` | `rem:residual` 第 99 行条补 `a=0` 分支 `−χ(𝒪_B(b−3))` 一句；`X` 侧段与「诚实边界」改口径（满射为假／要的是收缩；`R¹` 取值被闭式唯一强迫）；新增一段 `Residual5`／`Residual6` 与 #116 的桥 |
+| `sec7.tex` | §9 大改：节首句、`Bl_1`／`ℙ¹×ℙ¹` 方案层段（#100／#107 已落地，`r≥2` 仍缺）、延期记录补三条不再延期、§9.2 量词段的族层定位（`fiberLct` 十类表、两条自纠、三条最便宜缺口、三个 `Flat` 不可互推）、族层 `slc` 段补定位、**优先级账本整段按新快照改写**（`479`／`478`／`3412`／`119`／`a0e437c4`／`#27–#118`／开 PR 0、#100／#107 已合并、四条新结果落点）、T3-a 段「仍未做」改写（满射假 + 收缩 + `R¹` 数值强制）、`f≠0` 段 `#107` 口径、§9.1 补 `FunctionFieldCBLangNeronSketch`、新增 `MathQ1Q2Q3Certificates` 段、**L99 之后插入**：七行条件定理账本表（`\scriptsize`）+ 三个读数段 + 附录 B 三段（`\label{sec:t4-conditional}`／`prop:t4-r1`／`rem:t4-hypotheses`，七条 `\begin{enumerate}`） |
+| `sec4.tex`／`sec5.tex` | **未改**（本地 `git hash-object` 与远端 blob 逐字节相同：`a8f3da89a0de`／`6e40541971ce`，故不上传） |
+| `appendixA.tex` | 快照段 `9e26e878` → `a0e437c4`、`#27--#114` → `#27--#118`（并写明全部合并、开 PR 数 0、#100／#107 本轮首次计入）、运行 `52736921775` → `53022355049`；`468`→`479`、自写 `123`→`134`、扫描 `466/467`→`477/478`；两条门禁输出改 `478`／`3412 (119, 3293)`；前缀核对改 `3287 (StringTheory 1643, TensorGeometry 220)`＋`OAI 79`＋Aglib `46`，基线 `2236`→`3227`、增量 `+991`→`+185`（StringTheory +177、TensorGeometry +8）；角色表 StringTheory `64→74`（48→56 结果型、4→6 脚手架）、TensorGeometry `12→13`（12→13 结果型）、合计 `123→134`／`86→95`／`24→26`；节号 `102→111`（新增 9 个结果型各对 1 节：§8 两个、§9 七个，**见次表**）；**新增第二张 `\tiny` 表格**（本轮 9 个结果型模块 + PR + 代表声明 + 正文，全部为 `Audit.lean` 已登记短名且**逐名核对唯一**）；命名空间段补本轮 11 个模块的命名空间与「两个 `Sketch` 按脚手架计入」；表后附注 `3227`→`3412`；许可段 `468`→`479`；对照表 `3227`→`3412` 并**新增三行**（`R¹`／Leray 与收缩、Hodge 与 `δ₃` 否定结论、`Residual5`／`Residual6` 与 `Bl_1`／`ℙ¹×ℙ¹` 的层）；末尾未形式化项删去「#100／#107 两个未合并分支」并补本轮已合并的清单与真正仍未形式化的五项 |
+| `refs.tex` | 只改 `BirkarRepo` 条目：`9e26e878`／`52736921775` → `a0e437c4`／`53022355049`，并加一句「Tier~4 条件证明汇编见其 `docs/tier4-proofs/`，八份」；仍是 **11 条**，未新增引用 |
+| `README.md` | 页数 **75 → 92**；编译指标句加 `LaTeX Warning` 一项，并注明 `Underfull` 176 条无害；新增 `sync-notes.md`／`w*-notes.md` 一行；快照段改 `a0e437c4`／`478`／`3412 (119, 3293)`／`479 = 134 + 44 + 301`／`#27–#118`／开 PR 0；附录描述改 134 个自写模块 + 95／26／13 + 27 个结果型模块两张表；上轮段落改标「上一轮」并**新增本轮（Round 4）落地整段**（11 个新模块、四条新内容、附录 B 只插 `sec7.tex` 一处、其余落地） |
+| `main.pdf` | 三遍重编，**92 页**（Round 3 是 75 页，Round 2 是 63 页） |
+| `sync-notes.md` | 本文件（Round 4 追加） |
+
+## R4.5 编译（XeLaTeX，三遍）
+
+`cd I:\birkar-paper-draft\paper30b; I:\texlive\2025\bin\windows\xelatex.exe -interaction=nonstopmode main.tex`，三遍均 `exit=0`。
+
+| 指标 | 值 |
+| --- | --- |
+| `!` 错误 | **0** |
+| undefined ref / undefined cite / `LaTeX Warning` | **0** |
+| `Missing character` | **0** |
+| `Overfull \hbox` / `Overfull \vbox` | **0** |
+| 字体形状 warning（`TU/SimSun(0)/b/it` 等） | **0** |
+| 页数 | **92**（`Output written on main.pdf (92 pages)`） |
+| `Underfull \hbox` | 176 条（附录 `\tiny` 表与 `\sloppy` 段，Round 3 为 124 条，同类） |
+
+本轮修掉的编译问题（4 类）：① `eq:leray-r1` 单行超 13.9pt → 改 `\begin{gathered}` 两行；② 长 `\texttt` 标识符不可断行（`higherDirectImageFlatBaseChangeMap_isIso_app`、`residual5_*`／`residual6_*` 系列、附录的五个 `Input` 假设包）→ 按本文既有惯例在 `\_` 后加 `\_\allowbreak{}`（并在 `Robust` 处补 `\allowbreak{}`）；③ `appendixA` 命名空间段一次 20.1pt 超宽 → 给五个假设包名加 `\allowbreak{}`；④ `sec2.tex` 注记内 `(pushforward f).rightDerived n`／`higherDirectImage…` 组合超 56.8pt → 同上处理（在 `higher`／`Direct`／`Image`／`Flat`／`BaseChange` 处再加 `\allowbreak{}`，余 1.2pt 超宽随之消失）。**未**加任何新宏包，**未**改定理环境编号。
+
+## R4.6 上传（`id5463/birkar-problem6-paper`，`paper30b/`，branch `main`）
+
+上传前核对：论文仓库 `main` **已移动**到 `e7487c81018243aacac9c4fc942852882af41f49`（Round 3 是 `289135143e7f`；多出来的一个提交是 `docs: tier4 proofs (01–07 + 00 compendium)`，顶层目录现在是 `docs` `draft` `manuscript` `paper30` `paper30b` `tier4-proofs`）。本轮**只** PUT `paper30b/` 下 12 个文件，**未**碰 `paper30/`、`manuscript/`、`docs/`、`tier4-proofs/`（新出现的 `tier4-proofs/` 由别的 agent 镜像，原样保留）。上传前用 `git hash-object` 逐个与远端 blob 比对，确定 **11 个需要更新**（`sec4.tex`／`sec5.tex` 相同故不上传，`sync-notes.md` 留到最后一次 PUT）。每个文件一个 contents PUT（payload JSON 落盘到 `_rt/`，文本与 PDF 都 base64；`sha` 用远端旧 blob sha），上传后比对返回的 `content.sha` == 本地 `git hash-object`，**11/11 全部一致**。
+
+| 路径 | 远端旧 blob sha | 新 blob sha（= 本地 `git hash-object`，已核对） | 提交 |
+| --- | --- | --- | --- |
+| `paper30b/README.md` | `65fc281c6b1a…` | `2f5893efa5e7…` | `f87fc511b4f6…` |
+| `paper30b/appendixA.tex` | `729934556912…` | `e84f1abc6ec4…` | `2b2935c4f7a2…` |
+| `paper30b/main.pdf` | `15940a593f91…` | `7bf3333f6595…` | `2c5cb40be518…` |
+| `paper30b/main.tex` | `6ff0a50c4e77…` | `7c9ffcfbd569…` | `0fb46a65cde6…` |
+| `paper30b/refs.tex` | `28a5b29e27ed…` | `6dc6a7bbd3f0…` | `d6fe7db459ad…` |
+| `paper30b/sec0.tex` | `4a2d309e4bd0…` | `90c40f1ecca0…` | `f6d5913630c3…` |
+| `paper30b/sec1.tex` | `5af38757c623…` | `dd87ee4a0928…` | `34876eb22abb…` |
+| `paper30b/sec2.tex` | `549242e008a2…` | `5ca35d19f6cc…` | `b05127ac102a…` |
+| `paper30b/sec3.tex` | `9c9300b88211…` | `77efd4ca0915…` | `0d79291e5baf…` |
+| `paper30b/sec6.tex` | `f6cb52cb2d6e…` | `206807f3d035…` | `b1410aeea9d4…` |
+| `paper30b/sec7.tex` | `c88f4170b9e7…` | `8a1da96e7ddf…` | `d4d32012c263…` |
+| `paper30b/sync-notes.md` | `ecb4d4c86aae…`（未变） | 自记录（本文件不写自己的 blob sha，避免循环依赖；本轮最后一次 PUT 即本文件） | 最后一次 PUT |
+
+11 个 PUT 完成后的论文仓库 `main` = `d4d32012c263a09438fa275e5f67bb1fd00f1ab7`；**追加本文件后**的 `main` 是承载本文件的那个提交（见交付报告）。
+
+未动：`paper30/`、`manuscript/`、`docs/`、`tier4-proofs/`（按规则一律不碰）；`sec4.tex`／`sec5.tex` 本地与远端相同故未上传；`w1-notes.md`／`w2-notes.md`／`w3-notes.md` 是工作笔记，不上传；`main.aux`／`main.log`／`main.out`／`main.toc`、本轮临时文件 `_r4_*` 与临时目录 `_rt/` 不上传（收尾时删除）。
+
+## R4.7 仍有的旧数字、仍未做的东西
+
+- `*.tex`／`README.md` 里 `9e26e878`、`52736921775`、`467`、`3113`、`468`、`2236`、`52619115095`、`#27--#114` 全部 **0 命中**（`#27–#114` 只作为历史分期叙述出现在 `sync-notes` 的 Round 1–3 旧节里）。
+- 有意保留的两个旧值：`34f5ed59`（Apache-2.0 重许可那次提交，历史事实）与 `3227`（`appendixA.tex` 第 14 行「较上一快照 $3227$ 条增 $185$ 条」——**明写的对照基线**，与 Round 3 保留 `2236` 同理）。`#94–#99`、`#101–#114`、`#114`、`#112` 等出现在“哪批 PR、由谁记入账本”的叙述里，属历史分期而非当前范围。
+- 仍未做（论文里均**明写**）：$\ZZ^2$ 与 $\ZZ^3$ 的统一、$H\cdot F'\ge0$、`Pic(X_{f,g}) →+ ℤ²` 的**收缩**（**满射已写为假**，不再是「开放」项）、`R¹π_*` 的**层**定理与 Leray 谱序列本身（#107 只有条件形式）、`kltOpens`／`IsSlc`／`IsKlt` 谓词与 klt 开性本体、`Flat(X→S)`（族层）与 `I_n`／`I_n*`、split／non-split、有界次数类上的一致 `δ₃>0`（**全体类已写为假**）、几何有限 Torelli 与粗模空间、`NS(Bl_r ℙ²) = I_{1,r}` 的几何实例化（`r≥2`）、一般 $f\ne0$ 带抵消的 $\delta$-lct 上下界、全局 $g_{3444}$ 证书与全局 `lct = 1/3444`、Mordell–Weil／Néron–Severi 有限生成、Tier-4 七项的条件定理（**状态记为 conditional，不是 open，也不是未做**）。
+- `#100`／`#107` **已合并**，故论文里已按合并计入（`479`／`478`／`3412`）。
