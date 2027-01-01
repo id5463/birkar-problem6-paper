@@ -737,3 +737,31 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 **自己抓出来的残留**：中文摘要末尾还留着 Round 5 写的「该值的锁定形式化**仍待做**（约 $1$--$2$ 周的锁值包，加 $1$--$2$ 周闭抵消支）」，与 §5.5／§9 的本轮口径（L1--L5 已进内核）矛盾；英文摘要无对应句（只有 `The closing priority ledger lists what remains…`，仍成立）。**改法**：`main.tex:64` 那句改成「该值的锁定形式化**已由 PR #133 完成**（`Cy3Delta3Value`，37 条声明，L1--L5；`A ≥ 1 + x/12` 的一处中间结论被诚实更正为两支证明），抵消支 L6 仍待做（约 1--2 周，`[H]`），全局 `ℙ²` 实现未形式化」。改完**再三遍重编**：仍 **109 页**，`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Overfull=0`／`Missing character=0`／`Underfull=220`／`hyperref=41`；上传 `main.tex`（`content.sha` = 本地 `sha1("blob "+len+"\0"+bytes)`，MATCH）与 `main.pdf`，再抓全树复核 `paper30b/` **14/14** 一致，最后把**论文侧** `submission-v1` 重指到这次 `main`（`DELETE` → `404` → `POST` → `GET` 校验）。**此后不再改任何文件**；本轮终态见下面的「终态」两行。
 
 **终态（本轮，`GET` 复核）**：论文 `main` = **含本文件的这次提交**（`submission-v1` 与 `main` 同一 sha，自查 `gh api repos/id5463/birkar-problem6-paper/git/ref/tags/submission-v1`；记下两次中间 sha 以免误读：首轮 9 文件上传后是 `dfe8be8d`、漂移段后是 `1120b693`、摘要订正后是 `cbcf3631`，最后只补本节这一条）；Lean `submission-v1` = `57f694102a3830565d614ef161d76ba1fa5177f4`（run `53163822679`，`453`／`3413`／`120`／`3293`）；Lean `main` 已因 docs-only 的 **#134** 前移到 `a11342900b17c10303d4088c9d0c9350e0dd4ac6`（run `53164971266`，同样 `453`／`3413`）。**新冻结对 = 论文侧 `submission-v1` ＋ Lean `57f69410`**（tag 不跟随 main 移动）。
+
+## R6.9 二次订正：把快照记到 live `main` `a1134290`（PR `#27`–`#134`，开 PR 数 0）
+
+**依据与自查**（`gh api`，不是照抄通知）：Lean `git/ref/heads/main` = **`a11342900b17c10303d4088c9d0c9350e0dd4ac6`**；`pulls?state=open` **空 ⟹ 开 PR 数 0**；`pulls/134` = `merged_at 2027-01-01T16:19:47Z`（`docs: post-#129 trim counts in docs/ + record that revert PR #130 was closed unmerged`）、`pulls/133` = `16:10:25Z`、`pulls/130` = `closed` 且 `merged_at: null`。`actions/runs?head_sha=a1134290` = **`53164971266`**，`Lean Action CI`，`conclusion=success`，`created 16:19:50Z`、`updated 16:23:54Z`，gate 作业 `164633825657`，日志两行 **与 `53163822679`（head `57f69410`）逐字相同**：`OK: Scanned 453 Lean files; …` / `OK: Audited 3413 declarations (120 axiom-free, 3293 using only subsets of …)`。`compare 604cc403...a1134290`：**12 个提交 / 12 个文件**，其中 **`.lean` 只有 3 个**——`BirkarProblem6/StringTheory/Cy3Delta3Value.lean`（新增 +748）、`BirkarProblem6.lean`（+1 行 `import`）、`Audit.lean`（+48 行，其中 37 条 `#print axioms`）；其余 9 个是 `README.md` 与 `docs/`（`FutureWork.md` +51/−4、`EVIDENCE.md` +3/−2、`NOVELTY.md`/`PROPOSITIONS.md`/`docs/README.md` 各 ±1、新增 `HANDOFF.md` +431、`LEVEL3-AGENDA.md` +310、`docs/tier4-proofs/13-delta3-final-value.md` +277）。⟹「自 `604cc403` 以来唯一的 `.lean` 增量是 PR #133，#132 与 #134 是 docs-only」逐条成立；扫描/审计/`.lean` 三个数 **`453`／`3413`／`454` 不变**。
+
+**一处口径更正（`docs/tier4-proofs/` 不是 20 份）**：实树 `git/trees/a1134290?recursive=1`（494 blob、`truncated=false`）里 **`docs/tier4-proofs/` = 15 份**（`00`–`13` + `README.md`）；`EVIDENCE.md`、`NOVELTY.md`、`PROPOSITIONS.md`、`HANDOFF.md`、`LEVEL3-AGENDA.md` **都在 `docs/` 下**（`docs/` 直属 10 份 + `docs/archive/` 1 份 + `docs/tier4-proofs/` 15 份 = 26 个 docs blob）。「20」这个数是 15 + 3 份账本 + 2 份交接文档才凑出来的，所以论文统一写「汇编、账本与交接文档 **20 份**」并**把路径写清**，不写「`tier4-proofs/` 20 份」。
+
+**论文侧改动**（本轮只改 `.tex` 与 md，`docs/` 一字未碰）：
+
+| 文件:行 | 改动 |
+|---|---|
+| `appendixA.tex:10` | 快照段改 **`a1134290`／PR `#27`–`#134`／开 PR 数 `0`**／门禁运行 **`53164971266`**（并写明其两行与 `53163822679`（`57f69410`）逐字相同）；拆掉上一版的「打 tag 时开 PR 数 1／live main 漂移到 a1134290」句；写明 `#133` 是自 `604cc403` 以来**唯一**的 `.lean` 增量（3 个 `.lean` 文件；12 个改动文件里其余 9 个是 `README.md` 与 `docs/`） |
+| `appendixA.tex:14` | `#130--#132` → **`#130、#132、#134`** 只动 `docs/`、不增审计条目；瘦身记录末句改「本轮（`#130--#134`）不删 `.lean` 文件（`#132`／`#134` 只改 `docs/`）」 |
+| `appendixA.tex:142` | 「本轮补记（`#130--#133`）」→ **`#130--#134`**；「汇编与账本 `17→18` 份」→ **「汇编、账本与交接文档 `17→20` 份**（`tier4-proofs` 的 `00`–`13` 加 `README.md` 共 15 份，加 `docs/` 三份账本与两份交接文档；#134 亦已合并，开 PR 数 0）」 |
+| `sec7.tex:93`（§9 优先级账本） | 快照句改 **`a1134290`／PR `#27`–`#134`／开 PR 数 `0`**；「本快照的 `453`／`3413`（`120`／`3293`）」补上运行号 **`53164971266`**；`#130--#132` → `#130、#132、#134` |
+| `sec7.tex:134`（§9 后续分项） | 「`#132` 修正 `docs/` 的瘦身后计数」→「**`#132` 与 `#134`** 修正…，**开 PR 数 `0`**」 |
+| `sec7.tex:113` / `:7` | `18` 份 → **`20` 份**（并列出两份交接文档 `HANDOFF.md`／`LEVEL3-AGENDA.md`） |
+| `sec0.tex:82` / `:86` | `18` 份 → **`20` 份**，§1 补引 `HANDOFF.md`、`LEVEL3-AGENDA.md`（`docs/` 下的路径写清） |
+| `main.tex:64` / `:71`（摘要中英） | **上一版漏掉的两处**：摘要里仍写「`17` 份…`00`–`12`…`14` 份」→ 改为 **`20` 份…`00`–`13`…`15` 份**，并写出三份账本 + 两份交接文档 |
+| `refs.tex:72` | `BirkarRepo`：`57f69410`／run `53163822679` → **`a1134290`／run `53164971266`**，`18` 份 → **`20` 份**（`00`–`13` 加 `README.md` 共 15，加 `docs/` 下三份账本与 `HANDOFF.md`／`LEVEL3-AGENDA.md`）；**仍 11 条** |
+| `README.md` | 顶部「109 页」→ **110 页**、`Underfull` 220 → 216；快照段改 `a1134290`／`#27`–`#134`／开 PR 数 0／run `53164971266`／「`#133` 是唯一 `.lean` 增量」；Round 6 段四处计数同步（`57f69410`→`a1134290`、`#27–#133`→`#27–#134`、开 PR 1→0、run 号、`17→20` 份）；原「现场漂移」段改写为 **「Round 6 二次订正」**（记下两次口径、含 `docs/tier4-proofs/` 15 份的事实更正） |
+| `sync-notes.md` | 本节（R6.9） |
+
+**编译**：三遍 `xelatex`，退出码 **0/0/0**；`errors=0`、`undefined=0`、`LaTeX Warning=0`、`Overfull=0`、`Missing character=0`、`Font Warning=0`、`Underfull=216`、`hyperref=41`（与前几版逐条同数）；**`Output written on main.pdf (110 pages)`**（107 → 109 → **110**；多出的一页来自快照段/摘要/§9 的订正句）。无新增 overfull。
+
+**冻结决定（写在明处）**：Lean 侧 `submission-v1` 重指到 **`a11342900b17c10303d4088c9d0c9350e0dd4ac6`**（不是 `57f69410`）。理由：它是 live `main`、自己的门禁运行 `53164971266` 绿且两行与本快照**逐字相同**，而 #134 是 docs-only ⟹ 它承载的 `.lean` 与 `57f69410` **逐字节相同**；论文写的 `453`／`3413`／`454`／`120`／`3293` 对它逐条成立，读者在 live `main` 上自查不会再看到「开 PR 数 1」。`57f69410`（run `53163822679`）作为前一个绿运行在附录里保留一句交叉引用。**tag 不跟随 main 前移**：以后 `main` 再动，论文侧与 Lean 侧都不自动更新。
+
+**上传与复核**：逐文件 `contents PUT`（`sha` 取自当时 `git/trees/main?recursive=1`，base64 + `UTF8Encoding($false)` 无 BOM 的 JSON body + `gh api --input`），每个响应 `content.sha` 与本地 `sha1("blob "+len+"\0"+bytes)` **逐个相同**；上传后抓全树复核 `paper30b/` **14/14** blob 与本地一致；**论文侧 `submission-v1`** `DELETE`→`404`→`POST`→`GET` 校验到本节所在的 `main`；**Lean 侧 `submission-v1`** 同样 `DELETE`→`404`→`POST`→`GET` 校验 = `a11342900b17c10303d4088c9d0c9350e0dd4ac6`。**未碰** `docs/`、`tier4-proofs/`、`paper30/`、`manuscript/`、任何 Lean 文件、`Audit.lean`、`NOTICE`。
