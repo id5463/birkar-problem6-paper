@@ -610,7 +610,11 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 
 ## R5.5 上传与冻结
 
-见 R5.6 的最终状态（本节在 PUT 完成后回填）。
+11 个文件（`main.tex`、`sec0`、`sec2`、`sec3`、`sec5`、`sec7`、`appendixA`、`refs`、`README.md`、`sync-notes.md`、`main.pdf`）逐文件 `contents PUT`（`sha` 取自当时 `git/trees/main?recursive=1`，**base64 无 BOM 的 JSON body + `gh api --input`**），每个响应的 `content.sha` 与本地 `git hash-object -t blob` **逐字节相同**；上传后抓全树复核 `paper30b/` **14/14** blob 与本地一致（`sec1`／`sec4`／`sec6` 未改、由旧 blob 保留）。**踩过的坑**：(a) `[IO.File]::WriteAllText(..., [Text.Encoding]::UTF8)` 会写 **BOM**，GitHub 回 `Problems parsing JSON (HTTP 400)`——要用 `New-Object System.Text.UTF8Encoding($false)`；(b) `git hash-object` 在**非 git 目录**里也能算 blob sha（本轮用它做逐文件校验）；(c) `gh api …/git/refs/tags` 在本环境返回 404，查 tag 要用 `git/matching-refs/tags`（当时两仓皆空）。
+
+**上传时的现场漂移（重要）**：快照 `604cc403` 之后 Lean `main` 又走了 5 个**纯 docs** 提交到 `a5dca424526e2c5e5842c84af2c17a94d35b95fc`：**PR #131 `docs/handoff-package`**（15:52:06Z 合并，加 `docs/HANDOFF.md`、`docs/LEVEL3-AGENDA.md`、**`docs/tier4-proofs/13-delta3-final-value.md`**）与 **PR #132 `docs/trim-numbers`**（改 `README.md`、`docs/FutureWork.md`）。`.lean` 零变化 ⟹ `Scanned 452`／`Audited 3376`／`453 = 145+44+264` **不变**（但 `a5dca424` 的 gate 当时 `in_progress`，我**未**等它跑完，故论文记的是已验证的 `604cc403` + run `53157835092`）。因此 `13-delta3-final-value.md` 现在**已在 live main 树里**（论文 §5.5 的素材），而论文按快照口径写「随开放 PR #131 提出」——在被 tag 的那棵树上成立。**风险**：`docs/HANDOFF.md` 记了 **PR #130（`revert-trim`）** 在飞，若合并则 `#129` 的数字整套作废，下一轮务必重算。
+
+**冻结**：`submission-v1` 两仓各打一个轻量 tag（`gh api -X POST repos/<repo>/git/refs -f ref=refs/tags/submission-v1 -f sha=<sha>`），Lean 侧打论文所记的 `604cc403a1ac5dbdc5bdf70499d3aa7a1db9f8ea`，论文侧打 R5 上传后的 `main`（含本文件与 `README.md` 漂移段的那次提交）；打前用 `git/ref/tags/submission-v1` 确认 404（不存在）。**tag 不跟随 main 前移。**
 
 ## R5.6 遗留与诚实边界
 
