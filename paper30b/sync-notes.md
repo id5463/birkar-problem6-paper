@@ -451,3 +451,35 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 - 有意保留的两个旧值：`34f5ed59`（Apache-2.0 重许可那次提交，历史事实）与 `3227`（`appendixA.tex` 第 14 行「较上一快照 $3227$ 条增 $185$ 条」——**明写的对照基线**，与 Round 3 保留 `2236` 同理）。`#94–#99`、`#101–#114`、`#114`、`#112` 等出现在“哪批 PR、由谁记入账本”的叙述里，属历史分期而非当前范围。
 - 仍未做（论文里均**明写**）：$\ZZ^2$ 与 $\ZZ^3$ 的统一、$H\cdot F'\ge0$、`Pic(X_{f,g}) →+ ℤ²` 的**收缩**（**满射已写为假**，不再是「开放」项）、`R¹π_*` 的**层**定理与 Leray 谱序列本身（#107 只有条件形式）、`kltOpens`／`IsSlc`／`IsKlt` 谓词与 klt 开性本体、`Flat(X→S)`（族层）与 `I_n`／`I_n*`、split／non-split、有界次数类上的一致 `δ₃>0`（**全体类已写为假**）、几何有限 Torelli 与粗模空间、`NS(Bl_r ℙ²) = I_{1,r}` 的几何实例化（`r≥2`）、一般 $f\ne0$ 带抵消的 $\delta$-lct 上下界、全局 $g_{3444}$ 证书与全局 `lct = 1/3444`、Mordell–Weil／Néron–Severi 有限生成、Tier-4 七项的条件定理（**状态记为 conditional，不是 open，也不是未做**）。
 - `#100`／`#107` **已合并**，故论文里已按合并计入（`479`／`478`／`3412`）。
+
+## R4.8 补记（agent `711991e1` 的两条外部更正，已并入本轮）
+
+两条都只动 §5／§9 的文字与引文口径，**`refs.tex` 仍是 11 条、未加任何 `\bibitem`**（新引的三条按「作者 + 题目 + 线」在正文点名，并按任务要求写明「未联网核对编号」）。
+
+1. **`rem:delta3-source` 的引文被引错了对象**。原句把「$\lct$ 在平坦族上构造性、下半连续」挂在 `\cite{KollarModuli}` 上，但 Kollár《Families of varieties of general type》Def–Thm 4.7 一线讲的是**平坦族中 slc／klt 的开性（局部稳定性）**，给的是**开性**而不是**构造性**。已重写为三件分开写清、逐条声明本文未形式化：
+   - **(a) 构造性／下半连续** —— de Fernex–Ein–Mustaţă 与 Hacon–Xu–Zhang 一线（按数学内容列出，编号未联网核对）；**本步唯一承重**的一条：参数空间有界 ⇒ 有限个闭层覆盖，$\lct$ 下半连续 ⇒ 下确界在某个闭层上取到，闭层上各点 $\lct>0$ ⇒ 正下确界。
+   - **(b) $\lct$ 值集的 ACC** —— Hacon–McKernan–Xu（编号同属未联网核对）。在有界族上它是 (a) 的**推论**；反向，**单靠 ACC 不给正下界**（固定维数与固定系数集下 $\lct(x^{d}+y^{d})=2/d\to0$ 完全被 ACC 允许），此处指向 `rem:delta3-zero` 的两条坍缩机制。
+   - **(c) 平坦族中 klt／slc 对的开性** —— `\cite{KollarModuli}` Def.--Thm.~4.7 一线（`\cite` 现在只挂在这一条上）。并加一句「(c) 的未形式化、未接入另见 §9」。
+   全文其余 `\cite{KollarModuli}` 用法（`sec1.tex:92,111` 的 Mumford／开轨迹、`sec7.tex:54` 的 Kollár 判据未接入、`appendixA.tex:125` 的未形式化项）本来就是**开性／局部稳定性**语境，不再改。
+2. **权分量的顺序核对**：`tangentIIstarWeight m` 的分量顺序是 **$(x,y,s,t)$**（不是 $(s,t,x,y)$）。按此顺序 $w(y^{2})=w(x^{3})=w(g_m)=36m+30$、$\sum_i w_i=36m+31$、$A(w)=1$、$w(\DD_m)=2w(g_m)=72m+60$，碰撞族的数值块**自洽**。论文侧已把顺序写进 `rem:delta3-zero` 第 1 项（`$w=(w_x,w_y,w_s,w_t)=(2(6m+5),3(6m+5),6m,6)$`，并指出本稿在此重导、不依赖外部报告）；`prop:codim2-lct`（`sec3.tex` L95）与 `sec5.tex` L77 本来就把顺序写作「$(x,y,s,t)$ 的权」／「权 $w=(2(6m+5),3(6m+5),6m,6)$（基权 $(6m,6)$）」，无需改动。**不涉及** `Σ_{E(6)}` 型细化数（`sum_minusOneFinset_six` 的 $-9K_6$ 等）——只动这一个族的权。
+3. **后续分项的指向**（只加一句、不引编号）：§9 新增一小段，指向 `docs/tier4-proofs/` 的后续五个分项 `08-newton-edge-general`、`09-delta3-standard-source`、`10-pic-retraction-nl`、`11-external-inputs-G-A`、`12-delpezzo-hodge-table`，并写明**本快照的仓库树里只有 `00`–`07` 与 `README.md`**，这五个尚未并入（随下一轮提交），届时 `rem:delta3-source` 的 (a)(b)(c) 三分解可改引 `09-delta3-standard-source`（875 行）的对应小节。
+4. **忽略项**：`hmtc-notes.md` **不存在**（本地只有 `hmtc-instances-notes.md`），论文与笔记里均未提它，无需处理。
+
+本轮改动文件（3 个，均在补记后重编重传）：
+
+| 文件 | 改动 |
+| --- | --- |
+| `sec3.tex` | `rem:delta3-source` 整段重写为 (a)(b)(c) 三件（引文只挂 (c)）；`rem:delta3-zero` 第 1 项补权顺序与自洽重导 |
+| `sec7.tex` | §9「表的三个读数」之后新增「后续分项的指向」一小段（`08`–`12`，写明未并入） |
+| `main.pdf` | 三遍重编，**92 页**（不变），指标仍全 0（`Underfull` 176 → 180，无害；无 `Missing character`，`Mustaţă` 的 ţ／ă 在 TU/lmr 下正常） |
+
+补记上传（论文仓库 `paper30b/`，`main`）：
+
+| 路径 | 旧 blob | 新 blob（= 本地 `git hash-object`，已核对） | commit |
+| --- | --- | --- | --- |
+| `paper30b/sec3.tex` | `77efd4ca0915…` | `9e24f5e2952d…` | `a2bb7da2bd16` |
+| `paper30b/sec7.tex` | `8a1da96e7ddf…` | `8562da2c7780…` | `271cd8de7b7e` |
+| `paper30b/main.pdf` | `7bf3333f6595…` | `16cf087b64b9…` | `b54c513a3235` |
+| `paper30b/sync-notes.md` | `71207a654979…` | 自记录（最后一次 PUT 即本文件） | 最后一次 PUT |
+
+3 个 PUT 完成后 `main` = `b54c513a3235fa08e84204fbaa87e517aad09093`；再追加本补记后 `main` 是承载本文件的提交（见交付报告）。`refs.tex` 未改（仍 11 条），`sec0`／`sec1`／`sec2`／`sec4`／`sec5`／`sec6`／`appendixA`／`main.tex`／`README.md` 未改。
