@@ -170,7 +170,7 @@ $s+t^{m}$ 作为 $\QQ[t][s]$ 中关于 $s$ 的首一一次式不可约，$s,t,s+
 \subsection{三层诚实边界与外部主定理 G、A}
 
 \paragraph{（i）已引入并审计的前身（第一层）}
-在仓库 \cite{BirkarRepo} 中，已从 \cite{OpenAIMath} 以 Apache-2.0 许可逐字引入（仅改写 \texttt{import} 路径、保留版权头）\texttt{ERH/Price} \textbf{60/60} 个模块（连同依赖共 265 个纯 Mathlib 文件）；\texttt{ERH/Price} 60/60 与 \texttt{ColdPrice.\allowbreak{}exists\_pf} 等前身已被引入并审计（同批登记的还有局部乘积公式、约化、极限与高度障碍定理）。\texttt{ColdPrice.\allowbreak{}exists\_pf} 给出：对特征 $0$ 的代数扩张域 $A/\QQ$ 存在\textbf{一条统一冷价格 $H$}（对所有数域适用），使任意非零整性张量 $T$、有限位置集 $s$ 与 $t>0$ 都有一组依赖 $(T,s,t)$ 的样本满足形如命题~\ref{prop:arch-height} 的加性不等式 $0\le\sum_{v\in s}w_v(P_v-H)+t\,\mathrm{Price.arch}(T)$。样本受局部整性上界约束但随 $T$ 变，既非对一切 $T$ 同时成立的点态不等式，也非固定测度期望。
+在仓库 \cite{BirkarRepo} 中，已从 \cite{OpenAIMath} 以 Apache-2.0 许可逐字引入（仅改写 \texttt{import} 路径、保留版权头）\texttt{ERH/Price} \textbf{57/60} 个模块（上游 $60$ 个里的 $57$ 个：\#129 的瘦身删掉 $3$ 个无人导入的 \texttt{Price/\allowbreak{}Geometry} 模块与 $3$ 个 \texttt{Pressure/\allowbreak{}PL} 模块；连同依赖现共 $259$ 个纯 Mathlib 文件，trim 前是 $265$ 个 / $60$ 个）；\texttt{ERH/Price} 57/60 与 \texttt{ColdPrice.\allowbreak{}exists\_pf} 等前身已被引入并审计（同批登记的还有局部乘积公式、约化、极限与高度障碍定理）。\texttt{ColdPrice.\allowbreak{}exists\_pf} 给出：对特征 $0$ 的代数扩张域 $A/\QQ$ 存在\textbf{一条统一冷价格 $H$}（对所有数域适用），使任意非零整性张量 $T$、有限位置集 $s$ 与 $t>0$ 都有一组依赖 $(T,s,t)$ 的样本满足形如命题~\ref{prop:arch-height} 的加性不等式 $0\le\sum_{v\in s}w_v(P_v-H)+t\,\mathrm{Price.arch}(T)$。样本受局部整性上界约束但随 $T$ 变，既非对一切 $T$ 同时成立的点态不等式，也非固定测度期望。
 
 \paragraph{（ii）两条外部主定理 G 与 A 未形式化}
 \begin{externaltheorem}[G：\cite{ATG} Corollary~5.9]
@@ -188,7 +188,7 @@ $s+t^{m}$ 作为 $\QQ[t][s]$ 中关于 $s$ 的首一一次式不可约，$s,t,s+
 \end{remark}
 
 \begin{remark}[三层划分与条件陈述结论]\label{rem:three-tiers}
-三层为：\textbf{第一层（内核审计）}——60/60 闭包与上述已审计定理；\textbf{第二层（模型与接口残余）}——接口字段、去标记残余（\S\ref{sec:demark}）、受限量词 A3（\S\ref{sec:axioms}）与 \texttt{docs/} 未入内核下界（\S\ref{sec:boundary}）；\textbf{第三层（外部前提）}——G、A 及 Kollár 局稳与一般 $C(B)$ Lang--Néron（见 \S\ref{sec:boundary}）。
+三层为：\textbf{第一层（内核审计）}——$57/60$ 闭包与上述已审计定理；\textbf{第二层（模型与接口残余）}——接口字段、去标记残余（\S\ref{sec:demark}）、受限量词 A3（\S\ref{sec:axioms}）与 \texttt{docs/} 未入内核下界（\S\ref{sec:boundary}）；\textbf{第三层（外部前提）}——G、A 及 Kollár 局稳与一般 $C(B)$ Lang--Néron（见 \S\ref{sec:boundary}）。
 因此以 G、A 为输入的外部阈值通道\textbf{始终是条件陈述}。
 \end{remark}
 
