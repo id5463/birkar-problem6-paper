@@ -127,6 +127,8 @@ g_m|_{s=t^m}=2t^{6m+5},\qquad \DD_m|_{s=t^m}=108\,t^{12m+10}
 $m\le8$ 给 $72m+60\le636$ 与 $1/636\le1/(72m+60)$，代入定理~\ref{thm:codim2}(iii)。最佳性因 $m=8$ 被允许且天花板为 $1/636$。
 \end{proof}
 
+\textbf{读数：天花板不是下确界。}$1/636$ 是 $(4,6)$-碰撞族在次数有界时的\textbf{天花板}（上界 $1/(72m+60)$ 在 $m=8$ 处的值，且只在非极小模型上取到），不是 $\delta_3(\PP^2)$ 的值：后者只在 $(4,6)$-极小且次数有界的类 $\mathcal C$ 上有定义，其值是 $\tfrac1{60}$（\S\ref{sec:delta3-value}）。
+
 \subsection{$t$ 窗口内的小参数控制与一致 $\delta_3$ 的来源}
 
 \begin{theorem}[小 $t$ 窗口内的逐纤维 klt 差异]\label{thm:B-smallt}
@@ -144,17 +146,79 @@ $m\le8$ 给 $72m+60\le636$ 与 $1/636\le1/(72m+60)$，代入定理~\ref{thm:codi
 （a）$\lct$ 在平坦族上的\textbf{构造性与下半连续}——de Fernex--Ein--Mustaţă 与 Hacon--Xu--Zhang 一线的结果（按数学内容列出，编号未联网核对）。这是本步\textbf{唯一承重}的一条：参数空间有界 $\Rightarrow$ 可用有限个闭层覆盖，$\lct$ 下半连续 $\Rightarrow$ 下确界在某个闭层上取到，闭层上各点 $\lct>0$ $\Rightarrow$ 正下确界。
 （b）$\lct$ 值集的 \textbf{ACC}——Hacon--McKernan--Xu（同属未联网核对编号）。在有界族上它是（a）使下确界取到的\textbf{推论}；反过来，单靠 ACC \textbf{不}给正下界——固定维数与固定系数集下 $\lct(x^{d}+y^{d})=2/d\to0$ 完全被 ACC 允许（两条无界坍缩机制见注记~\ref{rem:delta3-zero}）。
 （c）平坦族中 \textbf{klt／slc 对的开性}（局部稳定性）——Koll\'ar 的专著 \cite{KollarModuli} 的 Def.--Thm.~4.7 一线。它给的是\textbf{开性}而非构造性，故\textbf{不能}替代（a）。
-Lean 证明的是逐中心、逐纤维的显式差异不等式；一般族 klt 开性与族层 slc 提升未接入，故上述窗口是逐赋值差异结论而非全族 slc 定理（（c）的\textbf{未形式化、未接入}另见 \S\ref{sec:boundary}）。
+Lean 证明的是逐中心、逐纤维的显式差异不等式；一般族 klt 开性与族层 slc 提升未接入，故上述窗口是逐赋值差异结论而非全族 slc 定理（（c）的\textbf{未形式化、未接入}另见 \S\ref{sec:boundary}）。\textbf{本轮补充}：在有界且 $(4,6)$-极小的类 $\mathcal C$ 上，$\delta_3$ 的\textbf{值}已由两条初等乘法界定出（\S\ref{sec:delta3-value}），不再依赖 (a) 的抽象存在性；三条引用仍保留，因为 (a) 管的正是「$\inf$ 作为极限值」与「取到」的差别——而在 $\mathcal C$ 上 $1/60$ 同样只在权层作为极限取得，纤维层才精确取到（$II^{*}$）。
 \end{remark}
 
 \begin{remark}[一致 $\delta_3$ 在全体 $(f,g)$ 上与仅极小类上都为假：两条坍缩机制]\label{rem:delta3-zero}
 定理~\ref{thm:codim2} 的机制只有一条；另有一条\textbf{互相独立}的机制，两条都已在 Lean 核内钉死到权比值层，结论是：不设次数（或 Milnor／$\chi$）界时，一致 $\delta_3>0$ 在\textbf{全体} $(f,g)$ 上为假，只加 $(4,6)$-极小性\textbf{仍}为假。
 \begin{enumerate}\itemsep2pt
-\item \textbf{（$f=0$ 的碰撞族，即定理~\ref{thm:codim2}）}$f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$）：权按 $(x,y,s,t)$ 排列，$w=(w_x,w_y,w_s,w_t)=(2(6m+5),3(6m+5),6m,6)$；于此顺序下 $w(y^{2})=w(x^{3})=w(g_m)=36m+30$，故 $\sum_i w_i=36m+31$、$A(w)=1$、$w(\DD_m)=2w(g_m)=72m+60$（三个数自洽，且本稿已在此重导，不依赖任何外部报告），于是 $\lct\le 1/(72m+60)\to0$。该族在原点 $\ord g_m=11\ge6$、$\ord f=\infty$，\textbf{$(4,6)$-极小性失效}，故只否定“全体 $(f,g)$”这一口径。
+\item \textbf{（$f=0$ 的碰撞族，即定理~\ref{thm:codim2}）}$f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$）：权按 $(x,y,s,t)$ 排列，$w=(w_x,w_y,w_s,w_t)=(2(6m+5),3(6m+5),6m,6)$；于此顺序下 $w(y^{2})=w(x^{3})=w(g_m)=36m+30$，故 $\sum_i w_i=36m+31$、$A(w)=1$、$w(\DD_m)=2w(g_m)=72m+60$（三个数自洽，且本稿已在此重导，不依赖任何外部报告），于是 $\lct\le 1/(72m+60)\to0$。该族在原点 $\ord g_m=11\ge6$、$\ord f=\infty$，\textbf{$(4,6)$-极小性失效}，故只否定“全体 $(f,g)$”这一口径；也正因如此，它的 $1/(72m+60)$ 与次数有界版 $1/636$ 都在 $\mathcal C$ 之外（\S\ref{sec:delta3-value}）。
 \item \textbf{（抵消族）}$(f,g)=(-3s^{2}+s^{m},\ 2s^{3})$（$m\ge3$）：基权 $(2,0)$ 上 $3\ord f=2\ord g$（抵消）；总权 $(2,3,2,0)$ 上 $\sum w=7$、$w(P)=6$（对数差异 $7-6=1$），而 $\DD=108s^{4+m}-36s^{2+2m}+4s^{3m}$ 三项权重为 $8+2m,4+4m,6m$（$m>2$ 时 $8+2m$ 最小），故 $\ord_w\DD\ge 8+2m$，$\lct\le 1/(8+2m)\to0$。该族在原点 $(\ord_{(1,1)}f,\ord_{(1,1)}g)=(2,3)$、沿 $s=0$ 亦为 $(2,3)$、沿任何 $C\ne\{s=0\}$ 则 $\ord_C f=0$，故\textbf{$(4,6)$-极小性在所有点、所有曲线上成立}——它是极小源类\textbf{内部}的反例。
 \end{enumerate}
-一次一致性自检：在原点 $d_v=\min(3\cdot2,2\cdot3)=6\equiv6\ (12)$ 而 $v_\DD=\ord_0\DD=4+m>6$，即纤维型为 $I^{*}_n$ 且 $n=m-2$；Kodaira 表给 $I^{*}_n$ 的 $\delta\text{-}\lct=(\tfrac12)/(n+6)=(\tfrac12)/(m+4)=1/(2m+8)$，与核内权比值 $1/(8+2m)$ \textbf{逐字相等}。次数界把两族截住（$\deg g_m=10+m\le18\Rightarrow m\le8$ 给 $1/636$；$\deg f=12\Rightarrow m\le12$ 给 $1/32$），但那是算术，不是 $\delta_3>0$ 的证明；有界次数类上的 $\delta_3>0$ 仍只作条件陈述（注记~\ref{rem:delta3-source} 的来源）。又，HMX 的 ACC \textbf{不}蕴含一致正下界：固定维数与固定系数集下 $\lct(x^{d}+y^{d})=2/d\to0$ 完全被 ACC 允许；另有一条已证的否定方向：余维 $1$ 有统一高度界推不出余维 $2$ 有正下界。\textbf{不要夸大}：$1/3444$、$1/1140$、$1/756$、$1/396$ 等全是逐权比值的下界／天花板，叠加只给候选 $\delta_3\ge 1/3444$，不是 $\delta_3$ 的定理；$1/636$ 是约定产物（依赖 $\deg g_m\le18$ 这一坐标比幂）且只在非极小模型上取到。
+一次一致性自检：在原点 $d_v=\min(3\cdot2,2\cdot3)=6\equiv6\ (12)$ 而 $v_\DD=\ord_0\DD=4+m>6$，即纤维型为 $I^{*}_n$ 且 $n=m-2$；Kodaira 表给 $I^{*}_n$ 的 $\delta\text{-}\lct=(\tfrac12)/(n+6)=(\tfrac12)/(m+4)=1/(2m+8)$，与核内权比值 $1/(8+2m)$ \textbf{逐字相等}。次数界把两族截住（$\deg g_m=10+m\le18\Rightarrow m\le8$ 给 $1/636$；$\deg f=12\Rightarrow m\le12$ 给 $1/32$），但那是算术，不是 $\delta_3>0$ 的证明；有界次数类上的 $\delta_3>0$ 仍只作条件陈述（注记~\ref{rem:delta3-source} 的来源）。又，HMX 的 ACC \textbf{不}蕴含一致正下界：固定维数与固定系数集下 $\lct(x^{d}+y^{d})=2/d\to0$ 完全被 ACC 允许；另有一条已证的否定方向：余维 $1$ 有统一高度界推不出余维 $2$ 有正下界。\textbf{不要夸大}：$1/3444$、$1/1140$、$1/756$、$1/396$ 等全是逐权比值的下界／天花板，叠加只给候选 $\delta_3\ge 1/3444$，不是 $\delta_3$ 的定理；$1/636$ 是约定产物（依赖 $\deg g_m\le18$ 这一坐标比幂）且只在非极小模型上取到。\textbf{有界但不极小的一格}：只加次数界、不加 $(4,6)$-极小性时 $\delta_3$ 仍为 $0$——$f=0$、$g=s^{18}+t^{18}$、$w_c=(6c,9c,c,2c+1)$ 给 $n=18c$、$m=18c$、$\Sigma w=18c+1$、$A=1$、$\DD=27g^{2}$、$\nu=36c$，故 $\sigma=1/(36c)\to0$（$c=1$ 给 $1/36$）。所以「加上次数界」本身不够：$\delta_3$ 有意义的类是同时含 $(4,6)$-极小性的 $\mathcal C$，其值是 $\tfrac1{60}$（\S\ref{sec:delta3-value}）。
 \end{remark}
+
+\subsection{在 $(4,6)$-极小且次数有界的类上 $\delta_3(\PP^2)=\tfrac1{60}$}\label{sec:delta3-value}
+
+注记~\ref{rem:delta3-zero} 把一致 $\delta_3>0$ 在无界类上与只加 $(4,6)$-极小性的类上都否掉了。本轮把\textbf{有界极小类上的\textbf{值}}定出来：它既不是 Newton 边地板 $1/3444$，也不是碰撞天花板 $1/636$，而是十类 Kodaira 表里唯一的最小者 $1/60$。取 $\PP^2$ 的齐次坐标 $[s:t:z]$、原点 $0=[0:0:1]$（仿射坐标 $s=s/z$、$t=t/z$）、$P=y^{2}z-x^{3}-fxz^{2}-gz^{3}$、$X=\{P=0\}$、$\DD=4f^{3}+27g^{2}$，记
+\begin{equation}\label{eq:delta3-class}
+\begin{gathered}
+\mathcal C:=\Bigl\{\deg f\le12,\ \deg g\le18,\ (f,g)\ne(0,0),\ \DD\not\equiv0,\\
+\neg\bigl(\ord_0f\ge4\wedge\ord_0g\ge6\bigr)\Bigr\},
+\end{gathered}
+\end{equation}
+即 $0$ 落在 $\mathrm{minOpens}_{46}$ 内的那些模型（等价刻画 $\ord_0f\le3\vee\ord_0g\le5$；仓库侧是 \texttt{nonMinimalProjSet46}、$\texttt{depthProjLocus}\,F\,G\,4\,6$、\texttt{minOpens46}，见 \S\ref{sec:threshold}）。对以 $0$ 为中心的正整权 $w=(a,b,c,d)\succ(x,y,s,t)$ 记 $x:=w(f)$、$n:=w(g)$、$m:=w(P)=\min(2b,\,3a,\,x+a,\,n)$、$\Sigma w=a+b+c+d$、$A(w):=\Sigma w-m$、$\nu(w):=w(\DD)$、$\sigma(w):=A(w)/\nu(w)$。
+
+\paragraph{两条乘法界（下界）。}不妨设 $c\ge d$（$s\leftrightarrow t$ 对称）。极小性只在一处被用到，且\textbf{不用}次数界、\textbf{不用} Newton 边、\textbf{不用}非退化假设：其一，$\ord_0g\le5\Rightarrow n\le5c$（此时 $g$ 有系数非零的单项式 $s^{i}t^{j}$ 满足 $i+j\le5$ 与 $n\le ic+jd\le5c$），$\ord_0f\le3\Rightarrow x\le3c$ 同法；其二，由 $m\le2b$、$m\le3a$、$m\le x+a$ 得 $a\ge\tfrac m3$、$b\ge\tfrac m2$、$m\le\tfrac32x$，故
+\[
+\begin{gathered}
+A(w)=a+b+c+d-m\ \ge\ c+d-\tfrac m6,\\
+\ord_0g\le5\Rightarrow A(w)\ge1+\tfrac1{30}n,\qquad
+\ord_0f\le3\Rightarrow A(w)\ge1+\tfrac1{12}x
+\end{gathered}
+\]
+（$g$-侧：$c\ge n/5$、$m\le n$；$f$-侧：$c\ge x/3$、$m\le\tfrac32x$；常数项 $+1$ 来自 $d\ge1$，正是不可达性的来源）。在\textbf{无抵消}支仓库已证 $\nu\ge\min(3x,2n)$（\texttt{weightedOrd\_disc\_ge\_min}，初形不抵消时取等），于是
+\[
+\ord_0g\le5:\ \sigma(w)\ge\frac1{60}+\frac1{2n},\qquad
+\ord_0f\le3:\ \sigma(w)\ge\frac1{36}+\frac1{3x},
+\]
+\textbf{两条都严格大于} $\tfrac1{60}$（$n,x\ge1$；$n=0$ 或 $x=0$ 时 $\nu=0$、$\sigma=+\infty$，自动成立）。在\textbf{抵消}支（$\nu>\min(3x,2n)$），比值 $\lambda=\nu/\min(3x,2n)$ 无一致界（\texttt{fNeZero\_cancellation\_ratio\_unbounded}），故只看 $(\ord_wf,\ord_wg)$ 的引擎必败；有界次数把它截住：抵消族 $(-3s^{2}+s^{m},2s^{3})$ 的 $\deg f\le12$ 迫使 $m\le12$，给 $\sigma\ge\tfrac1{32}$（纤维层同结论：$\ord_0\DD=m+4$、型 $I^{*}_{m-2}$、表值 $(\tfrac12)/(m+4)$）。$\tfrac1{32}>\tfrac1{60}$，故抵消支不威胁下界；但\textbf{抵消支的一般一致界本文只作陈述}（记作 [H]）：把它推广到抵消支等价于证 $\nu\le60A$，这比 $1/32$ 弱三十倍以上，属低风险。
+
+\paragraph{上界与取到方式。}取
+\[
+f\equiv0,\qquad g=\prod_{i=1}^{5}(t+is)\cdot\prod_{j=1}^{13}\bigl(t+(5+j)s-jz\bigr),
+\]
+即过 $0$ 的 $5$ 条直线与其余 $13$ 条一般位置直线之积：$\deg g=18$、原点处 $\ord_0g=5<6$（故 $\neg(\ord_0f\ge4\wedge\ord_0g\ge6)$ 成立，$(f,g)\in\mathcal C$）、$g=t^{5}$、$\DD=27t^{10}$，纤维型 $II^{*}$；其余点处 $\ord g=1$（单线，型 $II$）或 $2$（两线交点，型 $IV$）或 $0$（一般点），故模型处处 $(4,6)$-极小，且各处 $\delta\text{-}\lct\ge1/60$。权
+\[
+w_j=(a,b,c,d)=(10j,\,15j,\,1,\,6j)\qquad(j\ge1)
+\]
+给 $n=5\cdot6j=30j$、$m=\min(30j,30j,30j)=30j$、$\Sigma w_j=31j+1$、$A=j+1=1+\tfrac n{30}$（正是 $g$-侧下界取等）、$\nu=w_j(\DD)=60j=2n$，故
+\[
+\sigma(w_j)=\frac{j+1}{60j}=\frac1{60}+\frac1{60j}\ \downarrow\ \frac1{60},
+\]
+逐 $j$ 恰好取到无抵消支的下界 $\tfrac1{60}+\tfrac1{2n}$，所以 $\inf=\tfrac1{60}$ \textbf{精确}。取到方式要分两层说：\textbf{权层是严格下确界}——要 $\sigma=\tfrac1{60}$ 须链 $A\ge c+d-\tfrac m6\ge c+\tfrac n{30}$ 两处同时取等，即 $d=\tfrac n5$（可）\emph{且} $c=0$（不可，正权要求 $c\ge1$；$c=0$ 对应沿基上除子的赋值，不是以 $0$ 为中心的正权）；\textbf{纤维层则精确取到}：$II^{*}$ 的 $\delta\text{-}\lct=(\tfrac16)/10=1/60$，且它是十类中\textbf{唯一}取 $1/60$ 者（表~\ref{tab:kodaira}、\texttt{kodaira\_delta\_lct\_eq\_one\_sixtieth\_II\_star}）。两者不冲突：$\delta_3$ 是权／赋值的下确界，表值是纤维字段。
+
+\paragraph{类 $\mathcal C$ 的五个格子（旧排序作废）。}把「有界」与「$(4,6)$-极小」两件事分开看，五个格子如下（第 3 行是本轮新增）。
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+\noindent\begin{tabular}{@{}p{0.45cm}p{2.45cm}p{1.45cm}p{6.0cm}@{}}
+\toprule
+\# & 类 & $\delta_3(\PP^2)$ & 证据与见证 \\
+\midrule
+1 & 无界、全体 $(f,g)$ & $0$ & 两条坍缩机制（注记~\ref{rem:delta3-zero}）：$g_m=s^{5}t^{5}(s+t^{m})$ 给 $1/(72m+60)$；$(-3s^{2}+s^{m},2s^{3})$ 给 $1/(8+2m)$\\
+2 & 无界、仅 $(4,6)$-极小 & $0$ & 第二条机制处处 $(4,6)$-极小，故只加极小性仍坍缩（$\ord_0(f,g)=(2,3)$）\\
+3 & \textbf{有界、不极小}（新） & $\mathbf{0}$ & $f=0$、$g=s^{18}+t^{18}$、$w_c=(6c,9c,c,2c+1)$：$n=18c$、$m=18c$、$\Sigma w=18c+1$、$A=1$、$\DD=27g^{2}$、$\nu=36c$ $\Rightarrow$ $\sigma=1/(36c)\to0$（$c=1$ 给 $1/36$）\\
+4 & \textbf{有界 + 极小}（$=\mathcal C$） & $\mathbf{\tfrac1{60}}$ & 本节：两条乘法界 + $f\equiv0$ 的 $II^{*}$ 族与权 $w_j$；抵消支留一条 [H]\\
+5 & 有界、不极小、含 (ND) 边对 & $\tfrac1{3444}$ & \texttt{newton\_edge\_3444\_le} 与 \texttt{cy3\_v7\_t41\_sharp} 的等号 $(7,41)$、$w=(574,861,246,42)$；但 $\ord_0g=7\ge6$，属第 3 行那一侧\\
+\bottomrule
+\end{tabular}
+\par}
+
+第 3 行说明\textbf{「加上次数界」本身不够}：若不同时要求 $(4,6)$-极小性，连 $1/3444$ 都保不住（有界版的 $A=0$ 型退化权），$\delta_3$ 直接掉到 $0$；$\delta_3(\PP^2)$ 有意义的类是 $\mathcal C$（第 4 行）。同时\textbf{旧的排序 $1/72>1/636>1/3444$ 作废}：三者各自只在 $\mathcal C$ \textbf{之外}的 $(f,g)$ 上出现——$1/3444$ 的 $v^{7}+t^{41}$ 有 $\ord_0g=7\ge6$，$1/636$ 的碰撞族 $g_m$ 有 $\ord_0g=11\ge6$，$1/72$ 要 $I^{*}_{30}$、$\ord_0\DD=36$ 即 $\ord_0(f,g)=(12,18)$（非极小）；$\mathcal C$ 内可实现的最小者是 $1/60$ 本身，而按大小排列为 $1/24>\tfrac1{32}\ (\text{抵消支})>\tfrac1{36}>\tfrac1{60}$（唯一取到）。这与仓库的 $1/60$ 地板（$\ord\DD\le24$ 的十类表、\texttt{kodaira\_delta\_lct\_ge\_one\_sixtieth}）数值一致，也在同一型 $II^{*}$ 上取等；\S\ref{sec:arithmetic} 的构造性下界 $10^{-1347.24}$ 远小于 $1/60$，被 $1/60$ 完全包含。
+
+\paragraph{状态、代价与诚实边界。}本节的判定与全部旧数字的和解是\textbf{初等推导}（[D]）：三条引理都是单项式算术，可逐行手核；唯一的假设是上面点名的抵消支一般一致界（[H]）。故本文的口径是 $\tfrac1{60}\le\delta_3(\PP^2)\le\tfrac1{60}$，下界的抵消支为 [H]，其余（无抵消支与上界）是 [D]——「值是什么」已被钉住，剩下的只是「无条件」这一格。仓库侧尚无锁定该值的形式化：$1/60$ 目前仍是纤维层表值，命题账本的 P52（有界类 $\delta_3>0$）记 \texttt{[OPEN]}、P51（无界类的一致 $\delta_3>0$）记 \texttt{[FALSE]}（见 \texttt{docs/\allowbreak{}PROPOSITIONS.\allowbreak{}md}）。锁定它的形式化计划是五件：L1 两条乘法界、L2 $A$ 的两条下界、L3 无抵消支的下界定理、L4 显式族与权 $w_j$ 的上界、L5 $II^{*}$ 的纤维层取等与 $\mathcal C$ 内 $\ord_0\DD$ 的上界（$\le10$ 非抵消、$\le16$ 抵消），合计约 $350$--$670$ 行、$7$--$12$ 天（$1$--$2$ 周）；把 L3 推广到抵消支（L6）另需 $1$--$2$ 周、$400$--$800$ 行，是唯一挡住「无条件等式」的项——与 \S\ref{sec:boundary} 里 $R^{1}$／Leray 那份 $6$--$10$ 周的工程缺口分开记。另有一条\textbf{未做}的自检：全局模型（过 $0$ 的五直线之积）的 klt 性本文只核了纤维型与 $0$ 处的加权 $A=7$，未逐点作三维判别式检查；引理 L1--L4 也未在 Lean 内核验（[D] 不是 [R]）。
 
 \subsection{del Pezzo 底的一般性与体积}
 
