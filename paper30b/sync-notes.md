@@ -612,7 +612,7 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 
 11 个文件（`main.tex`、`sec0`、`sec2`、`sec3`、`sec5`、`sec7`、`appendixA`、`refs`、`README.md`、`sync-notes.md`、`main.pdf`）逐文件 `contents PUT`（`sha` 取自当时 `git/trees/main?recursive=1`，**base64 无 BOM 的 JSON body + `gh api --input`**），每个响应的 `content.sha` 与本地 `git hash-object -t blob` **逐字节相同**；上传后抓全树复核 `paper30b/` **14/14** blob 与本地一致（`sec1`／`sec4`／`sec6` 未改、由旧 blob 保留）。**踩过的坑**：(a) `[IO.File]::WriteAllText(..., [Text.Encoding]::UTF8)` 会写 **BOM**，GitHub 回 `Problems parsing JSON (HTTP 400)`——要用 `New-Object System.Text.UTF8Encoding($false)`；(b) `git hash-object` 在**非 git 目录**里也能算 blob sha（本轮用它做逐文件校验）；(c) `gh api …/git/refs/tags` 在本环境返回 404，查 tag 要用 `git/matching-refs/tags`（当时两仓皆空）。
 
-**上传时的现场漂移（重要）**：快照 `604cc403` 之后 Lean `main` 又走了 5 个**纯 docs** 提交到 `a5dca424526e2c5e5842c84af2c17a94d35b95fc`：**PR #131 `docs/handoff-package`**（15:52:06Z 合并，加 `docs/HANDOFF.md`、`docs/LEVEL3-AGENDA.md`、**`docs/tier4-proofs/13-delta3-final-value.md`**）与 **PR #132 `docs/trim-numbers`**（改 `README.md`、`docs/FutureWork.md`）。`.lean` 零变化 ⟹ `Scanned 452`／`Audited 3376`／`453 = 145+44+264` **不变**（但 `a5dca424` 的 gate 当时 `in_progress`，我**未**等它跑完，故论文记的是已验证的 `604cc403` + run `53157835092`）。因此 `13-delta3-final-value.md` 现在**已在 live main 树里**（论文 §5.5 的素材），而论文按快照口径写「随开放 PR #131 提出」——在被 tag 的那棵树上成立。**风险**：`docs/HANDOFF.md` 记了 **PR #130（`revert-trim`）** 在飞，若合并则 `#129` 的数字整套作废，下一轮务必重算。
+**上传时的现场漂移（重要）**：快照 `604cc403` 之后 Lean `main` 又走了 5 个**纯 docs** 提交到 `a5dca424526e2c5e5842c84af2c17a94d35b95fc`：**PR #131 `docs/handoff-package`**（15:52:06Z 合并，加 `docs/HANDOFF.md`、`docs/LEVEL3-AGENDA.md`、**`docs/tier4-proofs/13-delta3-final-value.md`**）与 **PR #132 `docs/trim-numbers`**（改 `README.md`、`docs/FutureWork.md`）。`.lean` 零变化 ⟹ `Scanned 452`／`Audited 3376`／`453 = 145+44+264` **不变**（但 `a5dca424` 的 gate 当时 `in_progress`，我**未**等它跑完，故论文记的是已验证的 `604cc403` + run `53157835092`）。因此 `13-delta3-final-value.md` 现在**已在 live main 树里**（论文 §5.5 的素材），而论文按快照口径写「随开放 PR #131 提出」——在被 tag 的那棵树上成立。**风险**：`docs/HANDOFF.md` 记了 **PR #130（`revert-trim`）** 在飞，若合并则 `#129` 的数字整套作废，下一轮务必重算。**后话（R5.7）**：#130 **会 CLOSED、不合并**（用户已授权删除），故 `#129` 的数字站得住。
 
 **冻结**：`submission-v1` 两仓各打一个轻量 tag（`gh api -X POST repos/<repo>/git/refs -f ref=refs/tags/submission-v1 -f sha=<sha>`），Lean 侧打论文所记的 `604cc403a1ac5dbdc5bdf70499d3aa7a1db9f8ea`，论文侧打 R5 上传后的 `main`（含本文件与 `README.md` 漂移段的那次提交）；打前用 `git/ref/tags/submission-v1` 确认 404（不存在）。**tag 不跟随 main 前移。**
 
@@ -623,3 +623,38 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 3. 该值是 **`[D]`（初等推导，可手核）+ 抵消支一条 `[H]`**；P52（有界类 $\delta_3>0$）仍 `[OPEN]`，P51 仍 `[FALSE]`。锁定值的形式化 L1–L5（约 350–670 行、1–2 周）与闭抵消支的 L6（1–2 周）**未做**。
 4. 全局取到族（过原点 5 直线之积）的 **klt 性只核了纤维型与原点处加权 `A=7`**，未逐点作三维判别式检查；引理 L1–L4 未在 Lean 内核验。
 5. 未改的 `.tex`：`sec1`、`sec4`、`sec6`；未碰论文仓库的 `tier4-proofs/`、`docs/`、`paper30/`、`manuscript/`、`draft/`。
+
+## R5.7 trim 数字对账（`#129` 定案说明到达之后的一次订正上传）
+
+**依据**：委托方通知 **PR #129 合并并保持合并**（删除已授权）、**PR #130（`revert-trim`）会 CLOSED 不合并** ⟹ post-trim 数字是最终口径。我在实树上**自己重数**（不照抄通知里的中间数）：通知写「`Vendor/OAI` 296 → 265」，与实树不符——`Vendor/OAI` 的 296 是 `NumberTheory 265 + AlgebraicGeometry 31`，trim 后 AG 归零、NumberTheory 265→**259**，故 **`Vendor/OAI` 296 → 259**（不是 265）；`Vendor/` 合计 **264** = OAI 259 + 根下 5；第三方合计 **308 = 264 + 44**。
+
+| 量 | trim 前（`a629e9e7`） | 本快照（`604cc403`） | 依据 |
+|---|---|---|---|
+| `.lean` 总数 | 490 | **453** | `git/trees?recursive=1` |
+| 门禁扫描 | 489 | **452** | run `53157835092` 日志 |
+| 门禁审计 | 3439（119／3320） | **3376（119／3257）** | 同上 |
+| `Vendor/` | 301 | **264**（`Vendor/OAI/` 259 + 根下 5） | 实树 |
+| `Vendor/OAI/AlgebraicGeometry/**` | 31 文件 / 3,131 行 | **0** | `NOTICE` trim 段 + 实树 |
+| `Vendor/OAI/NumberTheory/**` | 265 文件 / 79,387 行 | **259 文件 / 78,176 行**（`Transcendence` 195 + `ERH` 64） | `NOTICE` + 实树 |
+| `ERH/Price` 模块 | 60/60 | **57/60**（删 3 个 `Price/Geometry` + 3 个 `Pressure/PL`，共 6 文件 / 1,211 行） | `NOTICE` |
+| `import` 行 | — | 删 **31 + 37**：`BirkarProblem6.lean` 214→183 条（31 条 `Vendor.OAI`，其后 `Vendor.` 导入只剩 5 条）；`Props/External.lean` 303→266 条（37 条）⟹ vendored 导入 **264** 条 | 逐文件 diff `a629e9e7` vs `604cc403` |
+| `#print axioms` | `OAI.*` 79 | **16**（删 63 条，全为 `OAI.AlgebraicGeometry.*`） | 下载 `Audit.lean` 后统计 |
+| trim 合计 | — | **37 文件 / 4,342 行**（3,131 + 1,211）、`NOTICE` 两段署名、`README`／`FutureWork` 刷新 | `NOTICE` trim 段 |
+
+**论文侧订正**（本轮此前**混了状态**：附录已 post-trim，而 `sec7:78` 还是 pre-trim）：
+
+| 文件:行 | 原（pre-trim） | 改（post-trim） |
+|---|---|---|
+| `sec7.tex:78`（§9.2 第三方来源句） | `Vendor/` 301、`Vendor/OAI/` 296、`ERH/Price` 60/60、AG 31 个、31 条 import | `Vendor/` **264**、`Vendor/OAI/` **259**（trim 前 296 = 265 + 31）、**57/60**；删 37 文件 / **4,342** 行（AG 31 / 3,131 + ERH 6 / 1,211）、**31 + 37** 条 `import`（`Props/External` 的 vendored 导入降到 **264**）、**63** 条 `#print axioms`、`NOTICE` 两段署名 |
+| `sec5.tex:173`（§7 第一层） | `ERH/Price` **60/60** 个模块（连同依赖共 **265** 个纯 Mathlib 文件） | **57/60**（60 个里 57；删 3 个 `Price/Geometry` + 3 个 `Pressure/PL`）、连同依赖现 **259** 个（trim 前 265） |
+| `sec5.tex:191`（§7 三层边界） | 第一层「**60/60** 闭包」 | **57/60** 闭包 |
+| `sec0.tex:78`（§1.4 第三点） | 「引入并审计其 **60/60** 价格机制」 | **57/60**（写明 60 里删 3 个，`#129`） |
+| `appendixA.tex:14`（前缀核对段末） | — | 新增**#129 瘦身记录**：37 文件 / 4,342 行 / 31+37 条 `import` / 63 条审计指令 / `NOTICE` 两段署名、`OAI.*` 79→16；门禁 `489→452`、`3439→3376`、`490→453` |
+| `appendixA.tex:114`（许可段） | `ERH/Price` **60/60**、只记 AG 的 31 条 import | **57/60**（+1,211 行）、AG 31 个 / **3,131** 行、`BirkarProblem6.lean` 31 条 + `Props/External.lean` **37** 条 `import`（vendored 264）、trim 合计 **37 文件 / 4,342 行** |
+| `sec7.tex:93`（优先级账本） | 「删 37 个文件 ⟹ 489→452、3439→3376、490→453」 | 补 4,342 行、31+37 条 import、63 条审计指令、`OAI.*` 79→16，并写明门禁前后两行（`a629e9e7` 的 489/3439/119/3320 ↔ `604cc403` 的 452/3376/119/3257） |
+
+**未改**：`docs/`（Lean 仓库侧由 trim agent 的 docs-only PR 负责；§9 不引其新计数）；`main.tex`、`sec1`、`sec2`、`sec3`、`sec4`、`sec6`、`refs.tex` 在本订正轮未改。
+
+**编译**：三遍 `xelatex`，退出码 0/0/0；`errors=0`、`undefined=0`、`LaTeX Warning=0`、`Overfull=0`、`Missing character=0`、`Font Warning=0`、`Underfull=214`；**`Output written on main.pdf (107 pages)`**（957,413 字节；页数 106→107 来自附录新加的 trim 记录与 `sec0`/`sec5`/`sec7` 的补句）。
+
+**上传与 tag**：本轮改 7 个文件（`sec0`、`sec5`、`sec7`、`appendixA`、`main.pdf`、`README.md`、`sync-notes.md`），逐文件 `contents PUT`（`content.sha == git hash-object`），再抓全树复核 `paper30b/` **14/14** 与本地一致。**论文侧 `submission-v1` 重指到本节提交之后的 `main`**（`DELETE` + `POST`，`sha` 与 GET 校验；该 tag 是本轮我自己建的、无第三方冲突）；**Lean 侧 `submission-v1` 不动**——仍是论文所记的 `604cc403a1ac5dbdc5bdf70499d3aa7a1db9f8ea`。
