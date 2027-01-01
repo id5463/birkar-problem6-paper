@@ -509,3 +509,11 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 | `sync-notes.md` | 本文件（R4.9 追加，最后一次 PUT） |
 
 编译（三遍，均 exit 0）：`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Missing character=0`／`Overfull=0`／`Underfull=188`／`Output written on main.pdf (94 pages)`。`refs.tex` 仍 11 条未改；`sec0`／`sec1`／`sec4`／`sec5`／`appendixA` 未改。
+
+## R4.10 收尾核对（Round 4 全部交付后的现场复查）
+
+- **Lean 仓库 `main` 在本轮收尾期间移动**：`a0e437c4…` → **`59951044f575e1b4d5cc2f91f7db63ebe3d988c0`**。新增的两次提交**全是 docs**：PR **#119** `docs/novelty-evidence`（`34db76d9` 加 `docs/NOVELTY.md` + `docs/EVIDENCE.md` + docs index，`465cd666` 合并）与 `59951044` 的 `docs: append pointer to docs/NOVELTY.md and docs/EVIDENCE.md in FutureWork.md`。**零 `.lean` 变化** ⟹ `479`／`478`／`3412`（`119` + `3293`）与全部前缀分解**不变**，Round 4 的快照口径（`a0e437c4` + 运行 `53022355049`）仍然逐字正确；下一轮（Round 5）按 `59951044` 起算，PR 范围上限变 `#119`。
+- **`docs/tier4-proofs/` 在 Lean 仓库仍是 9 个 blob**（`00`–`07` + `README.md`）——所以 §9 里那句「本快照的仓库树里只含 `00`–`07` 与 `README.md`、`08`–`12` 随下一轮并入」在新 HEAD 上**依然成立**，不需要改。
+- **论文仓库的 `tier4-proofs/` 由 8 → 10 个 blob**（别的 agent 镜像了 `EVIDENCE.md`、`NOVELTY.md`）；本轮**未碰**该目录，也未碰 `docs/`、`paper30/`、`manuscript/`、`draft/`。
+- **一处文字去重**：`sec6.tex` 那句「（非零 $2$-挠），即 $\ker r\ne0$（非零 $2$-挠）」删掉重复的一次，改「（非零 $2$-挠），即 $\ker r\ne0$，故…」。
+- 复检：`*.tex` + `README.md` 里 `rank\operatorname{Pic}\ge3` 只出现在 sec6.tex 的「**不要**读成」警示句中（有意保留），`等纤维平凡` **0 命中**；`paper30b/` **14/14** blob 与本地逐字节相同；`sec0`／`sec1`／`sec4`／`sec5`／`appendixA`／`refs.tex` 本轮末次未改；临时文件（`_rt/`、`_r4b_audit.lean`）已删除。
