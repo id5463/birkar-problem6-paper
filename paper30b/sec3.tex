@@ -140,13 +140,17 @@ $m\le8$ 给 $72m+60\le636$ 与 $1/636\le1/(72m+60)$，代入定理~\ref{thm:codi
 在最小 K3 曲面（$\sum_v\operatorname{ord}_{F_v}\DD=24$）上 Lean 还证了窗口定理：对 $c>1/12$ 与 $0\le t<\min(1,1/(60c))$，每根奇异极小纤维满足 $tc<(\delta\text{-}\lct)_k$、$t<1$ 与 $tc\,\operatorname{ord}_F\DD<1$。它在 $c=1/6$ 时端点 $t=1/10$ 锐：在 $II^*$ 处差异 $1-60tc=0$（lc 非 klt）而 $tc\cdot24=2/5<1$；显式模型 $f=-3\tau^4,g=\tau^5(\tau^2+2)$（$\DD=27\tau^{10}(\tau^4+4)$，两条 $II^*$ 加四条 $I_1$）使其非空（均已审计）。
 
 \begin{remark}[一致 $\delta_3>0$ 的标准来源]\label{rem:delta3-source}
-在有界族上，正的一致 $\delta_3$ 的标准来源是参数空间有界且 $\lct$ 在平坦族上构造性、下半连续，使下确界在闭集上取到；闭集上各点 $\lct>0$ 即给正下确界（参见 \cite{KollarModuli}）。这一条本文只作引用并注明本文未形式化它。Lean 证明的是逐中心、逐纤维的显式差异不等式；一般族 klt 开性、Kollár 局部稳定性判据（\cite{KollarModuli} Def–Thm~4.7）与族层 slc 提升均未接入，故上述窗口是逐赋值差异结论而非全族 slc 定理。
+在有界族上，正的一致 $\delta_3$ 需要\textbf{三件不同的事}；混在一条引文里会引错，故分开写清（三条都\textbf{只作引用，本文均未形式化}）：
+（a）$\lct$ 在平坦族上的\textbf{构造性与下半连续}——de Fernex--Ein--Mustaţă 与 Hacon--Xu--Zhang 一线的结果（按数学内容列出，编号未联网核对）。这是本步\textbf{唯一承重}的一条：参数空间有界 $\Rightarrow$ 可用有限个闭层覆盖，$\lct$ 下半连续 $\Rightarrow$ 下确界在某个闭层上取到，闭层上各点 $\lct>0$ $\Rightarrow$ 正下确界。
+（b）$\lct$ 值集的 \textbf{ACC}——Hacon--McKernan--Xu（同属未联网核对编号）。在有界族上它是（a）使下确界取到的\textbf{推论}；反过来，单靠 ACC \textbf{不}给正下界——固定维数与固定系数集下 $\lct(x^{d}+y^{d})=2/d\to0$ 完全被 ACC 允许（两条无界坍缩机制见注记~\ref{rem:delta3-zero}）。
+（c）平坦族中 \textbf{klt／slc 对的开性}（局部稳定性）——Koll\'ar 的专著 \cite{KollarModuli} 的 Def.--Thm.~4.7 一线。它给的是\textbf{开性}而非构造性，故\textbf{不能}替代（a）。
+Lean 证明的是逐中心、逐纤维的显式差异不等式；一般族 klt 开性与族层 slc 提升未接入，故上述窗口是逐赋值差异结论而非全族 slc 定理（（c）的\textbf{未形式化、未接入}另见 \S\ref{sec:boundary}）。
 \end{remark}
 
 \begin{remark}[一致 $\delta_3$ 在全体 $(f,g)$ 上与仅极小类上都为假：两条坍缩机制]\label{rem:delta3-zero}
 定理~\ref{thm:codim2} 的机制只有一条；另有一条\textbf{互相独立}的机制，两条都已在 Lean 核内钉死到权比值层，结论是：不设次数（或 Milnor／$\chi$）界时，一致 $\delta_3>0$ 在\textbf{全体} $(f,g)$ 上为假，只加 $(4,6)$-极小性\textbf{仍}为假。
 \begin{enumerate}\itemsep2pt
-\item \textbf{（$f=0$ 的碰撞族，即定理~\ref{thm:codim2}）}$f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$）：权 $w=(2(6m+5),3(6m+5),6m,6)$ 下 $\sum w=36m+31$、$w(F_m)=36m+30$、$A(w)=1$、$w(\DD_m)=72m+60$，故 $\lct\le 1/(72m+60)\to0$。该族在原点 $\ord g_m=11\ge6$、$\ord f=\infty$，\textbf{$(4,6)$-极小性失效}，故只否定“全体 $(f,g)$”这一口径。
+\item \textbf{（$f=0$ 的碰撞族，即定理~\ref{thm:codim2}）}$f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$）：权按 $(x,y,s,t)$ 排列，$w=(w_x,w_y,w_s,w_t)=(2(6m+5),3(6m+5),6m,6)$；于此顺序下 $w(y^{2})=w(x^{3})=w(g_m)=36m+30$，故 $\sum_i w_i=36m+31$、$A(w)=1$、$w(\DD_m)=2w(g_m)=72m+60$（三个数自洽，且本稿已在此重导，不依赖任何外部报告），于是 $\lct\le 1/(72m+60)\to0$。该族在原点 $\ord g_m=11\ge6$、$\ord f=\infty$，\textbf{$(4,6)$-极小性失效}，故只否定“全体 $(f,g)$”这一口径。
 \item \textbf{（抵消族）}$(f,g)=(-3s^{2}+s^{m},\ 2s^{3})$（$m\ge3$）：基权 $(2,0)$ 上 $3\ord f=2\ord g$（抵消）；总权 $(2,3,2,0)$ 上 $\sum w=7$、$w(P)=6$（对数差异 $7-6=1$），而 $\DD=108s^{4+m}-36s^{2+2m}+4s^{3m}$ 三项权重为 $8+2m,4+4m,6m$（$m>2$ 时 $8+2m$ 最小），故 $\ord_w\DD\ge 8+2m$，$\lct\le 1/(8+2m)\to0$。该族在原点 $(\ord_{(1,1)}f,\ord_{(1,1)}g)=(2,3)$、沿 $s=0$ 亦为 $(2,3)$、沿任何 $C\ne\{s=0\}$ 则 $\ord_C f=0$，故\textbf{$(4,6)$-极小性在所有点、所有曲线上成立}——它是极小源类\textbf{内部}的反例。
 \end{enumerate}
 一次一致性自检：在原点 $d_v=\min(3\cdot2,2\cdot3)=6\equiv6\ (12)$ 而 $v_\DD=\ord_0\DD=4+m>6$，即纤维型为 $I^{*}_n$ 且 $n=m-2$；Kodaira 表给 $I^{*}_n$ 的 $\delta\text{-}\lct=(\tfrac12)/(n+6)=(\tfrac12)/(m+4)=1/(2m+8)$，与核内权比值 $1/(8+2m)$ \textbf{逐字相等}。次数界把两族截住（$\deg g_m=10+m\le18\Rightarrow m\le8$ 给 $1/636$；$\deg f=12\Rightarrow m\le12$ 给 $1/32$），但那是算术，不是 $\delta_3>0$ 的证明；有界次数类上的 $\delta_3>0$ 仍只作条件陈述（注记~\ref{rem:delta3-source} 的来源）。又，HMX 的 ACC \textbf{不}蕴含一致正下界：固定维数与固定系数集下 $\lct(x^{d}+y^{d})=2/d\to0$ 完全被 ACC 允许；另有一条已证的否定方向：余维 $1$ 有统一高度界推不出余维 $2$ 有正下界。\textbf{不要夸大}：$1/3444$、$1/1140$、$1/756$、$1/396$ 等全是逐权比值的下界／天花板，叠加只给候选 $\delta_3\ge 1/3444$，不是 $\delta_3$ 的定理；$1/636$ 是约定产物（依赖 $\deg g_m\le18$ 这一坐标比幂）且只在非极小模型上取到。
