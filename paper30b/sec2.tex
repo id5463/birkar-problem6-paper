@@ -91,6 +91,21 @@ $h$ 在截面上限制为 $1$（$D(h)$ 含该卡整条零截面）；在 $D(h)$ 
 一般维数的一般 Fano 底 $B$（$\dim B=d-1\ge2$、非 $\PP^2$，或 $L$ 非具体坐标比幂）上，~\eqref{eq:push-decomp} 作为层同构的证明仍需一般相对射影丛推前机制，留作公开问题；$X_{f,g}$ 上的推前与相应的 $h^0$ 归纳见 \S\ref{sec:demark}：在该具体模型（$m=3$、$B=\PP^2_k$）上已闭合为真层同构并给出 $h^0(X,\OO_X(d\sigma))=1$，一般 $B$ 与一般 $d$ 上仍未闭合，残余结构中的 $I$ 与一般 $(\pi',\sigma')$ 字段亦未闭合。作为对照，把~\eqref{eq:push-decomp} 按投影公式扭转后得到直和 $L^{36c}\oplus L^{36c-2}\oplus L^{36c-3}$（先对整数指数写出，一般有理斜率乘以公分母），三个指数全正等价于其中最小者满足 $36c-3>0$，即 $c>1/12$：因 $36c-3>0$ 时自动有 $36c-2>1$ 与 $36c>3$。这与命题~\ref{prop:ample} 证明中 $\varpi_*\mathcal N$ 的最小指数 $36p-3k$ 条件（$c=p/k$ 时除以 $k$）完全吻合，也与命题~\ref{prop:volume} 取体积的窗口一致。但丰盈的严格论证只用闭子概形限制与射影丛推前判据，并不依赖~\eqref{eq:push-decomp} 作为层同构已形式化；该对照只是把同一数值阈值用底上直和线束重新读一遍。
 \end{remark}
 
+\begin{remark}[$R^{1}\pi_{*}\OO_X=\OO_B(-3)$ 的数值强制与两列 Leray]\label{rem:r1-leray}
+$q\ge0$ 的一层在仓库里\textbf{零条声明}（已证的是 $q=0$ 的真层同构，见 \S\ref{sec:demark}）。目标形态是：$R^{q}\pi_{*}\OO_X=0$（$q\ge2$）；$R^{1}\pi_{*}\OO_X(nH)\cong\OO_B(n-3)$ 是线丛（秩 $1$），$R^{1}\pi_{*}\OO_X(a\sigma+bH)=0$（$a\ge1$）；两列 Leray 长正合于是给出
+\begin{equation}\label{eq:leray-r1}
+\begin{gathered}
+h^{0}(X,\OO_X)=1,\quad h^{1}(X,\OO_X)=h^{2}(X,\OO_X)=0,\\
+h^{3}(X,\OO_X)=1,\qquad \chi(\OO_X)=1-0+0-1=0 .
+\end{gathered}
+\end{equation}
+\textbf{这条取值被本文已证的欧拉特征闭式唯一强迫}（这是本注记唯一的实质增量，属推导而非仓库定理）。设未知线丛 $R^{1}\pi_{*}\OO_X=\OO_B(-m)$，则
+\begin{equation}\label{eq:forced-m}
+2\chi(X,bH)=(b+2)(b+1)-(b-m+2)(b-m+1)=2mb-m^{2}+3m ,
+\end{equation}
+而已证闭式 $2\chi(X,a\sigma+bH)=3a^{3}-3a^{2}b+ab^{2}-a+6b$ 在 $a=0$ 给 $6b$：比较 $b$ 的系数得 $2m=6$，即 $m=3$；代回常数项 $-9+9=0$ 自洽。故 $a=0$ 处 $\chi(X,\OO_X(bH))=3b$ 的\textbf{线性}（而非二次）恰是 $R^{1}\ne0$ 的指纹：$R^{0}$ 分解单独只给 $(b+2)(b+1)/2$，差项正是 $\chi(B,R^{1}\pi_{*}\OO_X\otimes\OO(b))=\chi(\OO_B(b-3))$，也就是 $a=0$ 分支\textbf{必须含} $-\chi(\OO_B(b-3))$——这不是符号约定问题。第四条独立路线是 $\PP^{2}$-丛的 Hilbert 多项式比对：设 $F=R^{1}\pi_{*}\OO_X$ 秩 $r$、$c_{1}=c$，则 $\chi(\PP^{2},F(b))=\tfrac{r}{2}(b^{2}+3b+2)+cb+\chi(F)$ 与由~\eqref{eq:forced-m} 得到的 $\tfrac12b^{2}-\tfrac32b+1$ 比较 $b^{2}$ 与 $b$ 系数，同样给 $r=1$、$c_{1}=-3$、$\chi(F)=1$。$E_{2}$ 页只有两项：$E_{2}^{0,0}=H^{0}(\PP^{2},\OO)=k$ 与 $E_{2}^{2,1}=H^{2}(\PP^{2},\OO(-3))=k$（后者由 $\chi(\OO(-3))=(-1)(-2)/2=1$ 且 $h^{0}=h^{1}=0$ 得），代入即得~\eqref{eq:leray-r1}。\textbf{诚实边界}：$R^{1}\pi_{*}$ 作为\textbf{层}定理、$R^{q}=0\ (q\ge2)$ 与 Leray 谱序列本身在仓库中仍\textbf{未证}（层函数一层零条声明）；但 PR~\#107 的 \texttt{WeierstrassLerayPicSketch}（$355$ 行）已把这一层的\textbf{条件形式}落地：假设包 \texttt{WeierstrassHigherPushforwardInput}（$R^{q}$ 的欧拉特征，并规定 $q\ge2$ 为零、$R^{0}$／$R^{1}$ 取预测值）给 \texttt{weierstrass\_leray\_total\_euler}（$\chi(R^{0})-\chi(R^{1})=\chi(X)$，对一切 $d,n$）；假设包 \texttt{LerayTwoRowData}（两行 Leray 的秩--零度数据）加四个 $E_{2}$ 数字 $h^{0,0}=1$、$h^{2,0}=0$、$h^{0,1}=0$、$h^{2,1}=1$ 给 \texttt{weierstrass\_structure\_sheaf\_cohomology}，正是~\eqref{eq:leray-r1}；另有 \texttt{weierstrass\_positive\_d\_cohomology}、\texttt{leray\_euler\_conservation} 与无条件的 \texttt{weierstrass\_serre\_duality\_euler\_match}（预测值的 Serre 对偶与已证闭式逐点相等，对一切 $d,n$）。仍缺的是相对 \texttt{Proj}／分次推前基建、$\texttt{IsProper}\,\pi$、$\texttt{Flat}\,\pi$ 与 $\pi_{*}\OO_X\cong\OO_B$，用来实例化这些假设包。可注意 \texttt{Aglib}（钉版 \texttt{4f65be4e}）\textbf{已经有} \texttt{(Scheme.Modules.pushforward f).rightDerived n}、平坦基变换 \texttt{higher\allowbreak{}Direct\allowbreak{}Image\allowbreak{}Flat\allowbreak{}BaseChange\allowbreak{}Map\_\allowbreak{}isIso\_\allowbreak{}app}、全次数 \texttt{Sheaf.H} 与 \texttt{SerreLeray}（\texttt{.Edge}），只是本仓库从未接线。另有两处待补的措辞：\texttt{WeierstrassSnapperNS} 的模块 docstring 只写了 $a=0$ 处的 $R^{1}=\OO(-3)$，\textbf{缺}「$R^{1}\pi_{*}\OO_X(a\sigma+bH)=0$（$a\ge1$）」这一句——它正是 HRR 与 Leray 的数值接口，且本身同样被~\eqref{eq:forced-m} 强制；该 docstring 无任何 Lean 声明编码，不能当作定理引用。
+\end{remark}
+
 \textbf{底上的上同调与相交输入。}在标准 $\PP^2_k$（$k$ 域）上由真实 Zariski 层上同调 $H^0$ 计算：$h^0(\omega_{\PP^2}^{\otimes0})=1$、$h^0(\omega_{\PP^2}^{\otimes(m+1)})=0$（经 $\omega_{\PP^2}\cong\OO(-3)$ 与负扭转消失证出，非组合定义），且正幂 $H^0$ 为子单例；$h^0(\OO(t))=\binom{t+2}{2}$（故 $91,190,703$）。在任意交换环上 $\PP^n_R$ 中，$d>0$ 的 $\OO(d)$ 在内在仿射非消失开意义下丰盈，且 $\omega\otimes\OO(d)$ 对 $q\neq0$ 的 $H^q$ 子单例（Kodaira 型消失移植，均已证）。相交侧，欧拉特征构造的 $\PP^2$ 配对给出 $(-K_{\PP^2})\cdot C=3\deg C\ge3$（$C$ 非零有效类），抽象双线性接口证明由 $\sigma\cdot F=1$、拉回反典范相交 $0$ 推出 $A\cdot F=1$；但 $X_{f,g}$ 自身的真实 NS 配对仍属残余输入。
 
 \subsection{体积、丰盈与极化的几何落点}
