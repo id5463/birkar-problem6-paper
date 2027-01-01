@@ -92,9 +92,9 @@ t_{\mathrm{mid}}\cdot5H_{\mathrm{entry}}=\tfrac53 .
 \begin{equation}\label{eq:10minus1347}
 \delta_3(\PP^{2})\ge\frac{1}{216(F_{6437}-1)}\approx10^{-1347.24},
 \end{equation}
-与 Kodaira 最小精确几何阈值 $II^{*}$ 的 $1/60$（\S\ref{sec:threshold} 表~\ref{tab:kodaira}）相差约 $1300$ 个数量级——即定理~\ref{thm:spine-ineq} 与表~\ref{tab:dictionary} 的“$10^{-1347}$ 对 $1/60$”。
+与 Kodaira 最小精确几何阈值 $II^{*}$ 的 $1/60$（\S\ref{sec:threshold} 表~\ref{tab:kodaira}）相差约 $1300$ 个数量级——即定理~\ref{thm:spine-ineq} 与表~\ref{tab:dictionary} 的“$10^{-1347}$ 对 $1/60$”。这个 $1/60$ 就是 $\delta_3(\PP^2)$ 的值（\S\ref{sec:delta3-value} 与 \S\ref{sec:boundary} 的账本行）：它既是 $II^{*}$ 纤维的精确 $\delta\text{-}\lct$，也是 $(4,6)$-极小且次数有界的类 $\mathcal C$ 上权比值下确界在纤维层的取到值；一边是 $10^{-1347}$ 量级的构造性下界，一边是精确值 $1/60$，这正是「算术侧只给单向界、几何侧给精确数」最清楚的对照。
 
-注意式~\eqref{eq:10minus1347} 出自项目 \texttt{docs/} 审计笔记（文字推导用 $S_{\log}\le6435$ 与 Fibonacci 估计），\textbf{未在 Lean 中形式化}，也非 \texttt{PriceInput} 桥的直接输出，此处按引论口径作数量级参照；内核已证精确松弛是命题~\ref{prop:presentation-slack} 的 $2/5$ 与 $5/3$。而 $1/60$ 是 $II^{*}$ 精确 $\delta$-lct（$d=3$ 高余维中心还可更小）。
+注意式~\eqref{eq:10minus1347} 出自项目 \texttt{docs/} 审计笔记（文字推导用 $S_{\log}\le6435$ 与 Fibonacci 估计），\textbf{未在 Lean 中形式化}，也非 \texttt{PriceInput} 桥的直接输出，此处按引论口径作数量级参照；内核已证精确松弛是命题~\ref{prop:presentation-slack} 的 $2/5$ 与 $5/3$。而 $1/60$ 是 $II^{*}$ 精确 $\delta$-lct（在 $\mathcal C$ 内是十类中唯一的最小者；比它小的逐权比值只在 $\mathcal C$ 之外的模型上出现，见 \S\ref{sec:delta3-value}）。
 
 \paragraph{余维 1 的 $H_0=22$ 对余维 2 的 $\lct\to0$：跨中心盲点}
 \begin{theorem}[余维 1 盲区 No-Go 与无 $m$-一致正下界]\label{thm:blind-spot}
