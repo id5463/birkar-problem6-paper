@@ -552,3 +552,70 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 **另外两条现场事实**：(a) `docs/tier4-proofs/` 在 **Lean** 仓库**仍是 9 个 blob**（`00`–`07` + `README.md`）⟹ §9 那句「本快照的树里只含 `00`–`07` 与 `README.md`」在新 HEAD 也仍成立；(b) **论文仓库**的 `tier4-proofs/` 被别的 agent 并发推到 **16 个 blob**（`08`–`12` + 索引 `README.md` + `EVIDENCE.md`／`NOVELTY.md`），12:41Z 连推 6 个 docs 提交——我这边那次 `sync-notes.md` PUT 因此撞上 **HTTP 409**（sha 陈旧），**已用 `contents/…?ref=main` 重取当前 blob sha 重传成功**（`c7480543` → `7f0515b6`），并在 4 个文件 PUT 完成后逐文件核对 `content.sha == git hash-object`。**我全程未碰 `tier4-proofs/`、`docs/`、`paper30/`、`manuscript/`、`draft/`**。
 
 **Round 4 最终状态**：论文仓库 `main` = **`13f89a216092a876b5e811dc3bf63e9fe381d523`**；`paper30b/` **14/14** blob 与本地逐字节相同（0 mismatch）；`main.pdf` **96 页**、`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Missing character=0`／`Overfull=0`／`Underfull=188`；`refs.tex` 仍 **11** 条；`openai/math` `main` = `a2bbc6fd79ca59f967fa6599169d1e688ca75185`（本轮引用的那条，未移动）。
+
+---
+
+# Round 5：Lean 快照 `604cc403`（PR #27–#129，**全部合并、开 PR 数 0**）
+
+## R5.1 快照核对（编辑时与上传时各一次）
+
+| 项 | 值 | 依据 |
+|---|---|---|
+| 论文仓库 `main` | `a1eb15da810247e82d5273d407517c7f5406f7c6`（Round 4 之后别的 agent 又推了 `tier4-proofs/` 的镜像与 `PROPOSITIONS.md` 更正） | `gh api repos/id5463/birkar-problem6-paper/commits/main` |
+| Lean `main` | **`604cc403a1ac5dbdc5bdf70499d3aa7a1db9f8ea`** = `Merge pull request #129 from id5463/agent/trim-vendor`，2027-01-01T15:20:04Z | `gh api …/commits/main` |
+| PR #129 | `state=MERGED`、`mergedAt=2027-01-01T15:20:04Z` ⟹ 走**已合并**那一支：用 post-trim 数字（不等 15 分钟轮询） | `gh pr view 129 --json state` |
+| 合并主干 CI | run **`53157835092`**，`conclusion=success`，head `604cc403a1`，约 140 秒 | `gh run view 53157835092 --json status,conclusion` |
+| 上一刻 CI（#129 前） | run `53156626113` @ `a629e9e72cbc`：`Scanned 489` / `Audited 3439 (119 axiom-free, 3320 standard)` | `gh run view … --log` |
+| 门禁输出（本快照） | `OK: Scanned 452 Lean files; zero sorry/admit/axiom/implemented_by/extern in code.` ／ `OK: Audited 3376 declarations (119 axiom-free, 3257 using only subsets of ['Classical.choice', 'Quot.sound', 'propext']).` | `gh run view 53157835092 --log \| Select-String 'OK: '`（两行，`gate` 作业 `2027-01-01T15:23:09Z`／`15:23:15Z`） |
+| 开 PR | **0**；`agent/delta3-lock`、`agent/handoff-package` 在上传时**都不存在**（`gh api git/ref/heads/agent/delta3-lock` 404） | 同 |
+| `gh api` 读取方式 | `gh api -H @('Accept: application/vnd.github.raw') …/contents/<f>?ref=<sha>`（**不要**用 `--jq .content` + `FromBase64String`，逐行管道会炸成上千条 MethodException） | 本轮踩过 |
+
+## R5.2 数字重算（自己在树上数，不照抄任务预案）
+
+**任务预案写的是「451 / 3355、`.lean` 489→452」；实测是「452 / 3376、`.lean` 490→453」**，差 1 来自「扫描 vs 总数」的口径：`gate.sh` 只扫 `BirkarProblem6/**/*.lean` + 根 `BirkarProblem6.lean`，**不含 `Audit.lean`**，所以「扫描数 = `.lean` 总数 − 1」。本轮的三个数：
+
+| 量 | `a0e437c4`（R4） | `a629e9e7`（#129 前） | **`604cc403`（本快照）** |
+|---|---|---|---|
+| `.lean` 总数 | 479 | 490 | **453** = 自写 **145** + `Ports/` **44** + `Vendor/` **264** |
+| 门禁**扫描** | 478 = `BirkarProblem6/` 下 477 + 根 1 | 489 = 488 + 1 | **452** = `BirkarProblem6/` 下 **451** + 根 1 |
+| 门禁**审计** | 3412（119 + 3293） | 3439（119 + 3320） | **3376**（119 + 3257） |
+
+- 目录分布（`.lean`，post-trim）：`Vendor/` **264**、`StringTheory/` **76**、`Ports/` **44**、`Rules/` **28**、`TensorGeometry/` **13**、`UsageB/` **10**、`Props/` **9**、`Core/` **5**、`BirkarProblem6/` 直下 **2**（`ExternalCitations`、`Problem6Instance`），加根 `BirkarProblem6.lean` 1 与 `Audit.lean` 1。`Vendor/` 264 = `Vendor/OAI/` **259**（`NumberTheory/Transcendence` 195 + `NumberTheory/ExtendedRiemannHypothesis` 64）+ 根下 5（`AffineLogThresholds`、`ExteriorPowerGrading`、`LogPairs`、`LogPairsWitness`、`OpenAILocalMultiplier`）。
+- `Audit.lean` 前缀分解（下载 `Audit.lean` 后按 `#print axioms` 行统计，行数 = 指令数 = **3376**）：`BirkarProblem6.*` **3314**（StringTheory **1670**、Ports 649、Rules 602、TensorGeometry 220、UsageB 91、Core 66、Vendor 11、Problem6Instance 5）+ `OAI.*` **16**（`CartierSections` 8 + `NumberTheory` 8）+ Aglib 命名空间 **46**（`AlgebraicGeometry.*` 42、`TopologicalSpace.*` 2、`ExteriorAlgebra.*` 1、`exteriorPower.*` 1）= 3376。
+- 相对 R4 的增量分解：**+27**（StringTheory：`WeierstrassPushforwardZero` **6** + `WeierstrassFamilyBaseFlat` **21**；这两个是 #120／#127 的产物，已出现在 `a629e9e7`）**−63**（`OAI.*` 79→16，`#129` 删掉的 `#print axioms` 指令）= **−36**（3412 → 3376）。
+- `compare/a0e437c4...604cc403`：**20 新增 blob** = 11 `.lean`（9 个 `Props/*` 加法根 + `WeierstrassPushforwardZero` + `WeierstrassFamilyBaseFlat`）+ 9 非 `.lean`（`docs/EVIDENCE.md`、`docs/NOVELTY.md`、`docs/PROPOSITIONS.md`、`docs/README.md`、`docs/tier4-proofs/08`–`12`）；**37 删除**全是 `Vendor/OAI/`（`AlgebraicGeometry/` 31 + `ExtendedRiemannHypothesis/` 6），**0 个自写模块被删**。`BirkarProblem6.lean` 减 31 条 import、`Audit.lean` 减 63 条指令、`Props/External.lean`（`Props (External) sync`）同步。
+- **props 拼矩阵**（#121）：`.github/workflows/lean_action_ci.yml` 的 `props` 作业分 9 个 group（`AxiomsA3`、`KodairaStrata`、`Thresholds`、`DeMarking`、`DelPezzo`、`CY3Geometry`、`Price`、`Ports`、`External`），每组 `lake build --rehash BirkarProblem6.Props.<Group>`；`gate` 作业（全量构建 + `gate.sh` + `lean-oleans-<sha>` 产物）仍是唯一权威门禁。`Props/CY3Geometry.lean` 在 #125 里加入 `WeierstrassPushforwardZero`。
+- 仓库侧 dossier（以 **Lean 仓库**为准）：`docs/tier4-proofs/` **14** 份（`00`–`12` + `README.md`）；`docs/` 另有 `NOVELTY.md`（N1–N14）、`EVIDENCE.md`（§4 起 10 条独立交叉核对、§5 未验证清单、§5.6「Aglib 已有/本仓没接」、§6 裁判配方）、`PROPOSITIONS.md`（**56** 条 P 编号：**41** PROVED／**5** CONDITIONAL／**4** FALSE／**4** OPEN／**2** INPUT；17 行带多标签）、`README.md` 索引 ⟹ **17 份汇编与账本**（论文仓库的 `tier4-proofs/` 镜像把这 17 份放在同一目录）。**`13-delta3-final-value.md` 不在 Lean 树里**（只在本机 `I:\birkar-paper-draft\t4-proofs\`，其形式化在尚未推送的 `agent/delta3-lock`）。
+
+## R5.3 本轮论文改动（按文件）
+
+| 文件 | 改动 |
+|---|---|
+| `sec3.tex` | **新增小节 5.5**（`\label{sec:delta3-value}` + 新公式 `\label{eq:delta3-class}`）：类 $\mathcal C$ 的定义、两条乘法界（`ord₀g≤5 ⇒ n≤5c`、`ord₀f≤3 ⇒ x≤3c`；`A ≥ c+d−m/6`、`A ≥ 1+n/30`、`A ≥ 1+x/12`）、无抵消支的两条严格下界（`1/60+1/(2n)`、`1/36+1/(3x)`）、抵消支截于 `1/32` + 一条 `[H]`、显式取到族（`f≡0`、过原点 5 直线 + 13 条一般位置直线、`w_j=(10j,15j,1,6j)`、`m=n=30j`、`Σw=31j+1`、`A=j+1`、`ν=60j`、`σ=(j+1)/(60j)↓1/60`）、**权层严格下确界 / 纤维层 `II*` 精确取到**、**五格表**（含新行「有界但不极小 ⇒ 0」：`f=0, g=s¹⁸+t¹⁸, w_c=(6c,9c,c,2c+1)`、`A=1`、`ν=36c`）、**旧排序 `1/72>1/636>1/3444` 作废**、状态与代价（L1–L5 约 350–670 行、1–2 周；L6 再 1–2 周；与 $R^1$／Leray 的 6–10 周分开记）；另在 `thm:B-bounded` 后加「$1/636$ 是天花板不是下确界」、`rem:delta3-source` 段末加「值已由两条乘法界定出」、`rem:delta3-zero` 的 (M1) 与自检段各加一句（含新行） |
+| `main.tex` | 中英摘要：`478/3412/3293` → **`452/3376/3257`**（`119` 不变）；「本轮新增四条」→「前一轮的四条增量仍是本文骨架」；「八份汇编」→ **17 份**；新增**本轮条目**（$\delta_3(\PP^2)=1/60$ 全套：$\mathcal C$、两条界、取到族、取到方式、作废排序、新行、瘦身、`PROPOSITIONS.md` 56 条） |
+| `sec0.tex` | `thm:threshold-table` (i) 后加「$1/60$ 是十类唯一最小者，在 $\mathcal C$ 上被取到，故 $\delta_3(\PP^2)=1/60$」；(iii) 的「$(4,6)$ 极小性判据失效」后加「（该族因此不在 $\mathcal C$ 内）」；§1.4 第五点改写 17 份汇编与账本 + 补本轮事实；§1.5 结构段加「极小有界类上 $\delta_3$ 的值」与 14+3 份的指向 |
+| `sec2.tex` | `rem:r1-leray` 三处过期句修正：`π_*𝒪_X ≅ 𝒪_B` 已证（#120）、`LocallyOfFinitePresentation` 只结**环层核心**（#127）、`WeierstrassSnapperNS` docstring **已补**该句（#120）；成本句的「四件」改「三件」 |
+| `sec5.tex` | 「`10⁻¹³⁴⁷` 与 `1/60`」段加一句：这个 `1/60` 就是 $\delta_3(\PP^2)$ 的值（指向 `\S\ref{sec:delta3-value}` 与账本行）；「$1/60$ 是 $II^*$ 的精确 $\delta$-lct」的括注改成「在 $\mathcal C$ 内是十类唯一最小者；更小的逐权比值只在 $\mathcal C$ 之外」 |
+| `sec7.tex` | `$1/3444$` 段加「它在 $\delta_3$ 里的位置」（`v⁷+t⁴¹` 的 `ord₀g=7≥6` ⟹ 在 `minOpens46` 之外）；**三档改写**（`Flat`／有限表现／`π_*𝒪_X≅𝒪_B`；`sec7:52`、`:109`、`:124` 表行）；`$1/3444$` 未形式化项与第三方来源段（`Vendor/` 301→**264**、`OAI` 296→**259**、#129 删 37 个）；`§9` 的七行账本行「（一致 δ₃）」加「补」句 + 新 `\paragraph{极小有界类上 $\delta_3(\PP^2)$ 的值是 $1/60$，不是 Newton 边地板。}`（13 行的 13 号文档 §5.1 版，加 P 编号与代价段）；七行账本后加 **P 编号对应段**；dossier 句「八份」→ **17 份**；「后续分项的指向」改成 08–12 **已并入**、`13` 仍在 `agent/delta3-lock`；优先级账本的快照句 `478/3412/3293/a0e437c4/#27–#118` → **`452/3376/3257/604cc403/#27–#129`**（并写 `489→452`、`3439→3376`、`490→453`）；节首句「八份汇编」→ 17 份 |
+| `appendixA.tex` | 快照段（`604cc403`、`#27–#129`、run `53157835092`、`.lean` 453 = 145+44+264、扫描 452、前缀核对 `3314 + 16 + 46 = 3376` 与 `+27/−63` 分解）；两条门禁输出串；角色表加 `Props/` 9 行、StringTheory 76（58 结果型）、合计 **145 = 97+35+13**；节号 111→**113**；第三张 `\tiny` 表（#120／#127／#121 的 11 个模块 + 命名空间差异：`WeierstrassFamilyBaseFlat` → `…WeierstrassFamilyBase`）；许可段（`Vendor/` **264**、`Vendor/OAI/` **259**、第三方 `345→308`、NOTICE trim 段的 259/265、78,176/79,387、57/60）；对照表 Hodge/δ₃ 行加「否定结论针对无界类与非极小类，$\mathcal C$ 上是 1/60」；未形式化项段加本轮补记（#119–#129）与「$\mathcal C$ 上 1/60 是 [D]+一条 [H]，尚未进内核」 |
+| `refs.tex` | 只改 `BirkarRepo`：`a0e437c4`／run `53022355049` → **`604cc403`／run `53157835092`**，dossier「八份」→ **17 份**清单；**仍 11 条** |
+| `main.pdf` | 三遍重编，**106 页**（R4 96 页，+10 页来自 5.5 新小节、摘要条目、附录第三表与各处改写） |
+| `README.md` | 页数 96→**106**、`Underfull` 188→215、Round 1–5、快照段换 `604cc403`/`452`/`3376`/`453=145+44+264`、附录 A 描述换 145 个模块与三张表；**新增 Round 5 整段**（含 13 号文档排序错误的更正记录） |
+
+**一处主动纠错（素材文档有算术笔误）**：`t4-proofs/13-delta3-final-value.md` §4.2 把 $\mathcal C$ 内的正确排序写成 `1/12 > … > 1/36 > 1/32（抵消）> 1/60`，但 `1/36 ≈ 0.0278 < 1/32 = 0.03125`。论文按正确的 **`1/24 > 1/32（抵消支）> 1/36 > 1/60`** 排；「旧排序 `1/72 > 1/636 > 1/3444` 作废」这一条本身成立（三者都在 $\mathcal C$ 外）。
+
+## R5.4 编译（三遍）
+
+`I:\texlive\2025\bin\windows\xelatex.exe -interaction=nonstopmode main.tex`，三个退出码 0/0/0；pass 3 后：`errors=0`、`undefined=0`、`LaTeX Warning=0`、`Overfull=0`、`Missing character=0`、`Font Warning=0`、`Underfull=215`；`Output written on main.pdf (106 pages)`；`main.pdf` = 954,468 字节。过程中修掉 4 处**本轮自己引入**的 overfull：`eq:delta3-class` 单行太宽（改 `gathered` 两行）、`A(w) ≥ …` 长行（改 `gathered`）、`sec7` 账本行的 `\texttt{weierstrassPushforwardSelfIso}`（加 `\allowbreak{}`）、`appendixA` 命名空间句的 `\texttt{…WeierstrassPushforwardZero}`（分块打断）。新小节编号落在 **§5.5（第 37 页）**，`del Pezzo` 顺延为 §5.6；全文内部引用都用 `\ref`，无硬编码节号（已核）。
+
+## R5.5 上传与冻结
+
+见 R5.6 的最终状态（本节在 PUT 完成后回填）。
+
+## R5.6 遗留与诚实边界
+
+1. `13-delta3-final-value.md` **不在** Lean 仓库树里 ⟹ 论文只按内容引、**不引其编号**；`\S9` 明写这一句。上传时它属于**开放 PR #131**（`docs/handoff-package`，标题 `docs: handoff package + Level-3 agenda (HANDOFF.md, LEVEL3-AGENDA.md) + dossier 13-delta3-final-value`），而 `agent/delta3-lock` 分支仍不存在（`git/ref/heads/agent/delta3-lock` 404）；论文侧措辞已按这一事实写成「随开放 PR #131 提出、L1–L5 在 `agent/delta3-lock`」。
+2. 命题账本 `docs/PROPOSITIONS.md` 停在 **P56** ⟹ 本轮 $\delta_3$ 的值（$\mathcal C$ 上 1/60）与新行「有界但不极小 ⇒ 0」**尚无 P 编号**，`\S9` 明写「尚无 P 编号」。
+3. 该值是 **`[D]`（初等推导，可手核）+ 抵消支一条 `[H]`**；P52（有界类 $\delta_3>0$）仍 `[OPEN]`，P51 仍 `[FALSE]`。锁定值的形式化 L1–L5（约 350–670 行、1–2 周）与闭抵消支的 L6（1–2 周）**未做**。
+4. 全局取到族（过原点 5 直线之积）的 **klt 性只核了纤维型与原点处加权 `A=7`**，未逐点作三维判别式检查；引理 L1–L4 未在 Lean 内核验。
+5. 未改的 `.tex`：`sec1`、`sec4`、`sec6`；未碰论文仓库的 `tier4-proofs/`、`docs/`、`paper30/`、`manuscript/`、`draft/`。
