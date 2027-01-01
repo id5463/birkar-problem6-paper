@@ -143,6 +143,15 @@ $m\le8$ 给 $72m+60\le636$ 与 $1/636\le1/(72m+60)$，代入定理~\ref{thm:codi
 在有界族上，正的一致 $\delta_3$ 的标准来源是参数空间有界且 $\lct$ 在平坦族上构造性、下半连续，使下确界在闭集上取到；闭集上各点 $\lct>0$ 即给正下确界（参见 \cite{KollarModuli}）。这一条本文只作引用并注明本文未形式化它。Lean 证明的是逐中心、逐纤维的显式差异不等式；一般族 klt 开性、Kollár 局部稳定性判据（\cite{KollarModuli} Def–Thm~4.7）与族层 slc 提升均未接入，故上述窗口是逐赋值差异结论而非全族 slc 定理。
 \end{remark}
 
+\begin{remark}[一致 $\delta_3$ 在全体 $(f,g)$ 上与仅极小类上都为假：两条坍缩机制]\label{rem:delta3-zero}
+定理~\ref{thm:codim2} 的机制只有一条；另有一条\textbf{互相独立}的机制，两条都已在 Lean 核内钉死到权比值层，结论是：不设次数（或 Milnor／$\chi$）界时，一致 $\delta_3>0$ 在\textbf{全体} $(f,g)$ 上为假，只加 $(4,6)$-极小性\textbf{仍}为假。
+\begin{enumerate}\itemsep2pt
+\item \textbf{（$f=0$ 的碰撞族，即定理~\ref{thm:codim2}）}$f=0$、$g_m=s^{5}t^{5}(s+t^{m})$（$m\ge1$）：权 $w=(2(6m+5),3(6m+5),6m,6)$ 下 $\sum w=36m+31$、$w(F_m)=36m+30$、$A(w)=1$、$w(\DD_m)=72m+60$，故 $\lct\le 1/(72m+60)\to0$。该族在原点 $\ord g_m=11\ge6$、$\ord f=\infty$，\textbf{$(4,6)$-极小性失效}，故只否定“全体 $(f,g)$”这一口径。
+\item \textbf{（抵消族）}$(f,g)=(-3s^{2}+s^{m},\ 2s^{3})$（$m\ge3$）：基权 $(2,0)$ 上 $3\ord f=2\ord g$（抵消）；总权 $(2,3,2,0)$ 上 $\sum w=7$、$w(P)=6$（对数差异 $7-6=1$），而 $\DD=108s^{4+m}-36s^{2+2m}+4s^{3m}$ 三项权重为 $8+2m,4+4m,6m$（$m>2$ 时 $8+2m$ 最小），故 $\ord_w\DD\ge 8+2m$，$\lct\le 1/(8+2m)\to0$。该族在原点 $(\ord_{(1,1)}f,\ord_{(1,1)}g)=(2,3)$、沿 $s=0$ 亦为 $(2,3)$、沿任何 $C\ne\{s=0\}$ 则 $\ord_C f=0$，故\textbf{$(4,6)$-极小性在所有点、所有曲线上成立}——它是极小源类\textbf{内部}的反例。
+\end{enumerate}
+一次一致性自检：在原点 $d_v=\min(3\cdot2,2\cdot3)=6\equiv6\ (12)$ 而 $v_\DD=\ord_0\DD=4+m>6$，即纤维型为 $I^{*}_n$ 且 $n=m-2$；Kodaira 表给 $I^{*}_n$ 的 $\delta\text{-}\lct=(\tfrac12)/(n+6)=(\tfrac12)/(m+4)=1/(2m+8)$，与核内权比值 $1/(8+2m)$ \textbf{逐字相等}。次数界把两族截住（$\deg g_m=10+m\le18\Rightarrow m\le8$ 给 $1/636$；$\deg f=12\Rightarrow m\le12$ 给 $1/32$），但那是算术，不是 $\delta_3>0$ 的证明；有界次数类上的 $\delta_3>0$ 仍只作条件陈述（注记~\ref{rem:delta3-source} 的来源）。又，HMX 的 ACC \textbf{不}蕴含一致正下界：固定维数与固定系数集下 $\lct(x^{d}+y^{d})=2/d\to0$ 完全被 ACC 允许；另有一条已证的否定方向：余维 $1$ 有统一高度界推不出余维 $2$ 有正下界。\textbf{不要夸大}：$1/3444$、$1/1140$、$1/756$、$1/396$ 等全是逐权比值的下界／天花板，叠加只给候选 $\delta_3\ge 1/3444$，不是 $\delta_3$ 的定理；$1/636$ 是约定产物（依赖 $\deg g_m\le18$ 这一坐标比幂）且只在非极小模型上取到。
+\end{remark}
+
 \subsection{del Pezzo 底的一般性与体积}
 
 设 $d=3$、$B$ 为光滑 del Pezzo 曲面。对不可约曲线 $C\subset B$ 有 $(-K_B)\cdot C\ge1$，最佳一致下界 $m_0$ 在 $\PP^2$ 为 $3$（仅 $\PP^2$ 有 $3$），在 $\PP^1\times\PP^1$ 为 $2$，在 $\operatorname{Bl}_r\PP^2$（$1\le r\le8$）为 $1$（$(-1)$-曲线）。由 nef 性与 $1=A\cdot F'\ge(b-1)m_0$，$b\ge3$ 时 $1\ge b-1\ge2$ 仍给矛盾，去标记链仍成立（详见 \ref{sec:demark}）。$m_0=1$ 时 $b=2$ 不矛盾（三元组 $(1,0,1)$ 满足链式前提而 $2\le(b-1)m_0$ 失效，Lean 定理）；$m_0\ge2$ 时 $b=2$ 即可。故 $\PP^2,\PP^1\times\PP^1$ 临界 $b$ 为 $2$，其余八类 $\operatorname{Bl}_r\PP^2$ 为 $3$（Lean 对十类枚举整数参数证出精确充要式，几何分类与曲线相交下界未作为几何定理形式化）。
