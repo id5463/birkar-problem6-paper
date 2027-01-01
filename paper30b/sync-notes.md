@@ -658,3 +658,70 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 **编译**：三遍 `xelatex`，退出码 0/0/0；`errors=0`、`undefined=0`、`LaTeX Warning=0`、`Overfull=0`、`Missing character=0`、`Font Warning=0`、`Underfull=214`；**`Output written on main.pdf (107 pages)`**（957,413 字节；页数 106→107 来自附录新加的 trim 记录与 `sec0`/`sec5`/`sec7` 的补句）。
 
 **上传与 tag**：本轮改 7 个文件（`sec0`、`sec5`、`sec7`、`appendixA`、`main.pdf`、`README.md`、`sync-notes.md`），逐文件 `contents PUT`（`content.sha == git hash-object`），再抓全树复核 `paper30b/` **14/14** 与本地一致。**论文侧 `submission-v1` 重指到本节提交之后的 `main`**（`DELETE` + `POST`，`sha` 与 GET 校验；该 tag 是本轮我自己建的、无第三方冲突）；**Lean 侧 `submission-v1` 不动**——仍是论文所记的 `604cc403a1ac5dbdc5bdf70499d3aa7a1db9f8ea`。
+
+# Round 6：Lean 快照 `57f69410`（PR #27–#133，**开 PR 数 1**）
+
+## R6.1 目标快照（全部 `gh api` 现场核对，不是抄任务书）
+
+- `git/ref/heads/main` = **`57f694102a3830565d614ef161d76ba1fa5177f4`**（与任务书一致，未再前移）。
+- 冻结前状态：Lean 侧 `git/ref/tags/submission-v1` = `604cc403a1ac5dbdc5bdf70499d3aa7a1db9f8ea`（**commit 类型**，即论文 Round 5 记的提交）；论文仓 `main` = `364ba62bddd0525de63749452fdc0244ab397647`，其 `submission-v1` 同一 sha。
+- PR 现场：`pulls?state=open` 只有 **#134**（`docs: post-#129 trim counts in docs/ + record that revert PR #130 was closed unmerged`）⟹ **开 PR 数 1**（只动 `docs/`，本轮不碰 `docs/`）；`closed` 侧 **#133** merged `16:10:25Z`、**#130** `merged_at = null`（关闭未合并，瘦身保留）、#132 `15:55:43Z`、#131 `15:52:06Z`。⟹ **PR 范围 `#27–#133`**。
+- 门禁：run **`53163822679`**（Lean Action CI，`head_sha = 57f69410`，`conclusion = success`），gate 作业 `164630198083`，日志两行**逐字**（自己从作业日志抓的，不是抄通知）：
+  `OK: Scanned 453 Lean files; zero sorry/admit/axiom/implemented_by/extern in code.`
+  `OK: Audited 3413 declarations (120 axiom-free, 3293 using only subsets of ['Classical.choice', 'Quot.sound', 'propext']).`
+- 树（`git/trees/57f69410?recursive=1`，494 blob、`truncated=false`）**自己重数**：`.lean` **454** = 自写 **146**（StringTheory 77 + Rules 28 + TensorGeometry 13 + UsageB 10 + Props 9 + Core 5 + 根 4）+ `Ports/` 44 + `Vendor/` 264；扫描 453 = 454 − `Audit.lean`（`BirkarProblem6/` 下 452 + 根 `BirkarProblem6.lean`）；`Audit.lean` 3795 行、**3413 条 `#print axioms`**：`BirkarProblem6.*` **3351**（StringTheory **1707**、Ports 649、Rules 602、TensorGeometry 220、UsageB 91、Core 66、Vendor 11、Problem6Instance 5）+ `OAI.*` 16 + Aglib 命名空间 46（42+2+1+1）= **3413**（$120+3293$）。相对 Round 5 的 `3376`：**+37，全部落在 StringTheory**。
+- `docs/` 26 个 blob：`docs/tier4-proofs/` **15 份**（`00`–`13` + `README.md`），加 `docs/` 下 `NOVELTY.md`／`EVIDENCE.md`／`PROPOSITIONS.md` = **18 份**；另新增 `docs/HANDOFF.md`、`docs/LEVEL3-AGENDA.md`（#131）。
+
+## R6.2 新模块 `Cy3Delta3Value.lean`（**37 条声明**，全部在 `Audit.lean` 里）
+
+- `BirkarProblem6/StringTheory/Cy3Delta3Value.lean`（748 行，命名空间 `BirkarProblem6.StringTheory`，`import Mathlib` + `Cy3LctFNeZeroCancellation` + `BlowupLogDiscrepancy`）。
+- 审计核对：37 条 `#print axioms` 逐条命中 **37/37**。**无公理 `119 → 120` 的唯一来源**：门禁日志里 `'BirkarProblem6.StringTheory.wLogDisc' does not depend on any axioms` 是这 37 条里**唯一**的一条无公理行，其余 36 条各只用 `propext`／`Classical.choice`／`Quot.sound` 的子集（如 `six_mul_wLogDisc_add_M_ge`、`A_ge_one_add_n_div_30`、`A_ge_one_add_x_div_12` 只用 `[propext, Quot.sound]`）⟹ 标准公理 `3257 → 3293 = +36`（$+36+1=+37$）。
+- 声明清单（4 个 `def` + 33 条定理，按文件小节）：
+  - §1 乘法界（L1）：`weightedOrd_le_mul_max_of_ord0`（`ord₀ p ≤ k ⇒ ord_w p ≤ k·max(c,d)`，**对一切权**）、`ood_g_le_five_mul_max`、`ood_f_le_three_mul_max`、`nat_le_of_weightedOrd_le`、`ord0_le_five_imp_ord_le`、`ord0_le_three_imp_ord_le`、`ood_g_five_mul_max_sharp`（`5·max(1,6j) = 30j`）。
+  - §2 `A` 的下界（L2）：`wLogDisc`（`def`，`a+b+c+d−M`）、`six_mul_wLogDisc_add_M_ge`（`6(c+d) ≤ 6A+M`）、`A_ge_one_add_n_div_30`（`n+30 ≤ 30A`）、`A_ge_one_add_x_div_12`（`x+12 ≤ 12A`）。
+  - §3 比值界（L3）：`ratio_ge_one_sixtieth_add_of_le_two_n`、`ratio_ge_one_over_36_add_of_le_three_x`。
+  - §4 组装：`delta3_lower_of_ord0_g_le_five`、`delta3_lower_of_ord0_f_le_three`、`delta3_strict_lower_of_ord0_g_le_five`、`delta3_strict_lower_of_ord0_f_le_three`（两支都**严格** `> 1/60`）。
+  - §5 取到族（L4）：`delta3F`（`= 0`）、`delta3G`（`= X 1 ^ 5 = t⁵`）、`weightedOrd_delta3G`、`weightedOrd_disc_delta3G`（`Δ = 27 t¹⁰`）、`delta3G_ord0_le_five`、`delta3_witness_A`（`A = j+1`）、`delta3_witness_n_nu`（`n = 30j ∧ ν = 60j`）、`delta3_witness_ratio`（`σ(w_j) = (j+1)/(60j)`）、`delta3_witness_limit`（`∀ε>0 ∃j≥1, (j+1)/(60j) < 1/60+ε`）。
+  - §6 有界但不极小：`delta3NonMinG`（`= s¹⁸+t¹⁸`）、`weightedOrd_delta3NonMinG`、`weightedOrd_disc_delta3NonMinG`（`ν = 36c`）、`delta3NonMin_A`（`A = 1`）、`delta3NonMin_ratio`（`σ = 1/(36c)`）、`delta3NonMin_tendsto_zero`。
+  - §7 L5：`ord0_disc_eq_min`（`3x ≠ 2y ⇒ ord₀Δ = min(3x,2y)`，**不用**初形假设）、`ord0_disc_le_ten_of_minimal`（`ord₀f ≥ 4 ∧ ord₀g ≤ 5 ⇒ ord₀Δ = 2·ord₀g ≤ 10`）、`ord0_disc_le_nine_of_ord0_f_le_three_ord0_g_ge_six`（`≤ 9`）、`delta3_fiber_floor`（`= kodaira_delta_lct_ge_one_sixtieth`）、`delta3_II_star_fiber_value`（`= kodaira_delta_lct_eq_one_sixtieth_II_star`）。
+- **陈述的真实覆盖（逐条核对过文件头与签名，不是只看 docstring）**：
+  1. **没有任何 `Prop` 字段式假设包**，也**没有 `sorry`**（门禁保证）；所有条件都是**定理的显式参数假设**：`c,d ≥ 1`、`1 ≤ wLogDisc …`、`M ≤ 3a`、`M ≤ 2b`、`ν ≤ 2n`／`ν ≤ 3x`、`0 < ν`。
+  2. **`𝒞` 的类条件不在语句里，而是假设**：`g` 侧定理假设 `weightedOrd ![1,1] g ≤ 5`（即 `ord₀g ≤ 5`）、`f` 侧假设 `weightedOrd ![1,1] f ≤ 3`（`ord₀f ≤ 3`）；两者合起来覆盖 `¬(ord₀f ≥ 4 ∧ ord₀g ≥ 6)`。
+  3. **次数界（`deg f ≤ 12`、`deg g ≤ 18`）在模块里根本不出现**——文件头明写两条乘法界「neither bound needs the degree bound」；因此「对 `𝒞` 成立」的读法只能是「对满足上述假设的一切 `(f,g)` 与一切正权成立」。
+  4. **取到族只认证本地模型** `(f,g) = (0, t⁵)`；全局 `ℙ²` 实现（过原点 5 条直线 + 13 条一般位置直线之积、`deg g = 18`、逐点 `(4,6)`-极小）**未形式化**（文件头 §3 自己列明）。
+  5. **L6（抵消支）未做**：文件头 §3 原话「the general uniform statement is the open item **L6** and is *not* formalized here」，且给出理由（`fNeZero_cancellation_ratio_unbounded` 使它不能从加权阶演算自动得到）⟹ 比值定理的条件 `ν ≤ 2n`／`ν ≤ 3x` **不自动成立**。
+  6. **一处诚实更正**（模块 `A_ge_one_add_x_div_12` 的 docstring）：`13` 号 dossier 的中间结论「`M ≤ 3x/2`」**在一般情形不成立**（`x` 固定而 `a` 变大时 `M` 随之变大），结论 `A ≥ 1 + x/12` 仍真，证明改为两支（`2M ≤ 3x` 直接 `A ≥ c+d−M/6`；否则 `a ≥ M−x`、`b ≥ M/2` 给 `A ≥ c+d+M/2−x ≥ c+d−x/4`）。论文 §5.5 的推导已按两支重写，并写明这一更正。
+  7. 全部结论在加权爆破层（`weightedOrd`／`wLogDisc`／`ℚ` 比值），无方案层 `IsKlt`/`IsLc`，无一般除子赋值。
+
+## R6.3 本轮改了哪些文件
+
+| 文件 | 改动 |
+|---|---|
+| `sec3.tex`（§5.5） | ① 推导句去掉 `m ≤ 3x/2`（改「得 `a ≥ m/3`、`b ≥ m/2`，故」）；② 括注改按两支（`2m ≤ 3x` / `2m > 3x`）+ **诚实更正**句，并把无抵消支的 `ν ≥ min(3x,2n)` 一句补上「`Cy3Delta3Value` 的两条比值定理把它写成显式假设 `ν ≤ 2n`／`ν ≤ 3x`，不在同一证明里推出」；③ 五格表第 4 行证据列加「L1–L5 已形式化（PR #133，37 条声明）」；④ **「状态、代价与诚实边界」整段重写**：「仓库侧尚无锁定该值的形式化……计划是五件……」→ **「已形式化（PR #133）」段**（模块路径、37 条声明、4 `def`+33 定理、无公理唯一来源 `wLogDisc`、逐件 L1–L5 到短名的对应）+ **「仍未做（诚实）」段**（L6 仍 `[H]`、全局 `ℙ²` 未形式化、无次数界语句、类条件是显式假设、P52 仍 `[OPEN]`、`13-delta3-final-value` 已随 #131 并入树） |
+| `sec7.tex`（§9） | ① §9 开头 `17 份` → `18 份`；② 七行表后 `17 份……01–12` → `18 份……01–13`；③「后续分项的指向」：`00–12` → `00–13` 共 15 份（加 #131 的 `13` 与两个 `docs/` 文件、#132 改计数），并把「**尚未**并入的是 `13-delta3-final-value`……`agent/delta3-lock` 分支上（本快照 `main` 上两者都还没有）」改成「**两者现都已在 `main` 上**」+ 37 条声明的增量 + 「仍未进内核的是 L6 与全局实现」；④ 账本行「（一致 δ₃）」的「锁定形式化待做」改成「L1–L5 现已形式化（#133，37 条声明），L6 与全局实现仍未进内核」；⑤ `\paragraph{极小有界类上 δ₃=1/60}` 结尾的「五件计划（350–670 行、1–2 周）」改成「已由 #133 完成」+ L6 仍开放 + 全局实现未形式化；⑥ 优先级账本的计数换 `453`／`3413`／`120`／`3293`／`57f69410`／开 PR 数 1，门禁前后两行改 `a629e9e7` 的 489/3439/119/3320 ↔ 本快照 453/3413/120/3293 |
+| `main.tex`（摘要中英） | 数字 `452 → 453`、`3376 → 3413`、`119 → 120`、`3257 → 3293`；各加一句**本轮新结果**（`Cy3Delta3Value`，#133，37 条声明，L1–L5 清单 + 取到族 + `II*` 取等 + 「有界但不极小 ⇒ 0」行 + **L6 仍 `[H]`、全局实现未形式化**）；中英各写明**无公理条数 `119→120` 是近几轮首次变化**及其唯一来源 |
+| `appendixA.tex` | 快照段（`57f69410`、`#27–#133`、开 PR 数 1、run `53163822679`、`.lean` **454** = 146+44+264、扫描 **453**、`453 ≠ 454`、#130 关闭未合并/#131/#132/#133 一句）；两条门禁输出串（453 / 3413 / 120 / 3293）；前缀核对（`3351 + 16 + 46 = 3413`，StringTheory `1670 → 1707`，`+37`，**无公理首次变化**的来源与 `3257→3293`）；#129 瘦身记录保留并注明它对应的是 `604cc403`，句末补本轮不删文件（`453→454`／`452→453`／`3376→3413`）；角色表 StringTheory `76 → 77`、结果型 `58 → 59`、合计 **146 = 98+35+13**；计数段（`5+28+77+13+10+9+4=146`、节号 `113 → 114`、`…#133 新增的 1 个结果型`）；三表引言（`29 → 30` 个结果型模块）；第三张 `\tiny` 表标题 `#119–#129` → **`#119–#133`** 并**新增 `Cy3Delta3Value` 行**（`#133`、`delta3_witness_limit` / `delta3_lower_of_ord0_g_le_five` / `delta3NonMin_tendsto_zero`、`\S\ref{sec:delta3-value}`）；命名空间段（三个新模块，`Cy3Delta3Value` 取根命名空间 `BirkarProblem6.StringTheory`，加 `\allowbreak{}` 断词避免 overfull）；正文定理↔已审计声明表**新增 `δ₃` 行**；表后附注与对照表引言 `3376 → 3413`；许可段的 `.lean` 计数 `453 → 454`；未形式化项段（`𝒞` 上 1/60 的 L1–L5 已进内核，只剩 L6 与全局实现）+ **新增「本轮补记（#130–#133）」** 一句（含 `17 → 18` 份汇编与账本、`453→454`／`452→453`／`3376→3413`／`119→120`／`3257→3293`） |
+| `refs.tex` | 只改 `BirkarRepo` 条目：`604cc403` / `53157835092` → **`57f69410` / `53163822679`**，`17` 份 → **`18`** 份，`00–12` → `00–13`；**仍 11 条**（其余 10 条一字未动） |
+| `sec0.tex` | `thm:threshold-table` 的 (i) 补「锁定它的 L1–L5 已形式化，PR #133 `Cy3Delta3Value`，37 条声明，抵消支 L6 仍 `[H]`」；两处汇编计数 `17/14 → 18/15` 份、`01–12 → 01–13` |
+| `main.pdf` | 三遍重编，**109 页** |
+| `README.md` | 页数 `107 → 109`、`Underfull` `214 → 221`、Round 1–5 → **1–6**、快照段换 `57f69410`/`453`/`3413`/`120`/`3293`/`454=146+44+264`/开 PR 数 1/run `53163822679`、附录 A 描述换 146 模块（98/35/13）与三表 30 个模块；**新增 Round 6 整段** |
+| `sync-notes.md` | 本文件新增 Round 6 整段 |
+
+**未改**：`sec1`、`sec2`、`sec4`、`sec5`、`sec6`；Lean 侧一字未动（`Cy3Delta3Value.lean`／`Audit.lean`／`NOTICE` 都没碰）；论文仓库的 `tier4-proofs/`、`docs/`、`paper30/`、`manuscript/` 一律未碰。
+
+## R6.4 编译（三遍）
+
+`xelatex -interaction=nonstopmode main.tex`（`I:\texlive\2025\bin\windows\xelatex.exe`），三个退出码 **0/0/0**；pass 3 后：`errors=0`、`undefined=0`、**`LaTeX Warning=0`**、`Overfull=0`、`Missing character=0`、`Font Warning=0`、`Underfull=221`；`Output written on main.pdf (109 pages)`。**基线对照**（把冻结的 `paper30b/` 11 个 `.tex` 从 `364ba62b` 抓下来在另一目录重编三遍）：**107 页**、`errors=0`、`LaTeX Warning=0`、`Overfull=0`、`Underfull=214`、`Package hyperref Warning=41`；本轮同样 **41** 条 `hyperref` 警告（`Token not allowed in a PDF string (Unicode)`，来自带数学的节标题书签，**与上一轮逐条同数**，为既有现象，非本轮引入）。页数 `107 → 109`（+2：§5.5 的新段落与附录新行）。过程中修掉 **1 处本轮自己引入的 overfull**（14.45549pt）：`appendixA` 命名空间句里新加的 `\texttt{Cy3Delta3Value}` 不可断行，改成带 `\allowbreak{}` 断词的写法后归零。
+
+## R6.5 上传与冻结
+
+9 个文件（`main.tex`、`sec0`、`sec3`、`sec7`、`appendixA`、`refs`、`main.pdf`、`README.md`、`sync-notes.md`）逐文件 `contents PUT`（`sha` 取自当时的 `git/trees/main?recursive=1`，body 用 **base64 + `UTF8Encoding($false)` 无 BOM** 的 JSON 文件 + `gh api --input`），每个响应的 `content.sha` 与本地按 **`sha1("blob <len>\0"+bytes)`** 算出的 blob sha 逐字节相同（本轮不用 `git hash-object`，因为工作区可能带 CRLF）；上传后抓全树复核 `paper30b/` **14/14** blob 与本地一致（`sec1`／`sec2`／`sec4`／`sec5`／`sec6` 未改、由旧 blob 保留）。**重指 tag（两仓都动）**：论文侧 `submission-v1` → 本轮上传后的 `main`；Lean 侧 `submission-v1` → **`57f694102a3830565d614ef161d76ba1fa5177f4`**（`DELETE` + `POST` 后按 `GET` 校验）。**新冻结对**：论文 `main` = 本轮提交 sha，Lean `57f694102a3830565d614ef161d76ba1fa5177f4`（run `53163822679`）。**未碰** `docs/`、`tier4-proofs/`、`paper30/`、`manuscript/`。
+
+## R6.6 遗留与诚实边界
+
+1. **L6（抵消支）仍是 `[H]`**：`Cy3Delta3Value` 的比值定理带显式假设 `ν ≤ 2n`／`ν ≤ 3x`，文件头自己写明该假设不自动成立。论文 §5.5／§9 已如实写「无条件等式还差 L6 这一步」。
+2. **全局 `ℙ²` 实现未形式化**：取到族只在本地 `(0, t⁵)` 上认证；模块里**没有**次数界语句，`𝒞` 的类条件在每条定理里是显式假设。论文 §5.5 明写这一读法。
+3. **一处中间结论的更正**（`m ≤ 3x/2` 不成立）已写进论文；`13` 号 dossier 的该句**未改**（本轮不碰 `docs/`），下一轮可考虑在 `docs/` 里记一句（本轮按规则不动）。
+4. `docs/PROPOSITIONS.md` 仍停在 **P56**：`𝒞` 上 `δ₃ = 1/60` 与新行「有界但不极小 ⇒ 0」**仍无 P 编号**；P52 仍 `[OPEN]`、P51 仍 `[FALSE]`（现在缺的只是 L6 与全局实现）。
+5. **`#134` 仍在开放**（只改 `docs/` 的 post-#129 计数）；若它合并，`docs/` 里的计数会再动，但 `.lean`／审计数不变 ⟹ 论文的 `453`／`3413`／`454` 口径不受影响。
+6. 内核里的 `weightedOrd_disc_ge_min`（在 `StringTheory/Cy3LctFNeZeroCancellation.lean`，`Audit.lean` 的第 3600 行附近，已核）**没有**被 `Cy3Delta3Value` 接上：新模块的比值定理仍以**假设**形式写 `ν ≤ 2n`／`ν ≤ 3x`。论文 §5.5 已把这一点写明（不使用「已由内核判据推出」的说法）。
