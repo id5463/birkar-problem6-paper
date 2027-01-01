@@ -43,6 +43,23 @@ $c=1/4$ 得 $(27-8)\cdot9=171$，$c=1/6$ 得 $(8-1)\cdot9=63$。但 $432c^2-36c+
 
 \textbf{参数基 $S$ 与几何底 $B$ 的区分。}在 \cite{Birkar2026} 中，参数基 $S$（约化、局部 Noether、特征 $0$）上的族几何纤维 $X_{\bar s}$ 是维数 $d$ 的 CY，而 $B$ 是 $X_s$ 内部椭圆纤维化 $\pi_s\colon X_s\to B_s$（纤维维数 $1$）的底。$\pi^*\DD$ 含整条椭圆纤维只说明它不相对 $\pi\colon X\to B$ 为相对除子，不碍其相对 $S$ 合法（$\DD_s\not\equiv0$ 平坦族上相对 $S$ 余维 $1$ 且无竖直族分量）；基变换一律指 $T\to S$。同名去冲突：$\sigma'$ 是体积多项式（非零截面 $\sigma$），边界写 $B_{\mathrm{bdry}}$（非底 $B$）。形式化对应见附录 A。
 
+\begin{remark}[光滑轨迹上的 Hodge 菱形与 $e=-540$]\label{rem:hodge}
+取 $d=3$、$B=\PP^{2}_{k}$、$m=3$、$X=X_{f,g}$，$f,g$ 分别齐次 $12,18$ 次。参数空间 $V:=H^{0}(\OO(12))\oplus H^{0}(\OO(18))$ 维数 $91+190=281$。存在非空 Zariski 开集 $U\subseteq V$，使 $(f,g)\in U$ 时 $X_{f,g}$ 光滑且 $\omega_{X_{f,g}}\cong\OO_{X}$；$h^{p,q}$ 只在 $U$ 上定义良好（局部常值）。$U$ 上目标菱形为
+\[
+\begin{gathered}
+h^{0,0}=h^{3,3}=1,\qquad h^{1,0}=h^{0,1}=h^{2,0}=h^{0,2}=0,\\
+h^{1,1}=h^{2,2}=2,\qquad h^{2,1}=h^{1,2}=272,\qquad h^{3,0}=h^{0,3}=1,\\
+h^{3,1}=h^{1,3}=h^{3,2}=h^{2,3}=0 .
+\end{gathered}
+\]
+\textbf{三条边是严格部分}：$h^{i}(X,\OO_X)=(1,0,0,1)$ 由 $R^{1}\pi_{*}\OO_X\cong\OO_B(-3)$ 与两列 Leray 长正合给出（其条件形式已在 Lean 中证明，取值的\textbf{数值强制}同处，见 \S\ref{sec:geometry} 的注记~\ref{rem:r1-leray}），由此 $\chi(\OO_X)=1-0+0-1=0$。\textbf{中间两行是条件部分}，两条互不相干的路在此吻合：
+\begin{itemize}\itemsep2pt
+\item \emph{逐层纤维求和}：$p_{a}(\DD)=\binom{35}{2}=595$；$|C|=|\{f=g=0\}|=12\cdot18=216$ 个尖点（Bézout；$C$ 是 $f,g$ 的完全交），$g(\nu\DD)=595-216=379$，$e(\DD)=2-2\cdot379=-756$，$e(\DD\setminus C)=-756-216=-972$，$e(C)=216$，光滑椭圆纤维 $e=0$，故 $e(X)=(-972)\cdot1+216\cdot2=-972+432=-540$。
+\item \emph{模空间计数}：$\dim\mathrm{PGL}_{3}=8$，$\dim\mathbb{G}_{m}=1$（权 $(4,6)$ 的标度），故 $281-8-1=272$；与 $e=2(h^{1,1}-h^{2,1})$ 合并给 $h^{1,1}=2$、$h^{2,1}=2+270=272$。同一个 $272$ 说明该族在一般成员处是 \textbf{versal} 的（去标记、去标度后参数维数 $272$）。
+\end{itemize}
+于是 $b_{2}=h^{2,0}+h^{1,1}+h^{0,2}=2$、$b_{3}=h^{3,0}+h^{2,1}+h^{1,2}+h^{0,3}=546$，且 $\chi_{\mathrm{top}}=1-0+2-546+2-0+1=-540$ 与逐层求和逐位吻合。\textbf{诚实边界}：这些数\textbf{不是}本仓库的 Lean 定理——\texttt{WallCY3Intersection} 明写不声称 $X_{f,g}$ 的任何 $h^{p,q}$（该模块只核对相交数与欧拉特征那一层契约）；$h^{1,1}=2$ 与 $h^{2,1}=272$ 依赖 Hodge 理论、Shioda--Tate 与 Noether--Lefschetz 型论证；$281<703$ 只排除线性满射，不证明准有限。又，$U$ 之外 $X_{f,g}$ 沿 $\DD$（非尖点轨迹）是奇异三维体，需解消 $\rho:Y\to X_{f,g}$ 才得光滑 CY3，而 $Y$ 的 $h^{1,1}$ 可以更大（可约纤维贡献纤维类）——这一条属命题正文，不是脚注。
+\end{remark}
+
 \section{规则与三条公理}
 \label{sec:axioms}
 
