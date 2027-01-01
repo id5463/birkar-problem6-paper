@@ -539,3 +539,16 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 4. **两条「低风险建议改写」本轮不做**：`GeneralHMTCBridge.lean:54,387` 的 docstring 把 Dec 14 的 *Simultaneous adelic comparison…* 简称成「ATG Dec 14 Theorem 1.3」；这是 **Lean 侧**措辞，本轮**不改 Lean 文件**（亦不改 `I:\birkar-local`），故论文里也**不**声称已改，只在 README 与本文件记录。
 
 本轮改动（5 个文件，全部重编重传）：`sec5.tex`（`externaltheorem[G]` 修口径）、`sec7.tex`（§9 新增 G／A 定位段；长路径补 `\allowbreak{}`）、`main.pdf`（三遍重编，**96 页**，`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Missing character=0`／`Overfull=0`／`Underfull=188`）、`README.md`（页数 94→**96** + 补记三整段）、`sync-notes.md`（本节）。`refs.tex`／`sec0`／`sec1`／`sec2`／`sec3`／`sec4`／`sec6`／`appendixA`／`main.tex` 未改；临时下载的 `_r4c_atg.tex`／`_r4c_sim.tex` 已删除。
+
+## R4.12 收尾核对（二）：Round 4 上传完成后 Lean 上游又推进了（留给 Round 5）
+
+**Lean 仓库 `main`** 在 Round 4 期间与之后连续移动：`a0e437c4`（本轮快照）→ `59951044`（PR #119 docs/novelty-evidence，纯 docs）→ `da55f5b1`（PR **#121** `agent/proposition-group-builds`：构建拆成 9 个 proposition 组，新增 `BirkarProblem6/Props/{AxiomsA3,CY3Geometry,DeMarking,DelPezzo,External,KodairaStrata,Ports,Price,Thresholds}.lean` 9 个 `.lean`）→ **`ed16dc0063ac`**（PR **#120** `agent/t4-flat-lfp`，实际交付 = `StringTheory/WeierstrassPushforwardZero.lean` +128 行 + `WeierstrassSnapperNS.lean` 的 docstring 修正）。故新 HEAD 上 **`.lean` = 489**（`a0e437c4` 是 479，**+10** = Props 9 + `WeierstrassPushforwardZero` 1），PR 范围上限变 **#121**。**本轮论文的统一快照口径仍是 `a0e437c4` + run `53022355049` + `479`／`478`／`3412`／`119`／`3293`**，全文都明写「本快照」，故无需回改；Round 5 换快照时要重算。
+
+**新 HEAD 上有两处会让 Round 4 的两句「缺口」句过期（都是先记下来，不改论文）**：
+
+1. `rem:r1-leray` 里「`WeierstrassSnapperNS` 的模块 docstring …**缺**「$R^{1}\pi_{*}\OO_X(a\sigma+bH)=0$（$a\ge1$）」这一句」——**PR #120 已修**：新 HEAD 的 docstring 第 43–48 行逐字写着「The $R^{1}$ row is **not** empty: $R^{1}\pi_{*}\OO_X(nH)=\OO_B(n-3)$, $R^{1}\pi_{*}\OO_X(a\sigma+bH)=0$ whenever $a\ge1$, and $R^{q}\pi_{*}\OO_X=0$ for every $q\ge2$. Consequently the $a=0$ branch is $\chi(\OO_B(b))-\chi(\OO_B(b-3))$…」，与本注记的推导**一致**（= 我们此前的数值强制结论被上游采纳为文档口径）。Round 5 应把「缺一句」改成「已补（PR #120）」。
+2. 「最便宜的三条缺口是 `Flat weierstrassPiP2`、`LocallyOfFinitePresentation π` 与 $\pi_{*}\OO_X\cong\OO_B$」——第三件现在是**新增模块** `StringTheory/WeierstrassPushforwardZero.lean`（Tier-4 #02「$\pi_{*}\OO_X=\OO_B$（$d=0$ 推前特化）」，+128 行，我**未读**其内容，故不确定是否无条件）；分支名 `t4-flat-lfp` 暗示 `Flat`／lfp 是目标，但 PR #120 的 5 个文件里**没有** flat／lfp 模块 ⟹ `Flat weierstrassPiP2` 与 `LocallyOfFinitePresentation(π)` **仍应是缺的**（Round 5 先核）。
+
+**另外两条现场事实**：(a) `docs/tier4-proofs/` 在 **Lean** 仓库**仍是 9 个 blob**（`00`–`07` + `README.md`）⟹ §9 那句「本快照的树里只含 `00`–`07` 与 `README.md`」在新 HEAD 也仍成立；(b) **论文仓库**的 `tier4-proofs/` 被别的 agent 并发推到 **16 个 blob**（`08`–`12` + 索引 `README.md` + `EVIDENCE.md`／`NOVELTY.md`），12:41Z 连推 6 个 docs 提交——我这边那次 `sync-notes.md` PUT 因此撞上 **HTTP 409**（sha 陈旧），**已用 `contents/…?ref=main` 重取当前 blob sha 重传成功**（`c7480543` → `7f0515b6`），并在 4 个文件 PUT 完成后逐文件核对 `content.sha == git hash-object`。**我全程未碰 `tier4-proofs/`、`docs/`、`paper30/`、`manuscript/`、`draft/`**。
+
+**Round 4 最终状态**：论文仓库 `main` = **`13f89a216092a876b5e811dc3bf63e9fe381d523`**；`paper30b/` **14/14** blob 与本地逐字节相同（0 mismatch）；`main.pdf` **96 页**、`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Missing character=0`／`Overfull=0`／`Underfull=188`；`refs.tex` 仍 **11** 条；`openai/math` `main` = `a2bbc6fd79ca59f967fa6599169d1e688ca75185`（本轮引用的那条，未移动）。
