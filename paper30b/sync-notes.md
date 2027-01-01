@@ -517,3 +517,25 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 - **论文仓库的 `tier4-proofs/` 由 8 → 10 个 blob**（别的 agent 镜像了 `EVIDENCE.md`、`NOVELTY.md`）；本轮**未碰**该目录，也未碰 `docs/`、`paper30/`、`manuscript/`、`draft/`。
 - **一处文字去重**：`sec6.tex` 那句「（非零 $2$-挠），即 $\ker r\ne0$（非零 $2$-挠）」删掉重复的一次，改「（非零 $2$-挠），即 $\ker r\ne0$，故…」。
 - 复检：`*.tex` + `README.md` 里 `rank\operatorname{Pic}\ge3` 只出现在 sec6.tex 的「**不要**读成」警示句中（有意保留），`等纤维平凡` **0 命中**；`paper30b/` **14/14** blob 与本地逐字节相同；`sec0`／`sec1`／`sec4`／`sec5`／`appendixA`／`refs.tex` 本轮末次未改；临时文件（`_rt/`、`_r4b_audit.lean`）已删除。
+
+## R4.11 补记三（agent `28b75fed`：外部前提 G／A 的原文定位；`refs.tex` 仍 11 条）
+
+来源：`I:\birkar-paper-draft\t4-proofs\11-external-inputs-G-A.md`（697 行）。**我自己复核了**（`gh api` 取 `openai/math` 在提交 **`a2bbc6fd79ca59f967fa6599169d1e688ca75185`** 下的两份 `build/main.tex`，逐行看）：
+
+| 断言 | 我的核对结果 |
+| --- | --- |
+| G = `ATG` Corollary 5.9，`\label{modular:cor:hilbert}`，`preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex` **第 1297 行** | **已核**：第 1297 行正是 `\begin{corollary}[Invariant Hilbert-space functionals]\label{modular:cor:hilbert}`；第 1304 行起是它的 `proof`，开句即引 `\cite[Theorem~6.1]{OGeometry}` 与 5.8 给的齐次模泛函 |
+| Theorem 5.8 = `modular:thm:flat`，**第 1279 行** | **已核**：第 1279 行 `\begin{theorem}[Euclidean flats for modular comparison]\label{modular:thm:flat}`，陈述**只有一句**「For every positive integer $d$ there is a modular spectral $d$-flat」 |
+| 两误差二进预序 = **Definition 5.1** `modular:def:modorder`，**第 938 行** | **已核**：第 938 行 `\begin{definition}\label{modular:def:modorder}`，内容就是 $X\preceq_{\rm M}Y$ 的两误差定义 ⟹ **`sec5.tex:177` 原句「Theorem 5.8 的输入是两误差二进预序」是错挂**，已改 |
+| 5.8 的 proof（1282–1296）是维度归纳、`modular:def:modorder` 全文出现 4 次 | **已核**（支撑「预序是 5.1 不是 5.8 的陈述」） |
+| A = `SimAdelic` Theorem 1.3，`\label{thm:A3}`，`preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/build/main.tex` **第 215 行** | **已核**：第 215 行 `\begin{theorem}[Simultaneous adelic comparison]\label{thm:A3}`，216–219 行逐字与我写入 §9 的句子一致 |
+| 其前 Definition 1.1 `def:restriction` 第 137 行、Definition 1.2 `def:A-price` 第 174 行 | **已核**（两行逐字） |
+
+**论文侧两处改动**：
+
+1. `sec5.tex`（§7）`externaltheorem[G]` 修口径：支撑改为 **Definition~5.1 + Lemma~5.6 + Proposition~5.7 + Theorem~5.8**；写明两误差二进预序 $X^{n}=P_n+G_n+L_n$ 是 **Definition~5.1**（`modular:def:modorder`）、**不是** Theorem~5.8 的陈述（5.8 只断言「对每个正整数 $d$ 存在一个模谱 $d$-flat」），两条一并是 5.9 的输入；并加一句指向 §9 的原文定位与行号。
+2. `sec7.tex`（§9）在「第三方来源一句说明」段之后新增 `\paragraph{两条外部前提 G 与 A：原文已定位，仍未被任何一方形式化。}`：两条**逐字级**陈述（G 的六项内容；A 的 $H$、每个素数一条与张量无关的 Borel 律、支撑上 $P_\lambda(T)\le H(T)$ 对一切 $T,\lambda$ **同时**、$\sum_p\mathbb E_{\lambda,p}[H-P_\lambda]\le\lambda h_\infty(T)$）、两处 `build/main.tex` 的行号与提交 `a2bbc6fd`、**两稿同名标题词的区分**（Dec 11 的 *Arithmetic tensor geometry* vs Dec 14 的 *Simultaneous adelic comparison and arithmetic tensor geometry*）、未形式化与「不作公理注入」（`ExternalCitations.lean` 明写不引入 `axiom`/`sorry`）、**接口编码**（`PriceInput` `GeneralHMTCBridge.lean:392–406`、`UniformFamilyHeightBound` `:422–424`、`uniform_family_codim1_klt_threshold` `:435–449`（$t_0=(1-\beta)/(b\beta+qH_0)$ 在 `:443`）、接口上锐（`HMTCSharpness.lean`）、`WeakSimAdelicInput` `ATGFiveGaps.lean:487–513`、`toPriceInput` `:516–527`、`weakSimAdelic_implies_uniform_codim1_threshold` `:531–546`、**`exists_bounded_weierstrass_weakSimAdelicInput` `:610–616` 是有占的实例**）⟹ 外部只剩「一般族的样本律」、不是阈值算术；`ColdPrice.exists_pf` 单独不能例示 `WeakSimAdelicInput` 的缺口在 `:482–486` 的注里。**新批次**：12 月 31 日 family 389（*The arithmetic tensor curve*）的 `guide/guide.tex:2979–2981` 只把 `SimAdelic` 列为 `\bibitem{AdelicTensorComparison}`（并出现 "preprint dated December 9, 2026, December 11 edition" 双日期线索，与 ATG 的日期字段 December 9／目录名 December 11 吻合），**未**见对 Theorem 1.3 的重述或加强；「三十篇 `paper.tex` 一篇也不引或改写」这一**强断言未核**（未逐篇下载），故论文只按 `guide`／`README` 层面陈述。
+3. **`refs.tex` 未改（仍 11 条）**：只用既有键 `ATG`、`SimAdelic`、`OpenAIMath`、`BirkarRepo`；批注 `Adelic` 键（前身 *Adelic comparison…* 的 `thm:Aprices`）**未加**（新增 bib 键需谨慎，本轮不加）。
+4. **两条「低风险建议改写」本轮不做**：`GeneralHMTCBridge.lean:54,387` 的 docstring 把 Dec 14 的 *Simultaneous adelic comparison…* 简称成「ATG Dec 14 Theorem 1.3」；这是 **Lean 侧**措辞，本轮**不改 Lean 文件**（亦不改 `I:\birkar-local`），故论文里也**不**声称已改，只在 README 与本文件记录。
+
+本轮改动（5 个文件，全部重编重传）：`sec5.tex`（`externaltheorem[G]` 修口径）、`sec7.tex`（§9 新增 G／A 定位段；长路径补 `\allowbreak{}`）、`main.pdf`（三遍重编，**96 页**，`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Missing character=0`／`Overfull=0`／`Underfull=188`）、`README.md`（页数 94→**96** + 补记三整段）、`sync-notes.md`（本节）。`refs.tex`／`sec0`／`sec1`／`sec2`／`sec3`／`sec4`／`sec6`／`appendixA`／`main.tex` 未改；临时下载的 `_r4c_atg.tex`／`_r4c_sim.tex` 已删除。
