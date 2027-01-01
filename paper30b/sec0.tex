@@ -75,7 +75,7 @@ D_c=\sigma+c\,\pi^*\DD,\qquad c\in\QQ_{>0}.
 
 第二，与 \cite{Birkar2026} 的两类机制的关系要说清：判别式的余核呈现确实与 \S4.4 同源（$\det\Phi=\DD$、$\Fitt_0=(\DD)$），但只在曲线一层成立。到 $d\ge2$、$(1,b)$-极化（$b\ge2$）的源类，$A\cdot F=1$ 使每条椭圆纤维上 $h^0(mA|_F)=m<m+1$（沿纤维的 $m$-射流秩），于是 $m$-射流评估沿纤维不满射、余核沿纤维正秩、$\Fitt_0(\coker\Phi)=(0)$：\cite{Birkar2026} 的射流与余核两类机制在源类上恒给出零规则（\S\ref{sec:algebra} 的定理~\ref{thm:jet-coker-zero}），而 $D_c$（$c>1/12$）是有效丰盈除子。\textbf{这是本文对“新几何构造”这一要求最精确的回应}：$D_c$ 既不是这两类构造的特例，也不是它们失效情形的改写；本文提供的是构造本身，加上它在两种量词下的三条公理核对、判别式三个侧面的定量关系、以及全部机器核对结果——而不是声称已把 Problem~(6) 判完。
 
-第三，算术张量几何值得被认真讨论，而不是被一笔否定：其作者一方用它推进了若干重大猜想的 Lean 形式化（例如 \cite{OpenAIMath} 中的 Riemann 假设、$abc$、Beal 与 BSD 秩等式），其高层预印本（\cite{ATG}、\cite{SimAdelic}）陈述了一般比较定理。本文在 \S\ref{sec:arithmetic} 把它在 Weierstrass 情形做成可核对的定量比较：引入并审计其 60/60 价格机制（含 \texttt{ColdPrice.exists\_pf} 等），把价格／高度／同时比较接到阈值（HMTC 桥），并证明其接口常数精确、实例松弛、跨中心盲点；同时如实记录其两条主定理未被形式化（其范围文档 \texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md}），因此这条比较始终是条件陈述（定理~\ref{thm:spine-ineq}）。这是对它的\textbf{定量讨论}，不是一般性否决。
+第三，算术张量几何值得被认真讨论，而不是被一笔否定：其作者一方用它推进了若干重大猜想的 Lean 形式化（例如 \cite{OpenAIMath} 中的 Riemann 假设、$abc$、Beal 与 BSD 秩等式），其高层预印本（\cite{ATG}、\cite{SimAdelic}）陈述了一般比较定理。本文在 \S\ref{sec:arithmetic} 把它在 Weierstrass 情形做成可核对的定量比较：引入并审计其 $57/60$ 价格机制（$60$ 个 \texttt{Price} 模块里的 $57$ 个，\#129 瘦身删掉 $3$ 个无人导入者；含 \texttt{ColdPrice.exists\_pf} 等），把价格／高度／同时比较接到阈值（HMTC 桥），并证明其接口常数精确、实例松弛、跨中心盲点；同时如实记录其两条主定理未被形式化（其范围文档 \texttt{lean/docs/382.md}、\texttt{379.md}、\texttt{385.md}），因此这条比较始终是条件陈述（定理~\ref{thm:spine-ineq}）。这是对它的\textbf{定量讨论}，不是一般性否决。
 
 第四，本文的 A3 是受限量词版本，原因是 klt 对特殊化不封闭，以及 $(4,6)$ 极小性的失效（定理~\ref{thm:threshold-table}(iii)）。
 
