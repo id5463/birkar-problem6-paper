@@ -483,3 +483,29 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 | `paper30b/sync-notes.md` | `71207a654979…` | 自记录（最后一次 PUT 即本文件） | 最后一次 PUT |
 
 3 个 PUT 完成后 `main` = `b54c513a3235fa08e84204fbaa87e517aad09093`；再追加本补记后 `main` 是承载本文件的提交（见交付报告）。`refs.tex` 未改（仍 11 条），`sec0`／`sec1`／`sec2`／`sec4`／`sec5`／`sec6`／`appendixA`／`main.tex`／`README.md` 未改。
+
+## R4.9 补记二（agent `8e4d75a9` 的更正，已并入本轮；`refs.tex` 仍 11 条）
+
+来源：该 agent 的自然语言证明 `10-pic-retraction-nl.md`（711 行，本地 `I:\birkar-paper-draft\t4-proofs\`；**未**并入本快照的仓库树，故论文只按内容改、不引编号）。
+
+1. **`Pic` 满射反例的正确形态（原来写的 `rank Pic ≥ 3` 是错的）**。那族不是「秩变大」，而是**常族** $E_0:y^{2}=x^{3}+c$ 被 **K3 双覆盖** $C=\{u^{2}=q\}$ 挠出来的（$K_C\cong\OO_C$、$\operatorname{Alb}(C)=0$）⇒ 每条截面必为常截面 ⇒ $MW=E_{0}[2]\cong(\ZZ/2)^{2}$ **有限全挠**。正确表述：$\operatorname{rank}\operatorname{Pic}(X)$ **仍为 $2$**，而 $[\OO_X(P_{x_0})]\notin\operatorname{im}\iota$——$r([\OO_X(P_{x_0})])=(1,9)$、$[\OO_X(P_{x_0})]-\iota(1,9)\in\ker r\setminus\{0\}$（非零 $2$-挠），故 $\ker r\ne0$、$\operatorname{Pic}(X)\not\cong\ZZ^{2}$（秩 $2$ 加 $(\ZZ/2)^{2}$ 挠）、满射失败。**三句禁止写**：「$\operatorname{rank}\operatorname{Pic}\ge3$」「$MW\supseteq E_0(\mathbb C)$ 而无限」「$X$ 双有理于 $E_0\times\PP^{2}$」。已改的落点：`main.tex` 中文摘要与英文摘要各一处、`sec6.tex`（`rem:residual` 的「满射性」句）、`sec7.tex` 附录 B 第 (4) 条、`README.md` 的 Round 4 段。`sec7.tex` 账本/§9 里那几句只写「满射为假（反例见 §8／反例已给）」、不含秩断言的，**未动**（本身已正确）。
+2. **$\chi$ 的 Hilbert 多项式常数项**：正确式是 $\chi(\PP^{2},E(b))=r\,\chi(\OO(b))+c_{1}b+\chi(E)-r$（原写漏了 $-r$）。比对 $(b^{2}-3b+2)/2$ 仍得 $r=1$、$c_{1}=-3$、$\chi(E)=1$（结论不变），已改 `sec2.tex` 注记 `rem:r1-leray`，并写明 $r\,\chi(\OO)$ 的常数项 $r$ 与 $-r$ 相消。
+3. **「缺库」清单大面积过期（钉版 Aglib `4f65be4e` 源码在盘）**：Aglib 已有 `Cohomology/Proper/{Grauert,LocalCriterion,EulerCharacteristic,Semicontinuity,RankOneOpen,FiberVanishing}`（Grauert 常 $h^{0}\Rightarrow R^{0}$ 自由、相干与基变换、$\chi$ 局部常、$h^{q}$ 上半连续）、`Modules/Fibers`、`FormalFunctions/Local`、`MayerVietoris/AffineComparison`、`FirstCohomology`，以及 `rightDerived`、`derivedPushforwardPlus`、`SerreLeray(.Edge)`。**本仓库侧**：我在 `Audit.lean` 的登记名上复核了一遍 —— `rightDerived`、`SerreLeray`、`higherDirectImage`、`derivedPushforwardPlus`、`moduleCohomologyBaseChangeMap`、`relativeFlat` **全 0 命中**，`Sheaf.H` **2 处**、`projectiveCohomologyDim` **4 处**（与本 agent 的「469 文件全 0 命中、`Sheaf.H` 例外」一致；本快照的 `.lean` 总数是 479／扫描 478，故论文按「`Audit.lean` 登记名 0 命中」写，不引文件数）。**成本口径改成**：`R¹π_*`／Leray 一层估 **$6$--$10$ 周**、风险在相对 `Proj` 桥与纤维读法，**不再**写「自建 2--4 月／无库支撑」。已改 `sec2.tex`（`rem:r1-leray` 的 Aglib 清单与成本句）、`sec7.tex` 附录 B 的 (A4) 条（补同一清单并指向该注记）、`sec7.tex` §9「表的三个读数」新增**其四·成本要分开说**（三堵墙不可近期闭合；$R^{1}$／Leray 现成件几乎齐备）。
+4. **纤维次数机器的小事实**（`sec6.tex` 新增一小段）：`curveDegree`／`picardDegree` 对**奇异**曲线不可用（分别要 `Smooth` 与闭点 DVR 茎）；`properCurveProductFormula` 是定理，但只给**因子类群**的次数，接到 `PicardGroup` 仍需 `divisorPicardEquiv` 的 DVR 茎。三条出路已写：(i) 走光滑泛纤维；(ii) 改用 $\chi(F,L)-\chi(F,\OO_F)$ 版次数；(iii) $\DD\equiv0$ 的退化情形退到 (ii)。两处特征提醒：$p=2$ 时该模型每根纤维几何奇异（$\partial W/\partial y\equiv0$）；$p=3$ 时 $\DD(b)\ne0\iff f(b)\ne0\iff$ 光滑，而 $\sigma(b)=[0:1:0]$ 处 $\partial W/\partial z=1\ne0$，故零截面恒光滑、**收缩与特征无关**。
+5. **行号更正（论文目前不引这些行号，故只记录，供后续轮次）**：`shortCurveScheme_isProper` 在 `WeierstrassProjective.lean:123`（不是 125）；`projectiveEulerChar` 在 Aglib `Cohomology/Projective/HilbertPolynomial/EulerCharacteristic.lean:65`（已把该路径写进 `sec2.tex` 的清单）；`weierstrassCubicPoly_quotient_flat` 是**公开**的（`CartierDivisorRuleInstance.lean:691`），`:662` 的 `isFlat_monicQuotient` 是 **private**；`weierstrassR0EulerChi_eq_poly`（`WeierstrassSnapperNS.lean:433`）是 **private** 且需 `1 ≤ a`。
+6. **顺带修掉的编译警告**：改文字后分页移动，`sec3.tex` L29 的 `\begin{table}[h]` 触发 1 条 ``LaTeX Warning: `h' float specifier changed to `ht'``；已把该处 `[h]` 改为 `[ht]`，恢复 `LaTeX Warning` = 0。页数 92 → **94**（新增的三段正文与两次重排）。
+
+本轮（补记二）改动文件（8 个，全部重编重传）：
+
+| 文件 | 改动 |
+| --- | --- |
+| `main.tex` | 中英文摘要：`Pic` 满射反例改为正确形态（常族 + K3 双覆盖、$MW=E_0[2]$ 有限全挠、秩仍 $2$、$r([\OO_X(P_{x_0})])=(1,9)$、$\ker r\ne0$） |
+| `sec2.tex` | `rem:r1-leray`：Hilbert 多项式补 $-r$；Aglib 清单与 0-命中核查、成本 $6$--$10$ 周；长 `\texttt` 加 `\allowbreak{}` |
+| `sec3.tex` | 只把 `\begin{table}[h]` 改 `[ht]`（消掉 float specifier 警告） |
+| `sec6.tex` | `rem:residual` 的满射反例句改正确形态；新增「收缩的三条出路与两处特征提醒」段 |
+| `sec7.tex` | 附录 B 第 (4) 条反例改写；(A4) 条补 Aglib 清单与指向；§9「表的三个读数」加「其四·成本要分开说」 |
+| `README.md` | 页数 92→**94**、`Underfull` 176→188；Round 4 段的反例改正确形态；新增「Round 4 补记（两批外部更正）」整段 |
+| `main.pdf` | 三遍重编，**94 页**，指标全 0（`Underfull` 188，无害） |
+| `sync-notes.md` | 本文件（R4.9 追加，最后一次 PUT） |
+
+编译（三遍，均 exit 0）：`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Missing character=0`／`Overfull=0`／`Underfull=188`／`Output written on main.pdf (94 pages)`。`refs.tex` 仍 11 条未改；`sec0`／`sec1`／`sec4`／`sec5`／`appendixA` 未改。
