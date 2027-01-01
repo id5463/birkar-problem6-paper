@@ -122,6 +122,9 @@ Torelli／模空间 & 若粗模空间与 $H^{3}$、Hodge 滤过、Gauss--Manin�
 表的三个读数：其一，七项的假设条数都落在 $6$--$8$，但去重后独立假设只有\textbf{十四条}（见下段与仓库汇编的附录 A；依赖矩阵显示 $R^{q}$ 机器与 $\ZZ^{2}$ 格各被五项依赖，而 Hodge 理论、$\lct$ 的赋值层与 Kollár 式开性是三条最贵的墙）。其二，“几何实例化 $0$、族层 $0$、Hodge $0$、三重 Torelli $0$”这四个零是\textbf{同一件事的四个侧面}：仓库的已证层停在系数层、纤维层、数值格层与抽象契约层，而七项的结论都要求族层、上同调层与几何实例化层。其三，七项里\textbf{只有两项}不需要任何新库——$\operatorname{Pic}$ 的\textbf{收缩}与 $R^{1}$ 取值的\textbf{数值强制路线}；其余五项的墙是 Hodge 理论库、$\lct$ 的除子赋值层与 Kollár 式开性。\par}
 
 {\sloppy
+\textbf{后续分项的指向。}仓库 \texttt{docs/\allowbreak{}tier4-proofs/\allowbreak{}} 在本快照里只含 \texttt{00}--\texttt{07} 与 \texttt{README.\allowbreak{}md}；本轮之后又写出五个分项 \texttt{08-newton-edge-general}、\texttt{09-delta3-standard-source}、\texttt{10-pic-retraction-nl}、\texttt{11-external-inputs-G-A}、\texttt{12-delpezzo-hodge-table}，其中 \texttt{09-delta3-standard-source}（约 $875$ 行）正是上面第五行与 \S\ref{sec:threshold} 注记~\ref{rem:delta3-source} 里 (a) 构造性／下半连续、(b) ACC、(c) klt／slc 开性三件分开写清的标准来源整理。这五个分项\textbf{尚未}并入本快照的仓库树（故本文只作指向、不引其编号），随下一轮提交；届时本节的 (a)(b)(c) 分解可直接改引该文件的对应小节。\par}
+
+{\sloppy
 \paragraph{Tier~4 七项的条件定理形态}\label{sec:t4-conditional}
 本文的七项 Tier~4 条目（$\operatorname{Pic}$ 的收缩、$R^{1}\pi_{*}$／Leray、Hodge 菱形、$I_{1,r}=\operatorname{NS}(\operatorname{Bl}_{r}\PP^{2})$ 的几何实例化、一致 $\delta_{3}$、族层 \texttt{IsSlc}／\texttt{IsKlt} 的开性、Torelli 与粗模空间）目前都\textbf{不能}写成无条件定理，但\textbf{全部}可以写成一个\textbf{条件定理}（假设清单 $\Rightarrow$ 结论），并且其中两项的条件已\textbf{几乎全在}本仓库与 \texttt{Aglib} 的已证范围内。下面按依赖顺序列出七条，记 $B=\PP^{2}_{k}$、$X=X_{f,g}=\texttt{weierstrassCY3}\;k\;hf\;hg$、$\pi=\texttt{weierstrassPiP2}$、$\sigma=\texttt{weierstrassSigmaP2}$、$\mathcal O_X(d\sigma+nH)=\texttt{weierstrassDivLineBundle}\;k\;hf\;hg\;d\;n$、$H=\pi^{*}\mathcal O_B(1)$。
 \begin{enumerate}\itemsep2pt
