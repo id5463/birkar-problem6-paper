@@ -704,14 +704,14 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 | `refs.tex` | 只改 `BirkarRepo` 条目：`604cc403` / `53157835092` → **`57f69410` / `53163822679`**，`17` 份 → **`18`** 份，`00–12` → `00–13`；**仍 11 条**（其余 10 条一字未动） |
 | `sec0.tex` | `thm:threshold-table` 的 (i) 补「锁定它的 L1–L5 已形式化，PR #133 `Cy3Delta3Value`，37 条声明，抵消支 L6 仍 `[H]`」；两处汇编计数 `17/14 → 18/15` 份、`01–12 → 01–13` |
 | `main.pdf` | 三遍重编，**109 页** |
-| `README.md` | 页数 `107 → 109`、`Underfull` `214 → 221`、Round 1–5 → **1–6**、快照段换 `57f69410`/`453`/`3413`/`120`/`3293`/`454=146+44+264`/开 PR 数 1/run `53163822679`、附录 A 描述换 146 模块（98/35/13）与三表 30 个模块；**新增 Round 6 整段** |
+| `README.md` | 页数 `107 → 109`、`Underfull` `214 → 220`、Round 1–5 → **1–6**、快照段换 `57f69410`/`453`/`3413`/`120`/`3293`/`454=146+44+264`/开 PR 数 1/run `53163822679`、附录 A 描述换 146 模块（98/35/13）与三表 30 个模块；**新增 Round 6 整段** + 上传后补「现场漂移」段 |
 | `sync-notes.md` | 本文件新增 Round 6 整段 |
 
 **未改**：`sec1`、`sec2`、`sec4`、`sec5`、`sec6`；Lean 侧一字未动（`Cy3Delta3Value.lean`／`Audit.lean`／`NOTICE` 都没碰）；论文仓库的 `tier4-proofs/`、`docs/`、`paper30/`、`manuscript/` 一律未碰。
 
 ## R6.4 编译（三遍）
 
-`xelatex -interaction=nonstopmode main.tex`（`I:\texlive\2025\bin\windows\xelatex.exe`），三个退出码 **0/0/0**；pass 3 后：`errors=0`、`undefined=0`、**`LaTeX Warning=0`**、`Overfull=0`、`Missing character=0`、`Font Warning=0`、`Underfull=221`；`Output written on main.pdf (109 pages)`。**基线对照**（把冻结的 `paper30b/` 11 个 `.tex` 从 `364ba62b` 抓下来在另一目录重编三遍）：**107 页**、`errors=0`、`LaTeX Warning=0`、`Overfull=0`、`Underfull=214`、`Package hyperref Warning=41`；本轮同样 **41** 条 `hyperref` 警告（`Token not allowed in a PDF string (Unicode)`，来自带数学的节标题书签，**与上一轮逐条同数**，为既有现象，非本轮引入）。页数 `107 → 109`（+2：§5.5 的新段落与附录新行）。过程中修掉 **1 处本轮自己引入的 overfull**（14.45549pt）：`appendixA` 命名空间句里新加的 `\texttt{Cy3Delta3Value}` 不可断行，改成带 `\allowbreak{}` 断词的写法后归零。
+`xelatex -interaction=nonstopmode main.tex`（`I:\texlive\2025\bin\windows\xelatex.exe`），三个退出码 **0/0/0**；pass 3 后：`errors=0`、`undefined=0`、**`LaTeX Warning=0`**、`Overfull=0`、`Missing character=0`、`Font Warning=0`、`Underfull=220`（首建 221）；`Output written on main.pdf (109 pages)`。**基线对照**（把冻结的 `paper30b/` 11 个 `.tex` 从 `364ba62b` 抓下来在另一目录重编三遍）：**107 页**、`errors=0`、`LaTeX Warning=0`、`Overfull=0`、`Underfull=214`、`Package hyperref Warning=41`；本轮同样 **41** 条 `hyperref` 警告（`Token not allowed in a PDF string (Unicode)`，来自带数学的节标题书签，**与上一轮逐条同数**，为既有现象，非本轮引入）。页数 `107 → 109`（+2：§5.5 的新段落与附录新行）。过程中修掉 **1 处本轮自己引入的 overfull**（14.45549pt）：`appendixA` 命名空间句里新加的 `\texttt{Cy3Delta3Value}` 不可断行，改成带 `\allowbreak{}` 断词的写法后归零。
 
 ## R6.5 上传与冻结
 
@@ -725,3 +725,9 @@ PR #94 的 `--json body` 是空串（只有标题），所以它的模块名与�
 4. `docs/PROPOSITIONS.md` 仍停在 **P56**：`𝒞` 上 `δ₃ = 1/60` 与新行「有界但不极小 ⇒ 0」**仍无 P 编号**；P52 仍 `[OPEN]`、P51 仍 `[FALSE]`（现在缺的只是 L6 与全局实现）。
 5. **`#134` 仍在开放**（只改 `docs/` 的 post-#129 计数）；若它合并，`docs/` 里的计数会再动，但 `.lean`／审计数不变 ⟹ 论文的 `453`／`3413`／`454` 口径不受影响。
 6. 内核里的 `weightedOrd_disc_ge_min`（在 `StringTheory/Cy3LctFNeZeroCancellation.lean`，`Audit.lean` 的第 3600 行附近，已核）**没有**被 `Cy3Delta3Value` 接上：新模块的比值定理仍以**假设**形式写 `ν ≤ 2n`／`ν ≤ 3x`。论文 §5.5 已把这一点写明（不使用「已由内核判据推出」的说法）。
+
+## R6.7 上传时现场漂移（**PR #134 在打 tag 后合并**）
+
+**观察到的事实**：在 9 个文件上传完、`paper30b/` **14/14** 复核通过、两个 tag 都已 `DELETE`+`POST`+`GET` 校验之后，Lean 侧 `git/ref/heads/main` 又从 `57f69410` 前移到 **`a11342900b17c10303d4088c9d0c9350e0dd4ac6`**：`commits/a1134290` 的 message = `Merge pull request #134 from id5463/docs/trim-counts`；`compare 57f69410...a1134290` = **2 个提交 / 7 个文件 / 全在 `docs/`**（`EVIDENCE.md` +3−2、`FutureWork.md` +8、`HANDOFF.md` ±7、`LEVEL3-AGENDA.md` ±2、`NOVELTY.md` ±1、`PROPOSITIONS.md` ±1、`README.md` ±1），**`.lean` 文件 0 个**。`actions/runs?head_sha=a1134290` = run **`53164971266`**（`conclusion=success`），gate 作业 `164633825657` 的日志两行与本快照**逐字相同**：`Scanned 453` / `Audited 3413 declarations (120 axiom-free, 3293 …)`（自己抓日志核过）。⟹ 扫描/审计/`.lean` 三个数**一个不变**。
+
+**处置**：(a) 论文记的仍是**被 tag 的那棵树**（`57f69410` + run `53163822679`），`453`／`3413`／`454`／`120`／`3293` 全部成立；(b) Lean 侧 `submission-v1` **不跟着前移**（`POST` 后 `GET` 复核 = `57f694102a3830565d614ef161d76ba1fa5177f4`）；(c) 为避免读者在 live `main` 上看到「开 PR 数 1」而困惑，附录 A 快照句改成「**打此快照 tag 时**开 PR 数 1：#134 只改 `docs/` 的计数，它在该 tag 之后也已合并（7 个 `docs/` 文件、0 个 `.lean`），live `main` 到 `a1134290`，其门禁运行 `53164971266` 的扫描/审计两行与本快照逐字相同」，README 加「Round 6 上传时的现场漂移」段；(d) 改了 `appendixA` 就要**三遍重编**（页数与诊断见下），再上传 `appendixA.tex`／`main.pdf`／`README.md`／`sync-notes.md` 四个文件（`content.sha` 与本地 `sha1("blob "+len+"\0"+bytes)` 逐个比对），再抓全树复核 `paper30b/` 14/14，最后把**论文侧** `submission-v1` 重指到这次（含漂移段的）`main`；(e) `docs/` 仍**不碰**（#134 的 docs-only 分支自己负责）。**重编结果**：仍 **109 页**，`errors=0`／`undefined=0`／`LaTeX Warning=0`／`Overfull=0`／`Missing character=0`、`Underfull=220`、`hyperref=41`（与上面同一份基线逐条同数）。
